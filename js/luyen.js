@@ -1,7 +1,8 @@
 /* Luyện tập: bài từng bước, bài làm dở, tìm bước sai, chọn phương án */
 (() => {
 const md = HK.md, LOAI = { buoc: 'Giải từng bước', do: 'Bài làm dở, điền tiếp', chon: 'Chọn phương án', timsai: 'Tìm bước sai' };
-HK.soViet = v => { const a = Math.abs(v), d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : 5; return String(+v.toFixed(d)).replace('-', '−'); };
+/* số nhỏ hơn 0.01 giữ 3 chữ số có nghĩa, để biến dạng như 0.000312 không bị làm tròn mất */
+HK.soViet = v => { const a = Math.abs(v); if (a > 0 && a < .01) return String(+v.toPrecision(3)).replace('-', '−'); const d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : 5; return String(+v.toFixed(d)).replace('-', '−'); };
 const doc = s => { s = s.trim().replace(/\s/g, '').replace('−', '-').replace(',', '.'); return /^-?\d*\.?\d+(e-?\d+)?$/i.test(s) ? +s : NaN; };
 const gan = (a, b, t = .012) => Math.abs(a - b) <= Math.max(Math.abs(b) * t, 1e-9);
 HK.gan = gan;
