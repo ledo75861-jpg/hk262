@@ -1,0 +1,26 @@
+(() => {
+const khoiVe = (b, x, y, w, h, d, o = {}) => b.duong(`M${x} ${y}h${w}L${HK.f(x + w + d)} ${y - h}h${-w}Z`, { f: 'vat', c: 'ink', ...o });
+const xo = { so: '6.1', chuThich: 'Khối cao su bị xô nghiêng (độ lệch đã phóng to).', khung: [0, 0, 600, 250], p0: { d: 0, g: 0 },
+  ve(b, p) {
+    const x = 190, y = 206, w = 200, h = 130, a = Math.atan2(h, p.d) * 180 / Math.PI; b.hcn(150, y, 280, 12, { c: 'none' }).duong(`M150 ${y}h280`, { c: 'ink' }); khoiVe(b, x, y, w, h, p.d); b.duong(`M${x} ${y}v${-h}h${w}v${h}`, { c: 'mut', w: 1.4, da: '7 5' });
+    const q = Math.min(1, p.d / 10); b.ten(x + p.d - 78, y - h, x + p.d - 6, y - h, 'p', 4.5, 18, q).chu(x + p.d - 46, y - h - 14, 'Lực đẩy', { a: 'giua', c: 'p', o: q });
+    b.cung(x, y, 74, -90, -a, 'e', 3, 12, p.g).chu(x + 12 + p.d * .28, y - 84, '*γ*', { c: 'e', a: 'giua', o: p.g }).cung(x, y, 40, -a, 0, 'ink', 2, 0, p.g).chu(x + 58, y - 22, '*θ*′', { o: p.g });
+    b.ktd(y, y - h, x + w + 92, '*h*', { o: p.g }).chu(x + p.d / 2, y - h - 38, '', {}); if (p.g > .3 && p.d > 14) b.duong(`M${x + w} ${y - h - 6}v-16M${HK.f(x + w + p.d)} ${y - h - 6}v-16`, { c: 'mut', w: 1.2, o: p.g }).chu(x + w + p.d / 2, y - h - 28, 'lệch', { a: 'giua', o: p.g });
+  },
+  canh: [{ ten: 'Đẩy ngang mặt trên', chu: 'Mặt dưới của khối dính chặt vào bàn, mặt trên bị đẩy sang phải. Bốn cạnh của khối gần như không dài ra, nhưng khối không còn vuông vức nữa.', buoc: [[1800, { d: 46 }]] },
+    { ten: 'Góc vuông ở chân khối hẹp lại', chu: 'Góc ở chân khối lúc đầu là góc vuông, giờ chỉ còn *θ*′. Phần góc vuông bị mất đi là {e:*γ*}.', buoc: [[800, { g: 1 }]], keo: { ten: 'Kéo để đẩy mặt trên', k: 'd', min: 0, max: 80, buoc: 1, so: p => `<span>{e:*γ* = ${(Math.atan2(p.d, 130)).toFixed(2)} rad}</span>` } }] };
+const hai = { so: '6.2', chuThich: '(a) Biến dạng dài: chiều dài thay đổi. (b) Biến dạng góc: góc vuông thay đổi.', khung: [0, 0, 600, 190], p0: {}, ve(b) {
+  b.hcn(60, 50, 176, 70).hcn(60, 50, 140, 70, { f: 'none', c: 'mut', w: 1.4, da: '7 5' }).ten(237, 85, 280, 85, 'p', 4, 16).ten(59, 85, 16, 85, 'p', 4, 16).chu(218, 40, '*δ*', { a: 'giua', c: 'e' }).duong('M200 50v-14M236 50v-14', { c: 'mut', w: 1.2 }).chu(148, 172, '(a) *ε*', { a: 'giua', c: 'e' });
+  khoiVe(b, 370, 130, 130, 90, 34); b.duong('M370 130v-90h130v90', { c: 'mut', w: 1.4, da: '7 5' }).ten(340, 40, 398, 40, 'p', 4, 16).cung(370, 130, 56, -90, -69, 'e', 3, 10).chu(388, 62, '*γ*', { a: 'giua', c: 'e' }).chu(440, 172, '(b) *γ*', { a: 'giua', c: 'e' }); } };
+HK.bai['tr2005-c1-b6'] = { mon: 'tr2005', ten: 'Biến dạng góc', phut: 6, khoi: [
+  'Đặt một khối cao su trên bàn rồi đẩy ngang mặt trên của khối. Khối cao su không dài ra mà bị xô nghiêng.', { hinh: xo },
+  'Phần góc vuông bị mất đi gọi là {e:biến dạng góc *γ*}, tính bằng radian. Khối cao su bị xô càng nghiêng thì biến dạng góc càng lớn.', { hinh: hai },
+  'Vậy có hai kiểu biến dạng, trả lời hai câu hỏi khác nhau. {e:*ε*} cho biết chiều dài thay đổi bao nhiêu phần. {e:*γ*} cho biết góc vuông thay đổi bao nhiêu radian.',
+  { ct: '{e:*γ*} = [[π|2]] − *θ*′', khi: ['*θ*′: góc còn lại sau khi vật biến dạng, lúc đầu là góc vuông (π/2 rad).', '*γ* dương khi góc hẹp lại, âm khi góc mở rộng ra.', 'Khi *γ* nhỏ thì *γ* ≈ [[lệch|*h*]], với “lệch” là đoạn mặt trên bị đẩy sang ngang, *h* là chiều cao khối.'] }, { moc: 1 },
+  { h: 'Bài mẫu' }, 'Một miếng đệm cao su cao 50 mm nằm giữa hai tấm thép. Tấm thép trên bị đẩy lệch 2 mm so với tấm thép dưới. Tính biến dạng góc của miếng đệm và góc còn lại ở chân miếng đệm.',
+  { mau: [['Biến dạng góc của miếng đệm', '*γ* = [[2|50]] = 0.04 rad', 'Đoạn lệch nhỏ hơn chiều cao rất nhiều, nên lấy lệch chia chiều cao là đủ chính xác.'], ['Góc còn lại', '*θ*′ = [[π|2]] − 0.04 = 1.531 rad', 'Góc vuông là π/2 = 1.571 rad, bớt đi phần bị mất. Đổi ra độ là 87.7°.']] },
+  { h: 'Chỗ dễ nhầm' }, 'Miếng đệm ở trên có biến dạng góc bao nhiêu?', { doi: [{ t: '*γ* = 0.04, tính bằng radian. Mọi công thức sau này đều dùng *γ* theo radian.' }, { t: 'Bấm máy ra 2.29 rồi ghi *γ* = 2.29. Đó là số đo theo độ, lớn gấp 57 lần số đo theo radian.' }] },
+  { them: 'Vì sao góc nhỏ thì lấy lệch chia chiều cao được?', nd: ['Trong tam giác vuông có hai cạnh là đoạn lệch và chiều cao *h*, ta có tan *γ* = lệch/*h*.', 'Góc nhỏ thì tan *γ* gần bằng *γ* khi tính theo radian. Ví dụ *γ* = 0.04 thì tan *γ* = 0.04002, chỉ khác nhau ở chữ số thứ năm sau dấu chấm.'] }
+] };
+HK.so.push({ mon: 'tr2005', chuong: 'c1', ct: '{e:*γ*} = [[π|2]] − *θ*′ ≈ [[lệch|*h*]]', khi: ['*γ*: biến dạng góc (rad). *θ*′: góc còn lại. *h*: chiều cao khối.', 'Dạng gần đúng chỉ dùng khi đoạn lệch nhỏ hơn chiều cao nhiều lần.'] });
+})();

@@ -1,0 +1,249 @@
+# Web học kỳ 2 (HK262)
+
+Web tự học 5 môn suốt học kỳ, không chỉ để ôn thi. Đọc web là đủ hiểu bài và làm được bài, không cần hỏi thêm trong chat mới hiểu. Trả lời và viết nội dung bằng tiếng Việt, gọi người học là "bạn".
+
+## Môn học và nguồn
+
+Nội dung bám theo sổ tay môn học: `https://hcmut.edu.vn/study/handbook/subject/<MÃ MÔN>` (trang dựng bằng JavaScript, cần mở bằng trình duyệt).
+
+| Môn | Sách chính | Nội dung | Thi |
+| --- | --- | --- | --- |
+| TR2005 Cơ học vật rắn biến dạng | Hibbeler, Mechanics of Materials, bản 10, 2018 | Xem danh sách chương bên dưới | Quá trình 20%, bài tập lớn 10%, giữa kỳ 20%, cuối kỳ 50%. Bài viết |
+| SP1031 Triết học Mác - Lênin | Giáo trình của Bộ GD&ĐT, 2021 | 3 chương: khái luận, duy vật biện chứng, duy vật lịch sử | Quá trình 20%, bài tập lớn 30%, thi 50%. Trắc nghiệm, không dùng tài liệu |
+| EE2011 Kỹ thuật điện - điện tử | Robertson 2008, bài giảng Nguyễn Thế Kiệt 2009 | Mạch điện, máy điện, linh kiện và mạch điện tử | Giữa kỳ và cuối kỳ trắc nghiệm. Chưa rõ tỉ lệ điểm |
+| MT1009 Phương pháp tính | Lê Thái Thanh, 2017 | Sai số, phương trình phi tuyến, hệ tuyến tính, nội suy và xấp xỉ, đạo hàm và tích phân, phương trình vi phân, bài toán biên, phương trình đạo hàm riêng | Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ và hình thức |
+| EN1003 Con người và môi trường | Lê Thị Thanh Mai, 2009 | Con người và phát triển, sinh thái và tài nguyên, tác động qua lại, chính sách và công cụ quản lý | Báo cáo nhóm và cuối kỳ. Chưa rõ tỉ lệ |
+
+Chỗ nào ghi "chưa rõ" thì hỏi, không tự đoán.
+
+### Chương của TR2005 (tạm, chờ slide)
+
+1. Ứng suất và biến dạng (Hibbeler chương 1, 2)
+2. Cơ tính vật liệu và định luật Hooke (3)
+3. Kéo, nén dọc trục (4)
+4. Xoắn (5)
+5. Biểu đồ lực cắt và mô men uốn (6)
+6. Ứng suất pháp và ứng suất cắt trong dầm (6, 7)
+7. Trạng thái ứng suất, vòng tròn Mohr và chuẩn bền (9, 10)
+8. Độ võng của dầm (12)
+9. Năng lượng và nguyên lý Castigliano, gồm chuyển vị giàn (14)
+
+Tải trọng kết hợp (8) và ổn định cột (13) chờ slide mới quyết định.
+
+Đề cuối kỳ 2022-2023 để đối chiếu: tự luận, 90 phút, được mang 2 tờ A4. Uốn dầm 4 điểm, xoắn 3 điểm, chuyển vị giàn 3 điểm.
+
+## Mỗi bài giảng
+
+1. **Mở bài bằng hiện tượng (phần đọc trước, 5–10 phút):** xem mục "Cách mở bài".
+2. **Đề bài dùng chung:** một vật, một bộ số liệu dùng xuyên suốt cả bài, có hình riêng.
+3. **Giảng từng ý:** hình nằm ngay cạnh ý nó giải thích.
+4. **Công thức dạng chữ:** giống slide, kèm điều kiện để dùng được.
+5. **Một bài mẫu** giải trọn tới đáp số.
+6. **Chỗ dễ nhầm:** cách đúng và cách nhầm thành hai hình cùng kích thước, cạnh nhau, đánh dấu chỗ lệch.
+7. **Chứng minh dài:** để cuối bài, bấm mới mở.
+
+Mỗi chương có một sổ công thức: công thức dạng chữ, nghĩa từng ký hiệu, dùng khi nào. Không có phần thẻ.
+
+## Cách mở bài
+
+Bài nào cũng đi theo thứ tự này. Mẫu: bài "Biểu đồ lực cắt và mô men uốn" (Mẫu 4).
+
+1. Một câu tả điều nhìn thấy được, chưa có thuật ngữ và ký hiệu: "Ấn xuống một cây dầm thì nó cong đi, nhưng không phải chỗ nào cũng cong như nhau."
+2. Hình đầu tiên chứng minh đúng câu đó. Hình vẽ hiện tượng, không vẽ đề bài, không ghi số liệu. Có phóng đại thì ghi rõ trong chú thích.
+3. Lời đọc hình: chỉ vào chỗ đáng chú ý nhất và nói nó dẫn tới hậu quả gì ("dễ gãy nhất ở đó").
+4. Hình có hai thứ dễ bị gộp làm một thì tách ra ngay: ghi tên cả hai lên hình, rồi nói mỗi thứ là gì ("chỗ cong gắt nhất" và "chỗ võng thấp nhất").
+5. Giới thiệu các đại lượng của bài, từng cái một, theo mục "Giới thiệu đại lượng mới".
+6. Sau đó mới tới đề bài với số liệu và ký hiệu.
+
+Câu mở đầu nên tránh: "Mỗi chỗ trên dầm chịu một mức khác nhau", vì người đọc không biết "mức" gì và hình bên dưới chỉ có số liệu của đề.
+
+Các chi tiết vẽ khác nhau trong hình (gối cố định, gối di động) thì chữ nói khác nhau ở đâu. Thứ nhìn vào là biết thì không ghi nhãn.
+
+## Giới thiệu đại lượng mới
+
+Áp dụng cho mọi đại lượng và khái niệm, ở mọi môn. Mỗi cái đi đủ bốn bước rồi mới sang cái tiếp theo:
+
+1. **Hiện tượng:** chuyện gì xảy ra, do cái gì gây ra ("gối đẩy phần bên trái lên, lực ấn đẩy phần bên phải xuống").
+2. **Hình riêng** cho hiện tượng đó, không dùng chung hình của đại lượng trước.
+3. **Định nghĩa:** một câu nói nó là gì ("lực kéo ngược chiều trượt gọi là lực cắt"). Câu "cho biết... mạnh tới đâu" chỉ nói công dụng, chưa phải định nghĩa. Đại lượng vẽ được thì có hình vẽ chính nó. Hai đại lượng đi thành cặp thì vẽ hai hình cùng kiểu, chỉ khác đúng đại lượng đang nói.
+4. **Khi nào nó lớn, khi nào nó nhỏ:** một câu.
+
+Có từ hai đại lượng trở lên thì:
+
+- Không giới thiệu hai đại lượng mới trong cùng một đoạn.
+- Đại lượng thứ hai do một hiện tượng khác gây ra thì mở một mục mới, có tiêu đề riêng.
+- Xong hết mới có một đoạn tách bạch: mỗi đại lượng làm việc gì.
+
+Mẫu: hai mục "Cái gì giữ cho dầm không gập lại" và "Cái gì giữ cho hai phần dầm không trượt lệch nhau" (Mẫu 4, Hình 5.2 và 5.3).
+
+Nối chữ với hình, để hai phần không rời nhau:
+
+- Đoạn trước hình nêu mốc (đang xét chỗ nào, gồm những phần nào) và câu hỏi mà hình sẽ trả lời.
+- Có nhiều bước thì vẽ một hình nhiều khung đánh số 1, 2, 3. Danh sách ngay dưới hình dùng đúng số đó.
+- Khung đầu vẽ chuyện xảy ra nếu không có đại lượng này. Khung sau vẽ vật thật, và đại lượng này chống lại chuyện đó ra sao.
+- Chiều của lực giữ suy từ chiều sắp xảy ra: sắp trượt lên thì bị kéo xuống, sắp gập xuống thì bị quay ngược lại.
+- Chuyển từ cả vật sang nhìn gần thì khoanh chỗ đó và có mũi tên dẫn.
+- Chữ "nên", "vậy" nào trong lời giảng cũng phải nhìn thấy được trên hình. Thiếu bước ở giữa thì thêm khung. Ví dụ: "giữ lấy nhau nên thành tác dụng quay" thiếu cặp lực đẩy ở mép trên, kéo ở mép dưới.
+- Không gọi mũi tên là "đen" hay "trắng", vì nền tối làm đổi màu. Gọi theo tên hoặc vị trí.
+
+Soát lại trước khi xong bài: liệt kê mọi thuật ngữ và ký hiệu mới, cái nào thiếu hình hoặc thiếu câu định nghĩa trước lần dùng đầu tiên thì sửa.
+
+## Cách viết bài giảng
+
+- Đọc từ trên xuống như đọc sách. Thứ gì chưa giải thích thì chưa nhắc tới, ký hiệu nào cũng nói nghĩa trước khi dùng.
+- Con số, phép nhân, khẳng định nào cũng kèm lý do. Lý do dừng ở mức đủ để chọn đúng công thức và thế đúng số.
+- Đừng liệt kê số đã tính rồi rút ra quy luật. Nói đại lượng nào tỉ lệ với đại lượng nào và vì sao, rồi mới tới phép nhân.
+- Đại lượng vẽ được (lực, độ dài, ứng suất) thì vẽ chính nó, không bọc thêm câu chuyện.
+- Dùng lại kết quả của phần trước thì ghi lại ngay tại đó: tên, công thức, giá trị.
+- Bước biến đổi không hiển nhiên thì giải thích vì sao vế trái bằng vế phải.
+- Công thức phức tạp nằm riêng một dòng.
+- Câu nào cũng nêu rõ đang nói về vật nào, nhất là câu "Nếu... thì..." đứng sau một câu có nhắc nhiều vật. Không bỏ chủ ngữ, không dùng "nó", "chúng", "hai phần" khi có thể hiểu sang vật khác.
+  - Dễ nhầm: "Gối đẩy phần bên trái lên, lực ấn đẩy phần bên phải xuống. Nếu không dính vào nhau, hai phần sẽ trượt lệch." Đọc nhanh thì tưởng gối và lực ấn dính vào nhau.
+  - Rõ: "Gối đẩy phần bên trái lên, lực ấn đẩy phần bên phải xuống. Nếu hai phần của dầm không dính vào nhau thì chúng sẽ trượt lệch."
+  - Cách soát: đọc riêng từng câu, che câu trước đi, vẫn biết ngay câu đó nói về vật nào.
+- Tránh chữ dễ hiểu lầm về vị trí như "sát", và chữ "phải" theo nghĩa bắt buộc khi đang nói về trái, phải.
+
+## Hình
+
+Nội dung:
+
+- Mỗi khái niệm mới có ít nhất một hình. Tên, số và ký hiệu trong hình giống hệt trong chữ.
+- Hình chỉ ghi thứ đã cho hoặc đã nói ở phần chữ phía trên.
+- Lời đọc hình theo số 1, 2, 3, mỗi dòng chỉ vào một phần của hình, nói vì sao ra như vậy.
+- Mỗi khung một nguyên nhân. Có phóng đại hay đơn giản hóa thì ghi rõ.
+- Quá trình thay đổi theo thời gian hay theo tải thì có thêm hoạt họa, xem mục "Hoạt họa".
+
+Cách vẽ (theo lối vẽ của sách Munson 7E, chỉ học lối vẽ, không chép hình trong sách):
+
+- Vật rắn: tô nhạt, viền mảnh màu đậm. Gối đỡ vẽ tam giác hoặc con lăn trên một khối nền.
+- Lực tập trung: một mũi tên đậm. Đại lượng phân bố hoặc biểu đồ: vùng tô nhạt, bên trong là các mũi tên mảnh cách đều, dài đúng bằng giá trị tại chỗ đó.
+- Ký hiệu in nghiêng, có chân. Chữ thường trong hình không chân.
+- Kích thước: đường mảnh, mũi tên hai đầu, số nằm giữa đường.
+- Tên bộ phận đặt ngoài vật, có đường chỉ mảnh dẫn tới đúng chỗ.
+- Hình nhiều khung đánh (a), (b), các khung thẳng hàng theo cùng trục x.
+- Chú thích nằm dưới hình, thẳng lề trái với chữ: "Hình 5.1" rồi tới một câu tả ngắn. Số hình theo chương.
+- Mũi tên: đầu nằm đúng theo hướng của thân tại điểm cuối. Với cung cong thì tính theo tiếp tuyến của cung, không đặt đầu bằng mắt.
+- Mũi tên trong biểu đồ chạm đúng đường biểu đồ, và luôn có một mũi tên ở chỗ giá trị lớn nhất. Viền biểu đồ không vẽ chồng lên trục.
+- Phóng to 3 lần để soát từng hình trước khi đưa lên.
+- Vẽ bằng SVG, rộng tối đa 700 px. Trên laptop, mỗi hình kèm chú thích nằm trọn trong một màn hình cao 830 px. Chữ trong hình to hơn khi ở điện thoại, dùng biến màu để đổi theo nền sáng và nền tối.
+
+## Hoạt họa
+
+Mẫu: Hình 5.1, 5.2, 5.3 và 5.6 của Mẫu 4, và trang "Hoạt họa thử".
+
+Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt cắt di chuyển, chuyển từ cả vật sang nhìn gần. Thứ đứng yên (đề bài, vị trí mặt cắt) thì chỉ dùng hình tĩnh.
+
+- Hình tĩnh luôn hiện sẵn để lướt lại khi ôn. Bấm nút mới chạy, không tự chạy khi cuộn tới.
+- Cả bài dùng một vật duy nhất, đi qua từng cảnh. Vật không đổi hình dạng, vị trí hay màu một cách đột ngột giữa hai cảnh.
+- Chia thành bước, số bước trùng với số trong danh sách dưới hình. Dòng của bước đang chạy được tô nổi. Mỗi bước chạy xong thì dừng, người đọc bấm mới sang bước sau.
+- Bước cuối có nút quay về hình tĩnh đủ các khung.
+- Thứ tự từ trên xuống: hình, tên tình huống, lời giải thích, thanh kéo, nút bấm. Tên tình huống không đặt trên hình, vì người đọc nhìn hình trước rồi mới đọc.
+- Màu của vật đi theo đại lượng đang nói (dầm đậm dần theo độ cong), tắt màu ở cảnh không nói tới nó.
+- Nhìn gần thì phóng máy quay vào đúng chỗ đó, không nhảy sang hình khác.
+- Đại lượng nào người đọc tự thay đổi được thì có thanh kéo: lực ấn, vị trí mặt cắt. Thanh kéo kèm giá trị đang có.
+- Hình dạng tính từ công thức thật (đường võng, *V*, *M*), chỉ phóng đại độ lớn và có ghi rõ.
+- Mỗi bước 1–4 giây. Máy bật "giảm chuyển động" thì hiện luôn trạng thái cuối.
+- Sân khấu, thanh điều khiển và danh sách nằm chung một màn hình laptop.
+- Viết một khung vẽ dùng chung cho cả môn (dầm, thanh, trục, mũi tên, máy quay, các bước), mỗi bài chỉ khai báo cảnh.
+
+## Luyện tập
+
+| Kiểu | Người học làm gì | Dùng cho |
+| --- | --- | --- |
+| Chọn cách giải | Chọn phương pháp và công thức, chưa tính | TR2005, EE2011, MT1009 |
+| Bài làm dở | Lời giải có sẵn, điền bước cuối, lần sau điền hai bước cuối, rồi tới tự giải trọn | TR2005, EE2011, MT1009 |
+| Giải trọn từng bước | Nhập kết quả từng bước tới đáp số | TR2005, EE2011, MT1009 |
+| Tìm bước sai | Đọc một lời giải có đúng một lỗi thật, chỉ ra dòng sai | TR2005, EE2011, MT1009 |
+| Chọn biểu đồ đúng | Phương án sai lấy từ lỗi thật: sai dấu, thiếu bước nhảy, sai dạng đường cong | TR2005 |
+| Trắc nghiệm, điền số | Trả lời nhanh sau mỗi bài | Cả 5 môn, nhiều nhất ở SP1031 và EE2011 |
+
+Khi làm sai một bước:
+
+1. Dừng ở bước sai đầu tiên, không hiện cả lời giải.
+2. Nói vì sao bước đó sai, dựa trên con số vừa nhập.
+3. Nhắc lại công thức dạng chữ của đúng bước đó, rồi mới thế số.
+4. Người học sửa và làm tiếp từ bước đó.
+5. Lưu bước đó lại, gặp lại với bộ số khác sau 2 ngày, 10 ngày, 25 ngày. Đúng thì giãn sang mốc sau, sai thì quay về mốc đầu. Các mốc này là điểm bắt đầu, chỉnh theo thực tế.
+
+Thứ tự luyện trong một chương:
+
+1. Bài làm dở, ngay sau bài mẫu, để không nhảy thẳng từ xem sang tự giải.
+2. Giải trọn từng bước.
+3. Tìm bước sai, chỉ dùng sau khi đã xem bài đúng của dạng đó. Mỗi bài một lỗi, các dòng khác đều đúng.
+4. Trộn với các chương đã học, đề không ghi thuộc chương nào, để tự nhận ra dạng như lúc thi.
+
+Quy tắc soạn câu:
+
+- Đáp số tính bằng script, rồi được giải lại độc lập khi chưa xem đáp án. Loại câu có đáp án không chắc chắn.
+- Bộ số khác được tạo sẵn và kiểm từng bộ, lời giải dùng đúng số của bộ đó.
+- Chọn số sao cho mỗi cách làm sai hay gặp ra một đáp số riêng, không trùng nhau và không trùng đáp số đúng. Nhờ vậy nhìn con số là biết nhầm ở đâu.
+- Không dùng phương án "Cả A và B đều đúng".
+- Phương án đúng không được luôn là phương án dài nhất.
+- Mỗi câu có mã cố định theo môn và chương.
+
+## Thiết kế
+
+Mẫu đang dùng: Mẫu 4 (kết hợp).
+
+- **Bố cục:** một cột chữ rộng tối đa 750 px, nằm giữa màn hình, chữ rồi tới hình rồi tới lời đọc hình, đọc từ trên xuống không phải nhìn qua lại. Không đặt ghi chú ở lề. Trang chủ được phá cách, trang bài học giữ yên tĩnh.
+- **Kiểu chữ:** STIX Two Text cho bài giảng, tiêu đề và công thức (dự phòng: Tinos, Times New Roman). Source Sans 3 cho chữ trong hình, nút bấm và thanh đầu trang. Chữ bài giảng 23 px trên laptop, 20 px trên điện thoại, giãn dòng 1.62.
+- **Ký hiệu** in nghiêng ở mọi nơi: trong chữ, công thức, hình và phần báo lỗi.
+- **Màu theo đại lượng**, giống nhau trong chữ, công thức và hình. TR2005: tải đỏ, lực cắt xanh, mô men vàng nâu. Đại lượng mới thì thêm vào bảng màu chung, không tự chọn theo từng bài.
+
+| Vai trò | Nền sáng | Nền tối |
+| --- | --- | --- |
+| Nền trang | #F2F5F8 | #131A21 |
+| Chữ | #16202B | #ECF0F4 |
+| Chữ phụ, đường kích thước | #4A5866 | #A3B2C0 |
+| Khung lựa chọn | #FFFFFF | #1D2730 |
+| Vật rắn | #BCC8D6 | #4A5A6A |
+| Tải P | #BF2F1A | #FF8E78 |
+| Lực cắt V, vùng tô | #1D4FB4, #CBDAF7 | #93B7FF, #21386A |
+| Mô men M, vùng tô | #7A5000, #F9DD9A | #F1C255, #55420F |
+| Lực dọc N | #6A3AA2 | #CDA9FF |
+| Ứng suất pháp σ | #0B6B4B | #79DDB3 |
+| Ứng suất cắt τ | #0A6480 | #86D3EC |
+| Biến dạng ε, γ, δ | #9C2468 | #FF9FCE |
+
+- Nền sáng mặc định, có nút đổi nền tối.
+- Dùng tốt trên laptop và điện thoại, công thức và bảng không tràn ngang.
+
+## Kỹ thuật
+
+- Trang tĩnh, repo công khai, đăng bằng GitHub Pages qua Actions. Không tài khoản, không máy chủ.
+- Tiến độ lưu trong trình duyệt, có nút xuất và nhập file để chuyển máy.
+- Thời khóa biểu do người dùng tự nhập, lưu trong trình duyệt, không ghi vào repo.
+- Trang chủ dựa vào thời khóa biểu để hiện bài cần đọc trước và bài cần xem lại.
+- HTML, CSS và JavaScript thường, không có bước đóng gói. Mở `index.html` bằng trình duyệt là chạy.
+- `js/ve.js` vẽ hình và chạy từng bước, `js/luyen.js` làm phần luyện tập, `js/khung.js` làm trang chủ, thời khóa biểu và tiến độ. Bài mới chỉ thêm file trong `noidung/`, không sửa ba file này nếu không cần.
+- Thêm bài: tạo file trong `noidung/<môn>/<chương>/`, ghi mã bài vào `noidung/mon.js`, thêm một dòng `<script>` vào `index.html`. Lấy các bài của chương 1 làm khuôn.
+- Không đổi mã bài và mã câu luyện tập đã có, vì tiến độ lưu theo các mã đó.
+- Trước khi báo xong thì chạy `python3 kiem/kiem.py` và `python3 kiem/tuong_phan.py`. Câu luyện tập mới thì viết thêm cách giải riêng trong `kiem.py`, không chép lại công thức của web.
+- Nội dung tách khỏi giao diện, mỗi chương một thư mục. Ký hiệu và quy ước dấu của mỗi môn để trong một file riêng.
+- Mỗi bài gắn nhãn "theo đề cương" hoặc "đã khớp slide".
+- CI kiểm tra đáp số và độ tương phản. Chỉ gộp PR khi CI qua. Tràn ngang thì mở trang ở bề rộng 390 px để xem trước khi gộp.
+
+## Không làm
+
+- Không đưa slide, giáo trình hay ảnh đề thi lên repo.
+- Không bắt tự vẽ biểu đồ trên web.
+- Không dựng thi thử khi chưa biết cấu trúc đề. TR2005 tạm luyện theo dạng đề 2022-2023, ghi rõ là đề cũ.
+- Không soạn trọn 4 môn còn lại khi TR2005 chưa được học thử xong.
+
+## Thứ tự làm
+
+1. Chốt mẫu thiết kế.
+2. Khung web: trang chủ, đủ 5 môn, xuất và nhập tiến độ.
+3. Chương 1 của TR2005 làm chương mẫu, chờ duyệt.
+4. Các chương TR2005 còn lại theo đúng thứ tự, xong trước 13/01/2027.
+5. Một bài mẫu cho mỗi môn còn lại.
+6. Có slide thì khớp lại ký hiệu, thứ tự bài, rồi đổi nhãn.
+
+TR2005 xong khi:
+
+- [ ] Đủ 9 chương, chương nào cũng có bài giảng, bài mẫu và luyện tập
+- [ ] Đại lượng mới nào cũng có hình riêng và câu định nghĩa trước lần dùng đầu tiên
+- [ ] Mọi đáp số qua script và lượt giải độc lập
+- [ ] Chỉ dùng kiến thức trên web là giải trọn được đề cuối kỳ 2022-2023
+- [ ] Học thử một chương mà không cần hỏi thêm mới hiểu
+- [ ] Mở trên điện thoại không bị tràn

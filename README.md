@@ -1,0 +1,23 @@
+# HK262: web tự học
+
+Web tự học cho năm môn học kỳ 2: TR2005 Cơ học vật rắn biến dạng, SP1031 Triết học Mác - Lênin, EE2011 Kỹ thuật điện - điện tử, MT1009 Phương pháp tính, EN1003 Con người và môi trường.
+
+Mở `index.html` bằng trình duyệt là dùng được, không cần cài gì.
+
+## Đang có
+
+- Chương 1 của TR2005: 6 bài giảng, 16 câu trên trang luyện tập, sổ công thức.
+- Thời khóa biểu và tiến độ, lưu trong trình duyệt của người dùng. Chuyển sang máy khác bằng file hoặc mã.
+
+Nội dung chương 1 soạn theo đề cương, chưa khớp với slide của lớp.
+
+## Kiểm
+
+```
+python3 kiem/kiem.py         # giải lại mọi câu và so với đáp số trong web
+python3 kiem/tuong_phan.py   # độ tương phản của chữ
+```
+
+Cần Python 3 và Node. Quy tắc soạn bài nằm trong `CLAUDE.md`.
+
+Không đưa slide, giáo trình hay ảnh đề vào repo này, vì repo công khai.
