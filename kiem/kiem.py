@@ -15,11 +15,40 @@ def giai(q, b):
     if q == 'c1-day':
         g = b['h'] / (b['L'] * 1000); dl = g * b['c'] * 1000; return [dl, dl / (b['l'] * 1000)]
     if q == 'c1-goc': g = math.atan(b['s'] / b['h']); return [g, math.pi / 2 - g]
+def giai2(q, b):
+    # chương 2: giải bằng đường khác với web (năng lượng, độ cứng lò xo, đơn vị SI, dò dần)
+    if q in ('c2-do1', 'c2-do2', 'c2-thanh'):
+        # mỗi đoạn như một lò xo k = EA/L; độ giãn cả thanh kiểm bằng công của hai lực ngoài
+        E = b['E'] * 1e9; k1 = E * b['A1'] * 1e-6 / (b['L1'] / 1e3); k2 = E * b['A2'] * 1e-6 / (b['L2'] / 1e3); n1, n2 = b['N1'] * 1e3, b['N2'] * 1e3
+        uB = n1 / k1; uC = uB + n2 / k2; cong = .5 * (n1 - n2) * uB + .5 * n2 * uC; the = n1 ** 2 / 2 / k1 + n2 ** 2 / 2 / k2
+        assert abs(cong - the) < 1e-9 * the and max(n1 / b['A1'], n2 / b['A2']) < b['Y'], (q, b)
+        return [k1 * uB / b['A1'], k2 * (uC - uB) / b['A2'], uB * 1e3, (uC - uB) * 1e3, uC * 1e3]
+    if q == 'c2-E':
+        k = b['F'] * 1e3 / (b['dl'] / 1e3); A = r2(b['d'] / 1e3); E = k * (b['L'] / 1e3) / A; e = b['dl'] / b['L']; return [E * e / 1e6, e, E / 1e9]
+    if q == 'c2-du':
+        # chiều dài lúc kéo, rồi bỏ bớt ứng suất từng nấc nhỏ và cho thanh co lại
+        dai = b['L'] * (1 + b['e']); n = 1000
+        for _ in range(n): dai -= b['L'] * (b['s'] / n) / (b['E'] * 1e3)
+        du = dai - b['L']; assert b['s'] > b['Y']; return [b['e'] - du / b['L'], du / b['L'], du]
+    if q == 'c2-cp':
+        pt = 100 * b['Lf'] / b['L'] - 100; h = b.get('Y') if pt >= 5 else b['U']; return [pt, h, h / b['fs']]
+    if q == 'c2-poat':
+        # E = 2G(1 + v): tính đường kính mới rồi trừ
+        s = b['F'] * 1e3 / r2(b['d']); G = b['E'] * 1e3 / 2 / (1 + b['nu']); e = s / (2 * G * (1 + b['nu'])); lat = (b['E'] * 1e3 / 2 / G - 1) * -e; assert s < 200; return [s, e, b['d'] - b['d'] * (1 + lat)]
+    if q == 'c2-nu':
+        e = b['dl'] / b['L']; t = 1 - (b['d'] - b['dd']) / b['d']; s = b['E'] * e  # góc trượt lớn nhất = e + t, ứng suất cắt lớn nhất = s/2
+        assert 0 < t / e < .5; return [e, t, t / e, (s / 2) / (e + t)]
+    if q == 'c2-dem':
+        k = b['G'] * 1e6 * (b['a'] / 1e3) * (b['w'] / 1e3) / (b['h'] / 1e3); F = k * b['s'] / 1e3; t = F / (b['a'] * b['w']); return [math.atan(b['s'] / b['h']), t, F]
+    if q == 'c2-dk':
+        dat = lambda d, gh: b['N'] * 1e3 / r2(d) <= gh; gian = lambda d: b['N'] * 1e3 * b['L'] / (b['E'] * 1e3 * r2(d)) <= b['dl']
+        do = lambda f: next(x / 1000 for x in range(1, 100000) if f(x / 1000)); d1 = do(lambda d: dat(d, b['Y'] / b['fs'])); d2 = do(gian); d = max(d1, d2)
+        return [b['N'] * 1e3 / r2(d1), b['N'] * 1e3 / r2(d2), b['N'] * 1e3 / r2(d), d]
 gan = lambda a, b, t=.012: abs(a - b) <= max(abs(b) * t, 1e-9)
 for q in D['cau']:
     if q['loai'] == 'buoc':
         for x in q['bo']:
-            dung = giai(q['id'], x['b'])
+            dung = (giai2 if q['id'].startswith('c2') else giai)(q['id'], x['b'])
             if len(dung) != len(x['buoc']): loi.append((q['id'], 'số bước'))
             for i, (s, d) in enumerate(zip(x['buoc'], dung)):
                 dem += 1
@@ -37,7 +66,11 @@ if D['hinhLoi']: loi.append(('hình lỗi', D['hinhLoi']))
 if D['thieu']: loi.append(('thiếu', D['thieu']))
 # số trong bài mẫu và phần dễ nhầm
 P = math.pi
-for ten, a, b in [('σAB', 50000 / 1000, 50), ('σBC', 30000 / 300, 100), ('A20', r2(20), 314), ('4A20', P * 400, 1257), ('A16', r2(16), 201.1), ('τ1', 20000 / r2(16), 99.5), ('τ2', 10000 / r2(16), 49.7), ('σcp', 240 / 1.6, 150), ('A', 50000 / 150, 333.3), ('d', math.sqrt(4 * 50000 / 150 / P), 20.6), ('A22', r2(22), 380.1), ('σ22', 50000 / r2(22), 131.5), ('σ20', 50000 / r2(20), 159.2), ('δ', 6 * 2 / 3, 4), ('γ', 2 / 50, .04), ('θ', P / 2 - .04, 1.531), ('θ độ', math.degrees(P / 2 - .04), 87.7), ('γ độ', math.degrees(.04), 2.29), ('tan', math.tan(.04), .04002), ('ts1', 60000 / 800, 75), ('ts2 A', r2(18), 254.5), ('ts2', 20000 / r2(18), 78.6), ('ts3 A', 70000 / 150, 466.7), ('ts3 d', math.sqrt(4 * 70000 / 150 / P), 24.4), ('ts3 22', 70000 / r2(22), 184), ('đứt mảnh', 80000 / 200, 400)]:
+for ten, a, b in [('σAB', 50000 / 1000, 50), ('σBC', 30000 / 300, 100), ('A20', r2(20), 314), ('4A20', P * 400, 1257), ('A16', r2(16), 201.1), ('τ1', 20000 / r2(16), 99.5), ('τ2', 10000 / r2(16), 49.7), ('σcp', 240 / 1.6, 150), ('A', 50000 / 150, 333.3), ('d', math.sqrt(4 * 50000 / 150 / P), 20.6), ('A22', r2(22), 380.1), ('σ22', 50000 / r2(22), 131.5), ('σ20', 50000 / r2(20), 159.2), ('δ', 6 * 2 / 3, 4), ('γ', 2 / 50, .04), ('θ', P / 2 - .04, 1.531), ('θ độ', math.degrees(P / 2 - .04), 87.7), ('γ độ', math.degrees(.04), 2.29), ('tan', math.tan(.04), .04002), ('ts1', 60000 / 800, 75), ('ts2 A', r2(18), 254.5), ('ts2', 20000 / r2(18), 78.6), ('ts3 A', 70000 / 150, 466.7), ('ts3 d', math.sqrt(4 * 70000 / 150 / P), 24.4), ('ts3 22', 70000 / r2(22), 184), ('đứt mảnh', 80000 / 200, 400),
+    # chương 2
+    ('chảy lần', 240 / (30000 / 300), 2.4), ('chảy B', 240 * 300 / 30000 * 20, 48), ('chảy C', 240 * 300 / 1000, 72), ('chảy AB', (48000 + 72000) / 1000, 120), ('δAB', 50e3 * 400 / (200e3 * 1000), .10), ('δBC', 30e3 * 300 / (200e3 * 300), .15), ('δ', 50e3 * 400 / 2e8 + 30e3 * 300 / 6e7, .25), ('nhầm GPa', 300 * 1.5, 450), ('εe', 240 / 2e5, .0012), ('εp', .01 - 240 / 2e5, .0088), ('dư', 300 * .01 - 240 * 300 / 2e5, 2.64),
+    ('thép cp', 240 / 2, 120), ('gang cp', 180 / 2, 90), ('240/1.6', 240 / 1.6, 150), ('400/1.6', 400 / 1.6, 250), ('lat', .3 * 100 / 2e5, .00015), ('Δd', .3 * 100 / 2e5 * 20, .003), ('Δd nhầm', .3 * 100 / 2e5 * 300, .045), ('đệm τ', .6 * 2 / 50, .024), ('đệm F', .6e6 * .02 * .002 / .05, 480), ('G', 200 / 2.6, 76.9), ('γ', 100 / 76900, .0013), ('γ nhầm', 100 / 2e5, .0005), ('E/G', 2 * 1.3, 2.6),
+    ('ts1 σ', 56000 / 400, 140), ('ts1 δ', 56000 * 1500 / (2e5 * 400), 1.05), ('ts2 e', 320 / 2e5, .0016), ('ts2 δ', 500 * .018 - 320 * 500 / 2e5, 8.2), ('ts3 long', 105 / 7e4, .0015), ('ts3 lat', .33 * 105 / 7e4, .000495), ('ts3 sai', .000495 * 200, .099), ('ts3', .33 * 105 / 7e4 * 30, .0149)]:
     dem += 1
     if abs(a - b) > 10 ** -(len(str(b).split('.')[1]) if '.' in str(b) else 0) * .51: loi.append(('bài mẫu', ten, a, b))
 print(f'{dem} phép kiểm, {len(loi)} lỗi'); [print(' ', x) for x in loi]; sys.exit(bool(loi))
