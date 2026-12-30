@@ -79,11 +79,11 @@ Mẫu: hai mục "Cái gì giữ cho dầm không gập lại" và "Cái gì gi�
 Nối chữ với hình, để hai phần không rời nhau:
 
 - Đoạn trước hình nêu mốc (đang xét chỗ nào, gồm những phần nào) và câu hỏi mà hình sẽ trả lời.
-- Có nhiều bước thì vẽ một hình nhiều khung đánh số 1, 2, 3. Danh sách ngay dưới hình dùng đúng số đó.
-- Khung đầu vẽ chuyện xảy ra nếu không có đại lượng này. Khung sau vẽ vật thật, và đại lượng này chống lại chuyện đó ra sao.
+- Có nhiều bước thì làm một hình chạy từng bước (xem mục "Hoạt họa"). Lời của bước nào chỉ hiện khi hình đang ở bước đó.
+- Bước đầu cho thấy chuyện xảy ra nếu không có đại lượng này. Bước sau là vật thật, và đại lượng này chống lại chuyện đó ra sao.
 - Chiều của lực giữ suy từ chiều sắp xảy ra: sắp trượt lên thì bị kéo xuống, sắp gập xuống thì bị quay ngược lại.
 - Chuyển từ cả vật sang nhìn gần thì khoanh chỗ đó và có mũi tên dẫn.
-- Chữ "nên", "vậy" nào trong lời giảng cũng phải nhìn thấy được trên hình. Thiếu bước ở giữa thì thêm khung. Ví dụ: "giữ lấy nhau nên thành tác dụng quay" thiếu cặp lực đẩy ở mép trên, kéo ở mép dưới.
+- Chữ "nên", "vậy" nào trong lời giảng cũng phải nhìn thấy được trên hình. Thiếu chỗ nối ở giữa thì thêm một bước. Ví dụ: "giữ lấy nhau nên thành tác dụng quay" thiếu cặp lực đẩy ở mép trên, kéo ở mép dưới.
 - Không gọi mũi tên là "đen" hay "trắng", vì nền tối làm đổi màu. Gọi theo tên hoặc vị trí.
 
 Soát lại trước khi xong bài: liệt kê mọi thuật ngữ và ký hiệu mới, cái nào thiếu hình hoặc thiếu câu định nghĩa trước lần dùng đầu tiên thì sửa.
@@ -109,9 +109,9 @@ Nội dung:
 
 - Mỗi khái niệm mới có ít nhất một hình. Tên, số và ký hiệu trong hình giống hệt trong chữ.
 - Hình chỉ ghi thứ đã cho hoặc đã nói ở phần chữ phía trên.
-- Lời đọc hình theo số 1, 2, 3, mỗi dòng chỉ vào một phần của hình, nói vì sao ra như vậy.
-- Mỗi khung một nguyên nhân. Có phóng đại hay đơn giản hóa thì ghi rõ.
-- Quá trình thay đổi theo thời gian hay theo tải thì có thêm hoạt họa, xem mục "Hoạt họa".
+- Hình đứng yên có nhiều phần thì lời đọc hình theo số 1, 2, 3, mỗi dòng chỉ vào một phần của hình, nói vì sao ra như vậy.
+- Mỗi khung hay mỗi bước một nguyên nhân. Có phóng đại hay đơn giản hóa thì ghi rõ.
+- Quá trình thay đổi theo thời gian hay theo tải thì dùng hình chạy từng bước, xem mục "Hoạt họa".
 
 Cách vẽ (theo lối vẽ của sách Munson 7E, chỉ học lối vẽ, không chép hình trong sách):
 
@@ -129,21 +129,22 @@ Cách vẽ (theo lối vẽ của sách Munson 7E, chỉ học lối vẽ, khôn
 
 ## Hoạt họa
 
-Mẫu: Hình 5.1, 5.2, 5.3 và 5.6 của Mẫu 4, và trang "Hoạt họa thử".
+Mẫu: các hình chạy từng bước trong chương 1 của TR2005 (`HK.hinh` trong `js/ve.js`).
 
 Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt cắt di chuyển, chuyển từ cả vật sang nhìn gần. Thứ đứng yên (đề bài, vị trí mặt cắt) thì chỉ dùng hình tĩnh.
 
-- Hình tĩnh luôn hiện sẵn để lướt lại khi ôn. Bấm nút mới chạy, không tự chạy khi cuộn tới.
+- Hình mở thẳng ở đầu bước 1, chỉ có một hình trên trang. Không xếp các bước thành nhiều hình tĩnh từ trên xuống, vì vừa khó hình dung vừa rối mắt. Bấm nút mới chạy, không tự chạy khi cuộn tới.
 - Cả bài dùng một vật duy nhất, đi qua từng cảnh. Vật không đổi hình dạng, vị trí hay màu một cách đột ngột giữa hai cảnh.
-- Chia thành bước, số bước trùng với số trong danh sách dưới hình. Dòng của bước đang chạy được tô nổi. Mỗi bước chạy xong thì dừng, người đọc bấm mới sang bước sau.
-- Bước cuối có nút quay về hình tĩnh đủ các khung.
-- Thứ tự từ trên xuống: hình, tên tình huống, lời giải thích, thanh kéo, nút bấm. Tên tình huống không đặt trên hình, vì người đọc nhìn hình trước rồi mới đọc.
+- Chia thành bước. Mỗi bước chạy xong thì dừng để người đọc đọc lời, bấm mới sang bước sau. Chỉ hiện lời của bước đang xem.
+- Hàng điều khiển giống trình phát video: thanh tiến độ chia đoạn theo bước, có số và bấm được, rồi bốn nút icon: đặt lại, lùi một bước, chạy hoặc tạm dừng, tới một bước. Nút icon có tên khi rê chuột và cho trình đọc màn hình. Hình chỉ có một bước thì bỏ số và hai nút lùi, tới.
+- Hàng điều khiển đứng yên một chỗ khi đổi bước, dù lời của các bước dài ngắn khác nhau.
+- Thứ tự từ trên xuống: hình, tên tình huống, lời giải thích, thanh kéo, hàng điều khiển. Tên tình huống không đặt trên hình, vì người đọc nhìn hình trước rồi mới đọc.
 - Màu của vật đi theo đại lượng đang nói (dầm đậm dần theo độ cong), tắt màu ở cảnh không nói tới nó.
 - Nhìn gần thì phóng máy quay vào đúng chỗ đó, không nhảy sang hình khác.
-- Đại lượng nào người đọc tự thay đổi được thì có thanh kéo: lực ấn, vị trí mặt cắt. Thanh kéo kèm giá trị đang có.
+- Đại lượng nào người đọc tự thay đổi được thì có thanh kéo: lực ấn, vị trí mặt cắt. Thanh kéo kèm giá trị đang có, chạy liền không nhảy nấc. Con số được làm tròn, còn hình thì không. Chỗ ghi con số rộng cố định để thanh kéo không co giãn khi đang kéo.
 - Hình dạng tính từ công thức thật (đường võng, *V*, *M*), chỉ phóng đại độ lớn và có ghi rõ.
 - Mỗi bước 1–4 giây. Máy bật "giảm chuyển động" thì hiện luôn trạng thái cuối.
-- Sân khấu, thanh điều khiển và danh sách nằm chung một màn hình laptop.
+- Hình, lời và hàng điều khiển nằm gọn trong một màn hình laptop.
 - Viết một khung vẽ dùng chung cho cả môn (dầm, thanh, trục, mũi tên, máy quay, các bước), mỗi bài chỉ khai báo cảnh.
 
 ## Luyện tập

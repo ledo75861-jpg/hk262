@@ -24,7 +24,7 @@ const hai = { // thanh thẳng bị kéo hai đầu, cắt ở giữa
 };
 const de = { so: '1.2', chuThich: 'Thanh bậc *ABC*. Lực ở *B* vẽ lệch lên cho dễ thấy, thật ra nằm đúng trục thanh.', khung: [0, 0, 600, 200], p0: {}, ve(b) { b.tuong(70, 30, 122); c1.thanh(b, 76); c1.luc(b, 76); c1.ten(b, 76); b.kt(X(0), c1.xB, 166, '400 mm', { g: 46 }).kt(c1.xB, c1.xC, 166, '300 mm', { g: 46 }); } };
 const N = x => x < 400 ? 50 : 30;
-const quet = { so: '1.3', chuThich: 'Phần thanh được giữ lại và biểu đồ lực dọc *N*.', nut: 'Cho mặt cắt chạy từ *C* về *A*', khung: [0, 0, 600, 300], p0: { x: 690 },
+const quet = { so: '1.3', chuThich: 'Phần thanh được giữ lại và biểu đồ lực dọc *N*.', khung: [0, 0, 600, 300], p0: { x: 690 },
   ve(b, p) {
     const y = 76, x = X(p.x), y0 = 262; b.tuong(70, 30, 122); if (p.x > 1) c1.thanh(b, y, { den: p.x, m: .35 }); c1.thanh(b, y, { tu: p.x }); c1.luc(b, y); if (p.x > 400) b.duong('M0 0'); c1.ten(b, y);
     b.duong(`M${HK.f(x)} 28V${y0}`, { c: 'ink', w: 1.8, da: '8 6' }).ten(x, y, x - N(p.x) * 1.15, y, 'n', 4.5, 18).chu(x < 178 ? x + 10 : x - 10, y - 46, `*N* = ${N(p.x)} kN`, { a: x < 178 ? '' : 'phai', c: 'n' });

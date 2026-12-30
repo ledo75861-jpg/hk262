@@ -1,14 +1,14 @@
 (() => {
-const thang = { so: '4.1', chuThich: 'Mức làm thép hỏng, mức cho phép và mặt cắt thanh cần có khi lực dọc là 50 kN.', khung: [0, 0, 600, 300], gom: 0, p0: { fs: 1, a: 0, c: 0 },
+const thang = { so: '4.1', chuThich: 'Mức làm thép hỏng, mức cho phép và mặt cắt thanh cần có khi lực dọc là 50 kN.', khung: [0, 0, 600, 300], p0: { fs: 1, a: 0, c: 0 },
   ve(b, p) {
     const y0 = 262, k = .9, yh = y0 - 240 * k, al = 240 / p.fs, ya = y0 - al * k, A = 50000 / al, r = Math.sqrt(A / Math.PI) * 4.1;
     b.hcn(96, yh, 60, 240 * k, { f: 'mt', c: 'none', o: p.a }).hcn(96, ya, 60, al * k, { f: 'st', c: 'none', o: p.a }).hcn(96, yh, 60, 240 * k, { f: 'none' });
     for (let i = 0; i <= 240; i += 60) b.duong(`M88 ${y0 - i * k}h8`, { c: 'ink', w: 1.6 }).chu(82, y0 - i * k + 7, i, { a: 'phai' });
     b.chu(126, 34, 'MPa', { a: 'giua' }).duong(`M90 ${yh}h80`, { c: 'p', w: 3.5 }).chu(178, yh + 7, 'Thép hỏng', { c: 'p' }).duong(`M90 ${HK.f(ya)}h80`, { c: 's', w: 3.5, o: p.a }).chu(178, Math.max(ya + 7, yh + 34), 'Cho phép', { c: 's', o: p.a });
-    b.tron(450, 140, r, { o: p.c }).kt(450 - r, 450 + r, 140, `${HK.f(2 * r / 4.1)}`, { g: 26, doc: 0, o: p.c }).chu(450, 284, 'Đường kính cần có (mm)', { a: 'giua', o: p.c });
+    b.tron(450, 140, r, { o: p.c }).kt(450 - r, 450 + r, 140, `${HK.f(2 * Math.sqrt(50000 * Math.round(p.fs * 10) / 2400 / Math.PI))}`, { g: 26, doc: 0, o: p.c }).chu(450, 284, 'Đường kính cần có (mm)', { a: 'giua', o: p.c });
   },
   canh: [{ ten: 'Mức làm thép hỏng', chu: 'Loại thép này hỏng khi ứng suất lên tới 240 MPa. Nếu cho thanh làm việc ngay dưới mức đó thì chỉ cần lực lớn hơn dự tính một chút là thanh hỏng.', buoc: [[600, {}]] },
-    { ten: 'Chừa một khoảng an toàn', chu: 'Người thiết kế chọn một mức thấp hơn và không cho ứng suất vượt quá mức đó. Mức cho phép càng thấp thì thanh càng an toàn, nhưng mặt cắt thanh cần to hơn nên tốn thép hơn.', buoc: [[500, { a: 1, c: 1 }], [1800, { fs: 1.6 }]], keo: { ten: 'Kéo để hạ mức cho phép', k: 'fs', min: 1, max: 4, buoc: .1, so: p => `<span>240 : ${p.fs.toFixed(1)}</span><span>{s:${HK.soViet(+(240 / p.fs).toFixed(1))} MPa}</span>` } }] };
+    { ten: 'Chừa một khoảng an toàn', chu: 'Người thiết kế chọn một mức thấp hơn và không cho ứng suất vượt quá mức đó. Mức cho phép càng thấp thì thanh càng an toàn, nhưng mặt cắt thanh cần to hơn nên tốn thép hơn.', buoc: [[500, { a: 1, c: 1 }], [1800, { fs: 1.6 }]], keo: { ten: 'Kéo để hạ mức cho phép', k: 'fs', min: 1, max: 4, buoc: .1, so: p => { const f = Math.round(p.fs * 10) / 10; return `<span>240 : ${f.toFixed(1)}</span><span>{s:${HK.soViet(+(240 / f).toFixed(1))} MPa}</span>`; } } }] };
 const chonD = ok => b => { const d = ok ? 22 : 20, r = d * 2.1, r0 = 20.6 * 2.1; b.tron(76, 66, r, { f: ok ? 'st' : 'vat' }).tron(76, 66, r0, { f: 'none', c: 'p', w: 2.5, da: '7 5' }).chu(140, 56, `Chọn ${d} mm`).chu(140, 86, 'Cần 20.6 mm', { c: 'p' }); };
 HK.bai['tr2005-c1-b4'] = { mon: 'tr2005', ten: 'Ứng suất cho phép', phut: 6, khoi: [
   'Một loại thép hỏng khi ứng suất lên tới 240 MPa. Không ai thiết kế cho thanh thép đó làm việc ở 239 MPa, vì lực thật có lúc lớn hơn dự tính và thép thật có lúc yếu hơn số liệu trong bảng.', { hinh: thang },

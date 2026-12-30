@@ -40,37 +40,50 @@ HK.md = s => String(s)
   .replace(/\{([pvmnste]):([^}]*)\}/g, '<span class="k-$1">$2</span>');
 const md = HK.md, tinh = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const em = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-const veSvg = (h, p, so) => { const b = new But(); h.ve(b, p); if (so) b.so(h.khung[0] + 18, h.khung[1] + 20, so); return b.s; };
-const svg = (h, p, so) => `<svg class="hinh" role="img" aria-label="${(h.moTa || h.chuThich).replace(/[*{}"]/g, '')}" viewBox="${h.khung.join(' ')}">${veSvg(h, p, so)}</svg>`;
-const TG = '<svg aria-hidden="true" width="14" height="16" viewBox="0 0 14 16"><path d="M1 1L13 8L1 15Z" fill="currentColor"/></svg>';
-/* Một hình: { so, chuThich, khung:[x,y,w,h], p0, ve(but,p), canh:[{ten, chu, buoc:[[ms,{..},deu?]], keo:{ten,k,min,max,buoc,so(p)}}], gom, nut } */
+const veSvg = (h, p) => { const b = new But(); h.ve(b, p); return b.s; };
+const svg = (h, p) => `<svg class="hinh" role="img" aria-label="${(h.moTa || h.chuThich).replace(/[*{}"]/g, '')}" viewBox="${h.khung.join(' ')}">${veSvg(h, p)}</svg>`;
+const bt = d => `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">${d}</svg>`;
+const BT = { chay: bt('<path d="M7 4L20 12L7 20Z"/>'), dung: bt('<path d="M6 4h4.5v16H6ZM13.5 4H18v16h-4.5Z"/>'), lui: bt('<path d="M5 5h3v14H5ZM20 5L9.5 12L20 19Z"/>'), toi: bt('<path d="M16 5h3v14h-3ZM4 5L14.5 12L4 19Z"/>'), lai: bt('<path d="M12 5a7.5 7.5 0 1 1-7.1 5.1" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12.8 .8V9.2L6.6 5Z"/>') };
+/* Một hình: { so, chuThich, khung:[x,y,w,h], p0, ve(but,p), canh:[{ten, chu, buoc:[[ms,{..},deu?]], keo:{ten,k,min,max,buoc,so(p)}}] }
+   Hình có canh thì mở ra ở đầu bước 1 và điều khiển như trình phát video: đặt lại, lùi, chạy hoặc tạm dừng, tới. Mỗi bước chạy xong thì dừng để người đọc đọc lời. */
 HK.hinh = h => {
-  const el = document.createElement('figure'), canh = h.canh || []; let c = { ...h.p0 }, i = -1, p, raf = 0;
-  const cuoi = canh.map(s => (s.buoc.forEach(b => { c = { ...c, ...b[1] }; }), { ...c })); if (!canh.length) cuoi.push(c);
-  const chuThich = `<figcaption><b>Hình ${h.so}</b>${md(h.chuThich)}</figcaption>`, nhieu = canh.length > 1, ds = nhieu && h.gom !== 0;
-  const moi = () => { el.querySelector('svg.hinh').innerHTML = veSvg(h, p); const k = canh[i].keo; if (k) { const r = el.querySelector('input'); if (document.activeElement !== r) r.value = p[k.k]; el.querySelector('output').innerHTML = md(k.so(p)); } };
-  const cuon = () => requestAnimationFrame(() => { const r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) scrollBy(0, r.top - 20); });
-  const tinhVe = () => {
-    cancelAnimationFrame(raf); i = -1;
-    el.innerHTML = (ds ? cuoi.map((q, n) => svg(h, q, n + 1)).join('') : svg(h, cuoi[cuoi.length - 1])) + chuThich + (canh.length ? `<button type="button" class="nut" data-chay>${TG}<span>${md(h.nut || 'Chạy từng bước')}</span></button>` : '')
-      + (nhieu ? `<ol class="y" style="margin-top:20px">${canh.map(s => `<li>${md(s.chu)}</li>`).join('')}</ol>` : canh.length ? `<p style="margin-top:20px">${md(canh[0].chu)}</p>` : '');
+  const el = document.createElement('figure'), canh = h.canh || [], chuThich = `<figcaption><b>Hình ${h.so}</b>${md(h.chuThich)}</figcaption>`;
+  if (!canh.length) { el.innerHTML = svg(h, h.p0) + chuThich; return el; }
+  let q = { ...h.p0 }; const cuoi = canh.map(s => (s.buoc.forEach(b => { q = { ...q, ...b[1] }; }), { ...q })), dai = canh.map(s => s.buoc.reduce((a, b) => a + b[0], 0)), N = canh.length, nhieu = N > 1;
+  let i = 0, t = 0, chay = false, tay = false, raf = 0, p = { ...h.p0 };
+  /* trạng thái của hình sau t mili giây ở bước n */
+  const tai = (n, t) => { let q = { ...(n ? cuoi[n - 1] : h.p0) }; for (const [d, dich, deu] of canh[n].buoc) { const u = Math.min(1, t / d), e = deu ? u : em(u), r = { ...q }; for (const k in dich) r[k] = q[k] + (dich[k] - q[k]) * e; if (u < 1) return r; q = r; t -= d; } return q; };
+  /* giá trị dài nhất của thanh kéo, giữ sẵn chỗ cho nó để thanh kéo không co giãn khi con số đổi độ dài */
+  const dai1 = (k, p0) => { let m = ''; const tran = x => md(x).replace(/<[^>]+>/g, '').length; cuoi.forEach(c => { for (let a = 0; a <= 60; a++) { const x = k.so({ ...p0, ...c, [k.k]: k.min + (k.max - k.min) * a / 60 }); if (tran(x) > tran(m)) m = x; } }); return m; };
+  const nut = (viec, ten, them = '') => `<button type="button" class="nut icon${them}" data-v="${viec}" aria-label="${ten}" title="${ten}">${BT[viec]}</button>`;
+  el.innerHTML = svg(h, p) + chuThich
+    + `<div class="loi" aria-live="polite">${canh.map(s => `<div><h3>${md(s.ten)}</h3><p>${md(s.chu)}</p>${s.keo ? `<div class="keo"><label><span>${md(s.keo.ten)}</span><input type="range" min="${s.keo.min}" max="${s.keo.max}" step="any"></label><output aria-live="off"><span class="cho" aria-hidden="true">${md(dai1(s.keo, h.p0))}</span><span class="gt"></span></output></div>` : ''}</div>`).join('')}</div>`
+    + `<div class="may"><div class="doan">${canh.map((s, j) => `<button type="button" data-b="${j}" aria-label="${nhieu ? `Bước ${j + 1}: ` : 'Chạy lại: '}${s.ten.replace(/[*{}]/g, '')}">${nhieu ? j + 1 : ''}<span><i></i></span></button>`).join('')}</div><div class="phim">${nut('lai', 'Đặt lại từ đầu')}${nhieu ? nut('lui', 'Quay lại bước trước') : ''}${nut('chay', 'Chạy', ' chinh')}${nhieu ? nut('toi', 'Chuyển tới bước sau') : ''}</div></div>`;
+  const S = el.querySelector('svg.hinh'), loi = [...el.querySelector('.loi').children], doan = [...el.querySelectorAll('.doan button')], phim = v => el.querySelector(`[data-v=${v}]`), nChay = phim('chay');
+  const ve = () => {
+    S.innerHTML = veSvg(h, p); const k = canh[i].keo; if (k) { const r = loi[i].querySelector('input'); if (!tay) r.value = p[k.k]; r.style.setProperty('--g', (p[k.k] - k.min) / (k.max - k.min)); loi[i].querySelector('.gt').innerHTML = md(k.so(p)); }
+    loi.forEach((x, j) => { x.inert = j !== i; x.className = j === i ? 'hien' : ''; });
+    doan.forEach((x, j) => { x.setAttribute('aria-current', j === i ? 'step' : 'false'); x.style.setProperty('--t', j < i ? 1 : j > i ? 0 : t / dai[i]); });
+    const ten = chay ? 'Tạm dừng' : t < dai[i] ? 'Chạy' : i < N - 1 ? `Chạy tiếp bước ${i + 2}` : 'Chạy lại từ đầu';
+    if (nChay.title !== ten) { nChay.title = ten; nChay.setAttribute('aria-label', ten); nChay.innerHTML = BT[chay ? 'dung' : 'chay']; }
+    if (nhieu) { phim('lui').disabled = i === 0; phim('toi').disabled = i === N - 1; } phim('lai').disabled = i === 0 && t === 0 && !chay;
   };
-  const dung = n => {
-    i = n; const s = canh[n], k = s.keo, het = n === canh.length - 1;
-    el.innerHTML = svg(h, p) + chuThich + `<div class="loi" aria-live="polite"><h3>${md(s.ten)}</h3><p>${md(s.chu)}</p></div>`
-      + (k ? `<div class="keo"><label>${md(k.ten)}<input type="range" min="${k.min}" max="${k.max}" step="${k.buoc}"></label><output></output></div>` : '')
-      + `<div class="hang">${nhieu ? canh.map((q, j) => `<button type="button" class="nut so" data-b="${j}" aria-pressed="${j === n}" aria-label="Bước ${j + 1}: ${q.ten.replace(/[*{}]/g, '')}">${j + 1}</button>`).join('') : ''}<button type="button" class="nut chinh gian" data-tiep>${het ? (nhieu ? (ds ? `Xem cả ${['', '', 'hai', 'ba', 'bốn'][canh.length]} bước cùng lúc` : 'Xong, về hình tĩnh') : 'Chạy lại') : `Tiếp bước ${n + 2}`}</button>${het && nhieu ? '' : '<button type="button" class="nut" data-tinh>Hình tĩnh</button>'}</div>`;
-  };
-  const chay = n => {
-    cancelAnimationFrame(raf); p = { ...(n ? cuoi[n - 1] : h.p0) }; dung(n);
-    if (tinh()) { p = { ...cuoi[n] }; return moi(); }
-    let tu = { ...p }, j = 0, t0 = performance.now(); const bs = canh[n].buoc; moi();
-    const nhip = now => { if (!el.isConnected) return; const [d, dich, deu] = bs[j], u = Math.min(1, Math.max(0, now - t0) / d), e = deu ? u : em(u); p = { ...tu }; for (const k in dich) p[k] = tu[k] + (dich[k] - tu[k]) * e; moi(); if (u >= 1) { tu = p; j++; t0 = now; if (j >= bs.length) return; } raf = requestAnimationFrame(nhip); };
+  const ngung = () => { cancelAnimationFrame(raf); chay = false; };
+  const phat = (n, tu) => {
+    ngung(); i = n; t = tu; if (tinh()) { t = dai[i]; p = tai(i, t); return ve(); }
+    chay = true; let truoc = performance.now(); p = tai(i, t); ve();
+    const nhip = now => { if (!el.isConnected) return; t = Math.min(dai[i], t + Math.max(0, now - truoc)); truoc = now; p = tai(i, t); if (t >= dai[i]) chay = false; ve(); if (chay) raf = requestAnimationFrame(nhip); };
     raf = requestAnimationFrame(nhip);
   };
-  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if ('chay' in d) { chay(0); cuon(); } else if ('b' in d) chay(+d.b); else if ('tinh' in d) { tinhVe(); cuon(); } else if ('tiep' in d) { if (i < canh.length - 1) chay(i + 1); else if (nhieu) { tinhVe(); cuon(); } else chay(0); } });
-  el.addEventListener('input', e => { if (e.target.type !== 'range') return; cancelAnimationFrame(raf); p = { ...cuoi[i], [canh[i].keo.k]: +e.target.value }; moi(); });
-  tinhVe(); el.hk = { den: n => { cancelAnimationFrame(raf); p = { ...cuoi[n] }; dung(n); moi(); }, soCanh: canh.length };
+  /* kéo cả hình vào màn hình khi đang bị khuất; hình cao hơn màn hình thì giữ hàng nút trong tầm nhìn */
+  const cuon = () => { const r = el.getBoundingClientRect(); if (r.height > innerHeight - 30) { if (r.bottom > innerHeight) scrollBy(0, r.bottom - innerHeight + 10); } else if (r.top < 0) scrollBy(0, r.top - 20); else if (r.bottom > innerHeight) scrollBy(0, r.bottom - innerHeight + 20); };
+  const viec = { lai: () => { ngung(); i = 0; t = 0; p = { ...h.p0 }; ve(); }, lui: () => phat(Math.max(0, i - 1), 0), toi: () => (i === 0 && t === 0 ? phat(0, 0) : phat(Math.min(N - 1, i + 1), 0)),
+    chay: () => { if (chay) { ngung(); ve(); } else if (t < dai[i]) phat(i, t); else phat(i < N - 1 ? i + 1 : 0, 0); } };
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.b) phat(+b.dataset.b, 0); else viec[b.dataset.v](); cuon(); });
+  el.addEventListener('input', e => { if (e.target.type !== 'range') return; ngung(); t = dai[i]; p = { ...cuoi[i], [canh[i].keo.k]: +e.target.value }; tay = true; ve(); tay = false; });
+  /* phím mũi tên nhích theo bước chẵn, còn kéo bằng chuột hay ngón tay thì chạy liền */
+  el.addEventListener('keydown', e => { const r = e.target, d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (r.type !== 'range' || !d) return; e.preventDefault(); const k = canh[i].keo; r.value = Math.min(k.max, Math.max(k.min, (Math.round(+r.value / k.buoc) + d) * k.buoc)); r.dispatchEvent(new Event('input', { bubbles: true })); });
+  ve(); el.hk = { den: n => { ngung(); i = n; t = dai[n]; p = { ...cuoi[n] }; ve(); }, soCanh: N };
   return el;
 };
 })();
