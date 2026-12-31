@@ -274,14 +274,28 @@ Mẫu đang dùng: Mẫu 4 (kết hợp).
 - Nền sáng mặc định, có nút đổi nền tối.
 - Dùng tốt trên laptop và điện thoại, công thức và bảng không tràn ngang.
 
+## Trang chủ
+
+Từ trên xuống, trang chủ trả lời ba câu hỏi: hôm nay làm gì, mấy ngày tới có gì, học tới đâu rồi.
+
+1. **Việc hôm nay.** Mỗi dòng ghi tên bài, lý do có bài đó và một nút. Nút của việc nên làm tiếp theo tô đậm, các nút khác chỉ có viền.
+   - Thứ tự: bài làm lại (quá hạn lâu nhất đứng đầu), bài lớp vừa học, luyện tập của chương đã học xong, bài mới.
+   - Danh sách chốt một lần trong ngày. Làm xong thì dòng đó ở lại và ghi "Đã xong", không đẩy thêm việc mới vào. Xong hết thì mới gợi ý bài tiếp theo, bằng một link nhỏ.
+   - Bài chỉ hiện ô đáp số cuối thì lý do chỉ ghi "sai ở bước 4", không ghi nội dung bước, để khỏi lộ cách giải.
+   - Bấm "Làm bài" thì mở đúng bài đó (`#on-lai/<mã câu>`), cuối bài có nút sang bài tiếp theo.
+2. **Phần còn lại của tuần.** Cây dầm chịu các việc còn lại từ thứ 2 tới chủ nhật: mũi tên là buổi học, mỗi khối là một bài làm lại. Việc đã qua thì mờ đi và không còn đè lên dầm. Làm xong bài rồi quay về thì dầm nhẹ bớt từ từ. Màn hình rộng từ 997 px trở xuống thì dầm không ghi tên buổi học, tên buổi nằm ở danh sách theo ngày bên dưới.
+3. **Năm môn.** Môn đã có bài thì có thanh chia theo chương, mỗi đoạn dài theo số bài, phần tô đậm là phần đã học.
+
+Nhắc trên điện thoại: web tĩnh không tự gửi thông báo khi đã đóng, nên nút "Thêm vào lịch" tạo lời nhắc hằng ngày trong ứng dụng lịch, kèm link về trang chủ. iPhone, iPad và máy Mac dùng file lịch, máy khác mở Google Lịch.
+
 ## Kỹ thuật
 
 - Trang tĩnh, repo công khai, đăng bằng GitHub Pages qua Actions. Không tài khoản, không máy chủ.
 - Tiến độ lưu trong trình duyệt, có nút xuất và nhập file để chuyển máy.
 - Thời khóa biểu do người dùng tự nhập, lưu trong trình duyệt, không ghi vào repo.
-- Trang chủ dựa vào thời khóa biểu để hiện bài cần đọc trước và bài cần xem lại.
+- Trang chủ hiện việc cần làm hôm nay, xem mục "Trang chủ".
 - HTML, CSS và JavaScript thường, không có bước đóng gói. Mở `index.html` bằng trình duyệt là chạy.
-- `js/ve.js` vẽ hình và chạy từng bước, `js/luyen.js` làm phần luyện tập, `js/khung.js` làm trang chủ, thời khóa biểu và tiến độ. Bài mới chỉ thêm file trong `noidung/`, không sửa ba file này nếu không cần.
+- `js/ve.js` vẽ hình và chạy từng bước, `js/luyen.js` làm phần luyện tập, `js/khung.js` làm điều hướng, thời khóa biểu và tiến độ, `js/trang-chu.js` vẽ trang chủ từ số liệu do `duLieuNha` trong `js/khung.js` đưa sang. Bài mới chỉ thêm file trong `noidung/`, không sửa bốn file này nếu không cần.
 - Thêm bài: tạo file trong `noidung/<môn>/<chương>/`, ghi mã bài vào `noidung/mon.js`, thêm một dòng `<script>` vào `index.html`. Lấy các bài của chương 1 làm khuôn.
 - Tiến độ lưu thêm mục mới thì thêm giá trị trống vào `TRONG` trong `js/khung.js`, không đổi nghĩa mục cũ, để tiến độ đã lưu vẫn đọc được.
 - Không đổi mã bài và mã câu luyện tập đã có, vì tiến độ lưu theo các mã đó.
