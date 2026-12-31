@@ -339,6 +339,21 @@ ch = [q for q in D['cau'] if q['loai'] == 'chon']; dai = [q['id'] for q in ch if
 if len(dai) > len(ch) / 2: loi.append(('phương án đúng dài nhất ở', dai))
 # câu cuối bài không trùng bộ số với câu khác cùng dạng
 bo = {q['id']: [json.dumps(x['b'], sort_keys=True) for x in q['bo']] for q in D['cau'] if q['loai'] == 'buoc'}; tat = [x for v in bo.values() for x in v]; dem += len(tat); loi += [('trùng bộ số', x) for x in set(tat) if tat.count(x) > 1]
+# câu có ô đáp số cuối: hai bộ số bất kỳ của một bài lệch nhau trên 5% ở ít nhất một đáp số cuối, để nhập lại đáp số lần trước không được báo đúng.
+# Hai câu cùng đề, chỉ khác số thì tính là một bài (chung), nên so cả bộ số của câu này với câu kia
+bat = {q['id']: q for q in D['cau'] if q.get('cuoi')}; khuon = lambda q: {re.sub(r'\d+(\.\d+)?', '#', x['de']) for x in q['bo']}
+nhom = {}
+for q in bat.values(): nhom.setdefault(q.get('chung') or q['id'], []).extend((q['id'], k + 1, [x['buoc'][j]['dap'] for j in q['cuoi']]) for k, x in enumerate(q['bo']))
+for ds in nhom.values():
+    for i, (q1, k1, a) in enumerate(ds):
+        for q2, k2, b in ds[:i]:
+            dem += 1
+            if all(abs(u - v) <= .05 * max(abs(u), abs(v)) for u, v in zip(a, b)): loi.append(('hai bộ số có đáp số cuối gần như nhau', q2, k2, b, q1, k1, a))
+for q in bat.values():
+    if q.get('chung') and (q['chung'] not in bat or q['cuoi'] != bat[q['chung']]['cuoi'] or len(q['bo'][0]['buoc']) != len(bat[q['chung']]['bo'][0]['buoc'])): loi.append(('chung trỏ sai câu', q['id']))
+    # bài làm dở (san) cố ý lặp lại đề để tăng dần số bước tự điền, nên không gộp
+    for p in bat.values():
+        if p['id'] < q['id'] and not p.get('san') and not q.get('san') and (p.get('chung') or p['id']) != (q.get('chung') or q['id']) and khuon(p) & khuon(q): loi.append(('hai câu cùng đề mà chưa khai báo chung', p['id'], q['id']))
 if D['thieuCuoi']: loi.append(('bài chưa có câu luyện tập ở cuối', D['thieuCuoi']))
 if D['hinhLoi']: loi.append(('hình lỗi', D['hinhLoi']))
 if D['thieu']: loi.append(('thiếu', D['thieu']))

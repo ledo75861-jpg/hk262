@@ -191,15 +191,20 @@ Mục tiêu: luyện xong thì tự giải được một đề chưa chia bư�
 Một bài tính đi qua các lần làm:
 
 1. Lần đầu giải từng bước, với bộ số đầu.
-2. Từ lần thứ hai chỉ hiện đề, hình và ô đáp số cuối, đề hỏi mấy đáp số thì mấy ô. Làm sai hoặc bấm "Mở từng bước" thì giải từng bước từ bước 1, vẫn bộ số đó.
+2. Từ lần thứ hai chỉ hiện đề, hình và ô đáp số cuối, đề hỏi mấy đáp số thì mấy ô. Nhập sai lần đầu thì được sửa một lần: các số đã nhập còn nguyên, web báo ô nào đúng, ô nào sai, chỉ gợi ý về dấu, đơn vị hoặc làm tròn. Sai lần thứ hai hoặc bấm "Mở từng bước" thì web nói lý do rồi cho giải từng bước từ bước 1, vẫn bộ số đó.
 3. Làm xong thì lời giải ở lại trên màn hình. Lần sau mở lại, web tự lấy bộ số tiếp theo. Hết các bộ thì quay về bộ đầu, vẫn chỉ hiện ô đáp số cuối.
 4. Bỏ dở thì mở lại vẫn đúng bộ số và đúng bước đang làm.
+
+Đếm bài đúng: bài có ô đáp số cuối chỉ được đếm khi người học tự ra đáp số, không mở từng bước (đúng ở lần sửa vẫn tính). Quy tắc này dùng cho nhãn từng bài, số đếm ở trang luyện tập và trang môn. Tiến độ lưu số lần tự giải đúng (`tu`) và ngày gần nhất (`ngay`). Bài giải từng bước xong thì nút chính là "Tự giải với số khác".
 
 Bật cách này cho một chương thì khai báo ở mọi bài tính của chương đó (hiện mới bật ở chương 1 của TR2005, mẫu là `noidung/tr2005/c1/luyen.js`):
 
 - `cuoi`: các đáp số đề hỏi, mỗi đáp số gồm thứ tự bước (tính từ 0) và tên ghi cạnh ô. Tên không để lộ cách giải.
 - `de` có câu hỏi, chỉ hỏi kết quả cuối, không kể các bước ở giữa. Đáp số cuối dễ đoán (như chọn cỡ có sẵn) thì hỏi thêm con số tính ra ngay trước đó.
 - `nhac`: câu dạy cách giải, chỉ hiện khi giải từng bước. Câu mô tả vật thì để trong `de`, vì thiếu câu đó thì không giải được.
+- `viSao` ở từng bước: một câu nói vì sao dùng công thức đó, hiện trước công thức khi bấm "Mình chưa biết làm". Chỉ thêm ở bước mà công thức chưa tự nói được.
+- `chung`: ghi ở câu cuối bài giảng khi đề trùng với một câu ở trang luyện tập, giá trị là mã câu luyện tập. Hai câu tính là một bài: chung số lần làm, chung một lịch gặp lại. Bỏ hết số trong đề rồi so hai đề thì tìm ra các cặp này, `kiem.py` báo nếu chương đã bật mà còn cặp chưa khai báo.
+- Tên bài theo nội dung đề, không đặt theo cách làm.
 - `hinh(b, gon)`: `gon` là lúc chỉ có ô đáp số cuối. Phần hình đã là một bước giải, như nút tách riêng, thì bỏ đi khi `gon`.
 
 Bước nào cũng có nút "Mình chưa biết làm": bấm lần đầu hiện công thức dạng chữ, bấm lần nữa mới hiện phép thế số. Không tính là làm sai, nhưng vẫn hẹn gặp lại bước đó.
@@ -207,9 +212,9 @@ Bước nào cũng có nút "Mình chưa biết làm": bấm lần đầu hiện
 Hẹn gặp lại, ở trang "Ôn lại":
 
 - Bước làm sai hoặc chưa biết làm: sau 2 ngày, 10 ngày, 25 ngày. Đúng thì giãn sang mốc sau, sai thì quay về mốc đầu.
-- Bài đúng hết ngay lần đầu: sau 10 ngày, rồi 25 ngày (chỉ ở chương đã bật `cuoi`).
-- Bài phải mở từng bước mà bước nào cũng đúng: gặp lại cả bài sau 2 ngày.
-- Đúng đáp số cuối ngay lần đầu thì mọi bước tới hạn của bài đó coi như đúng.
+- Bài có ô đáp số cuối, vừa giải từng bước xong: tự giải lại cả bài sau 2 ngày. Tự giải đúng thì mới giãn ra 10 ngày, rồi 25 ngày.
+- Tự giải đúng ở lần sửa: gặp lại sau 2 ngày.
+- Đúng đáp số cuối ngay lần nhập đầu thì mọi bước tới hạn của bài đó coi như đúng.
 - Mỗi ngày nhắc tối đa 5 bài. Trang này liệt kê cả những bước chưa tới hạn, kèm ngày gặp lại.
 
 Câu nào ở trang luyện tập cũng có link về bài giảng, khai báo trong `noidung/<môn>/ve-bai.js`. Học xong các bài của một chương mà trang luyện tập còn câu chưa làm lần nào thì trang chủ nhắc làm luyện tập trước, không khóa chương sau.
@@ -235,6 +240,7 @@ Quy tắc soạn câu:
 - Chương nào cũng có câu cần tự tìm lực trước (cân bằng nút, lấy mô men, cắt vật), rồi mới tính ứng suất hay biến dạng.
 - Đáp số tính bằng script, rồi được giải lại độc lập khi chưa xem đáp án. Loại câu có đáp án không chắc chắn.
 - Bộ số khác được tạo sẵn và kiểm từng bộ, lời giải dùng đúng số của bộ đó.
+- Hai bộ số bất kỳ của một bài có ít nhất một đáp số cuối chênh nhau hơn 5%, tính cả các bộ của câu cùng cặp `chung`. `kiem.py` kiểm điều này.
 - Chọn số sao cho mỗi cách làm sai hay gặp ra một đáp số riêng, không trùng nhau và không trùng đáp số đúng. Nhờ vậy nhìn con số là biết nhầm ở đâu.
 - Không dùng phương án "Cả A và B đều đúng".
 - Phương án đúng không được luôn là phương án dài nhất.

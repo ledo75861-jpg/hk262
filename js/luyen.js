@@ -8,45 +8,55 @@ const gan = (a, b, t = .012) => Math.abs(a - b) <= Math.max(Math.abs(b) * t, 1e-
 HK.gan = gan;
 // vì sao con số vừa nhập sai: so với các lỗi hay gặp, rồi tới lỗi đơn vị
 HK.viSao = (b, s, v) => lyDo(b, s, v) || (s.goi ? s.goi(b) : 'Con số này chưa khớp với công thức của bước này.');
-const lyDo = (b, s, v) => {
-  const d = s.dap(b); for (const n of s.nham || []) if (gan(v, n.gt(b))) return n.vi(b);
+const cachNham = (b, s, v) => (s.nham || []).find(n => gan(v, n.gt(b)));
+const lyDo = (b, s, v) => cachNham(b, s, v)?.vi(b) || loiSo(b, s, v);
+/* lỗi về con số, không đụng tới cách giải: dấu, đơn vị, làm tròn */
+const loiSo = (b, s, v) => {
+  const d = s.dap(b);
   if (gan(v, -d)) return 'Độ lớn đúng, nhưng dấu ngược. Bạn xem lại chiều dương của đại lượng này.';
   for (const [k, t] of [[1e3, 'gấp 1000 lần'], [1e-3, 'nhỏ hơn 1000 lần'], [1e6, 'gấp một triệu lần'], [1e-6, 'nhỏ hơn một triệu lần']]) if (gan(v, d * k)) return `Con số của bạn ${t} đáp số, thường là do đổi đơn vị. Bạn tính đáp số theo ${s.dv || 'số không đơn vị'}.`;
-  if (gan(v, d, .06)) return 'Con số của bạn gần đúng. Có thể bạn làm tròn quá sớm ở bước trước, bạn giữ thêm vài chữ số nhé.';
+  if (gan(v, d, .06) && !cachNham(b, s, v)) return 'Con số của bạn gần đúng. Có thể bạn làm tròn quá sớm ở bước trước, bạn giữ thêm vài chữ số nhé.';
   return '';
 };
-const dau = (q, loai, ten = q.ten) => `<div class="loai">${LOAI[loai || q.loai]}${HK.S().cau[q.id]?.dung ? ', đã làm đúng' : ''}</div>${ten ? `<h3>${md(ten)}</h3>` : ''}`;
+const dau = (q, loai, ten = q.ten) => `<div class="loai">${LOAI[loai || q.loai]}${HK.daDung(q.id) ? q.cuoi ? ', đã tự giải đúng' : ', đã làm đúng' : ''}</div>${ten ? `<h3>${md(ten)}</h3>` : ''}`;
 /* phép thế số rồi tới kết quả; phép thế số chỉ có đúng con số kết quả thì ghi một lần */
 const kq = (s, b) => { const t = s.the(b), r = HK.soViet(s.dap(b)), i = t.lastIndexOf(' = '), d = `<strong>${r}${s.dv ? '\u00a0' + md(s.dv) : ''}</strong>`; return HK.phep(i > 0 && t.slice(i + 3) === r ? t.slice(0, i) : t, ' =\u00a0' + d); };
 /* Bài tính. Câu có q.cuoi (các đáp số đề hỏi: [thứ tự bước, tên đáp số]) thì sau lần làm xong đầu tiên chỉ còn đề và ô đáp số cuối.
    Trạng thái t được lưu sau mỗi thao tác, để mở lại vẫn ở đúng chỗ đang làm:
-   bo: bộ số, i: bước đang làm, cuoi: đang ở màn hình chỉ có ô đáp số cuối, hong: đã mở từng bước từ màn hình đó,
+   bo: bộ số, i: bước đang làm, cuoi: đang ở màn hình chỉ có ô đáp số cuối, thu: các số đã nhập sai ở màn hình đó, hong: đã mở từng bước từ màn hình đó,
    sai, cuu: đã có bước làm sai, bước bấm “Mình chưa biết làm”; lan, muc: số lần sai và mức gợi ý của riêng bước đang làm */
 function tungBuoc(q, el, san) {
   let t, b, het, bao = '';
-  const N = q.buoc.length, moBai = dang => { const lanDau = !HK.S().cau[q.id]?.lan, goc = lanDau ? Math.min(san, N - 1) : 0; t = { bo: HK.boKe(q.id) % q.bo.length, i: goc, goc, cuoi: !!q.cuoi && !lanDau, ...dang }; t.bo %= q.bo.length; t.i = Math.min(t.i, N - 1); b = q.bo[t.bo]; het = false; bao = ''; };
+  const N = q.buoc.length, moBai = dang => { const lanDau = !HK.soLan(q.id), goc = lanDau ? Math.min(san, N - 1) : 0; t = { bo: HK.boKe(q.id) % q.bo.length, i: goc, goc, cuoi: !!q.cuoi && !lanDau, ...dang }; t.bo %= q.bo.length; t.i = Math.min(t.i, N - 1); b = q.bo[t.bo]; het = false; bao = ''; };
   const muc = () => Math.max(t.muc || 0, Math.min(t.lan || 0, 2)), luu = () => HK.luuDang(q.id, t);
-  const o = (id, s, ten, v = '') => `<div class="nhap">${ten ? `<label for="${id}">${md(ten)} =</label>` : ''}<button type="button" class="nut nho dau-so" data-am aria-label="Đổi dấu">±</button><input id="${id}" inputmode="decimal" autocomplete="off" value="${v.replace(/"/g, '')}"><span>${md(s.dv || '')}</span>`;
+  const o = (id, s, ten, v = '') => `<div class="nhap">${ten ? `<label for="${id}"${ten.replace(/_|[*{}]/g, '').length > 6 ? ' class="dai"' : ''}>${md(ten)} =</label>` : ''}<button type="button" class="nut nho dau-so" data-am aria-label="Đổi dấu">±</button><input id="${id}" inputmode="decimal" autocomplete="off" value="${v.replace(/"/g, '')}"><span>${md(s.dv || '')}</span>`;
   const goiY = () => { const s = q.buoc[t.i]; return `<div class="tinh">${HK.phep(s.ct)}</div>${muc() > 1 ? `<div>Thế số: ${HK.phep(s.the(b))}</div>` : ''}`; };
-  const buoc = nhap => { const s = q.buoc[t.i], m = muc(); return `<form class="b"><label for="${q.id}-n"><strong>${t.i + 1}.</strong> ${md(s.hoi)}</label>${o(q.id + '-n', s, '', nhap)}<button class="nut chinh">Kiểm tra</button></div></form>` + (bao || (m ? `<div class="bao" role="status"><div class="dau2">${m > 1 ? 'Phép thế số của bước này' : 'Công thức của bước này'}</div>${goiY()}</div>` : '')) + (m < 2 ? `<div class="hang"><button type="button" class="nut nho" data-cuu>${m ? 'Xem phép thế số' : 'Mình chưa biết làm'}</button></div>` : ''); };
-  const cuoi = nhap => `<form class="b nhieu">${q.cuoi.map(([j, ten], k) => o(`${q.id}-c${k}`, q.buoc[j], ten, nhap[k]) + '</div>').join('')}<div class="hang"><button class="nut chinh">Kiểm tra</button><button type="button" class="nut" data-mo>Mở từng bước</button></div></form>` + bao;
-  const ketQua = () => { const n = HK.ngayGap(q.id), bo = n && q.bo.length > 1 ? ', với bộ số khác' : ''; return `<div class="bao d" role="status"><div class="dau2">${t.cuoi ? 'Đúng đáp số' : t.sai || t.cuu || t.hong ? 'Xong bài này' : 'Đúng hết các bước'}</div>${q.ket ? `<div>${md(q.ket(b))}</div>` : ''}${t.sai || t.cuu ? `<div>Bước bạn ${[t.sai && 'làm sai', t.cuu && 'chưa biết làm'].filter(Boolean).join(' hoặc ')} sẽ gặp lại${n ? ` ${n}${bo}` : ''}.</div>` : n ? `<div>Bài này sẽ gặp lại ${n}${bo}.</div>` : ''}</div>`; };
+  const buoc = nhap => { const s = q.buoc[t.i], m = muc(); return `<form class="b"><label for="${q.id}-n"><strong>${t.i + 1}.</strong> ${md(s.hoi)}</label>${o(q.id + '-n', s, '', nhap)}<button class="nut chinh">Kiểm tra</button></div></form>` + (bao || (m ? `<div class="bao" role="status"><div class="dau2">${m > 1 ? 'Phép thế số của bước này' : 'Cách làm bước này'}</div>${s.viSao ? `<div>${md(s.viSao)}</div>` : ''}${goiY()}</div>` : '')) + (m < 2 ? `<div class="hang"><button type="button" class="nut nho" data-cuu>${m ? 'Xem phép thế số' : 'Mình chưa biết làm'}</button></div>` : ''); };
+  const chamCuoi = (k, v) => gan(doc(v), q.buoc[q.cuoi[k][0]].dap(b));
+  const tenDs = ds => md(ds.map(x => x.ten).join(', '));
+  /* sai lần đầu: chỉ nói ô nào đúng, ô nào chưa, và lỗi về con số */
+  const suaLai = () => { const ds = q.cuoi.map(([j, ten], k) => ({ ten, dung: chamCuoi(k, t.thu[k]), vi: loiSo(b, q.buoc[j], doc(t.thu[k])) })), dung = ds.filter(x => x.dung), sai = ds.filter(x => !x.dung); return `<div class="bao x" role="alert"><div class="dau2">${dung.length ? `<span>Chưa đúng: ${tenDs(sai)}</span>` : ds.length > 1 ? 'Các đáp số đều chưa đúng' : 'Đáp số chưa đúng'}</div>${dung.length ? `<div>Đã đúng: ${tenDs(dung)}.</div>` : ''}${sai.filter(x => x.vi).map(x => `<div>${ds.length > 1 ? md(x.ten) + ': ' : ''}${md(x.vi)}</div>`).join('')}<div>Bạn xem lại bài trên giấy rồi sửa. Bạn còn một lần nữa trước khi mở từng bước.</div></div>`; };
+  const cuoi = nhap => `<form class="b nhieu">${q.cuoi.map(([j, ten], k) => o(`${q.id}-c${k}`, q.buoc[j], ten, nhap[k]) + (t.thu ? `<span class="cham ${chamCuoi(k, t.thu[k]) ? 'd' : 'x'}" role="img" aria-label="${chamCuoi(k, t.thu[k]) ? 'Đúng' : 'Chưa đúng'}"></span>` : '') + '</div>').join('')}<div class="hang"><button class="nut chinh">Kiểm tra</button><button type="button" class="nut" data-mo>Mở từng bước</button></div></form>` + bao;
+  const ketQua = () => { const n = HK.ngayGap(q.id), bo = n && q.bo.length > 1 ? ', với bộ số khác' : ''; return `<div class="bao d" role="status"><div class="dau2">${t.cuoi ? t.thu ? 'Đúng đáp số sau một lần sửa' : 'Đúng đáp số' : t.sai || t.cuu || t.hong ? 'Xong bài này' : 'Đúng hết các bước'}</div>${q.ket ? `<div>${md(q.ket(b))}</div>` : ''}${t.sai || t.cuu ? `<div>Bước bạn ${[t.sai && 'làm sai', t.cuu && 'chưa biết làm'].filter(Boolean).join(' hoặc ')} sẽ gặp lại${n ? ` ${n}${bo}` : ''}.</div>` : n ? `<div>${t.cuoi || !q.cuoi ? 'Bài này sẽ gặp lại' : 'Bạn sẽ tự giải lại bài này'} ${n}${bo}.</div>` : ''}</div>`; };
   const ve = (nhap = '') => {
     const giai = q.buoc.slice(0, het ? N : t.cuoi ? 0 : t.i).map((s, j) => `<div class="b roi"><div>${j + 1}. ${md(s.hoi)}</div><div>${kq(s, b)}</div></div>`).join('');
-    el.innerHTML = dau(q, t.cuoi ? 'cuoi' : t.goc ? 'do' : 'buoc', q.san && !t.goc ? '' : q.ten) + `<p>${md(q.de(b))}${q.nhac && !t.cuoi ? ' ' + md(q.nhac(b)) : ''}</p><div data-h></div>`
-      + (het ? (t.cuoi ? ketQua() + '<p class="phu">Lời giải từng bước, để bạn so với bài làm trên giấy:</p>' + giai : giai + ketQua()) + '<div class="hang"><button type="button" class="nut" data-moi>Làm với bộ số khác</button></div>'
-        : t.cuoi ? cuoi(nhap || []) : (t.i === 0 && t.tin ? t.tin : '') + giai + buoc(nhap));
+    el.innerHTML = dau(q, t.cuoi ? 'cuoi' : t.goc ? 'do' : 'buoc', q.san && !t.goc && !q.cuoi ? '' : q.ten) + `<p>${md(q.de(b))}${q.nhac && !t.cuoi ? ' ' + md(q.nhac(b)) : ''}</p><div data-h></div>`
+      + (het ? (t.cuoi ? ketQua() + '<p class="phu">Lời giải từng bước, để bạn so với bài làm trên giấy:</p>' + giai : giai + ketQua()) + `<div class="hang"><button type="button" class="nut${q.cuoi && !t.cuoi ? ' chinh' : ''}" data-moi>${q.cuoi ? 'Tự giải với số khác' : 'Làm với bộ số khác'}</button></div>`
+        : t.cuoi ? cuoi(nhap || t.thu || []) : (t.i === 0 && t.tin ? t.tin : '') + giai + buoc(nhap));
     if (q.hinh) el.querySelector('[data-h]').replaceWith(HK.hinh(q.hinh(b, t.cuoi))); else el.querySelector('[data-h]').remove();
   };
-  const xong = () => { het = true; const dung = !(t.sai || t.cuu || t.hong); HK.xongBai(q.id, { bo: t.bo, dung, coBuoc: !!(t.sai || t.cuu), hen: !!q.cuoi }); ve(); };
+  const xong = () => { het = true; HK.xongBai(q.id, { bo: t.bo, dung: !(t.sai || t.cuu || t.hong), coBuoc: !!(t.sai || t.cuu), hong: !!t.hong, hen: !!q.cuoi, tu: t.cuoi ? t.thu ? 2 : 1 : 0 }); ve(); };
   const toi = x => el.querySelector(x)?.scrollIntoView({ block: 'nearest' }), vao = () => el.querySelector('input')?.focus({ preventScroll: true });
   const moBuoc = tin => { t = { bo: t.bo, i: 0, goc: 0, cuoi: false, hong: 1, tin }; bao = ''; luu(); ve(); vao(); toi(tin ? '.bao' : 'form'); };
   const nopCuoi = () => {
     const raw = [...el.querySelectorAll('input')].map(x => x.value), v = raw.map(doc);
     if (v.some(Number.isNaN)) { bao = `<div class="bao">${raw.length > 1 ? 'Bạn nhập số vào đủ các ô nhé' : 'Bạn nhập một con số nhé'}, ví dụ 12.5</div>`; return ve(raw); }
+    /* bấm lại mà chưa sửa số nào thì không tính là một lần nữa */
+    if (t.thu && raw.every((x, k) => x === t.thu[k])) { bao = suaLai(); ve(raw); return toi('.bao'); }
     const ds = q.cuoi.map(([j, ten], k) => ({ ten, dung: gan(v[k], q.buoc[j].dap(b)), vi: lyDo(b, q.buoc[j], v[k]) })), sai = ds.filter(x => !x.dung), dung = ds.filter(x => x.dung);
-    if (!sai.length) { HK.dungCa(q.id, t.bo); bao = ''; xong(); return toi('.bao'); }
-    moBuoc(`<div class="bao x" role="alert"><div class="dau2">Đáp số chưa đúng</div>${sai.map(x => `<div>${md(x.ten)}: ${md(x.vi || 'con số này chưa khớp.')}</div>`).join('')}${dung.length ? `<div>${md(dung.map(x => x.ten).join(', '))}: đúng rồi.</div>` : ''}<div>Bạn giải lại từng bước với bộ số này để tìm chỗ sai.</div></div>`);
+    if (!sai.length) { if (!t.thu) HK.dungCa(q.id, t.bo); bao = ''; xong(); return toi('.bao'); }
+    if (!t.thu) { t.thu = raw; luu(); bao = suaLai(); ve(raw); toi('.bao'); return el.querySelectorAll('input')[ds.findIndex(x => !x.dung)].focus({ preventScroll: true }); }
+    moBuoc(`<div class="bao x" role="alert"><div class="dau2">Đáp số vẫn chưa đúng</div>${sai.map(x => `<div>${md(x.ten)}: ${md(x.vi || 'con số này chưa khớp.')}</div>`).join('')}${dung.length ? `<div>${md(dung.map(x => x.ten).join(', '))}: đúng rồi.</div>` : ''}<div>Bạn giải lại từng bước với bộ số này để tìm chỗ sai.</div></div>`);
   };
   el.onsubmit = e => {
     e.preventDefault(); if (t.cuoi) return nopCuoi();
@@ -65,7 +75,7 @@ function tungBuoc(q, el, san) {
     /* bàn phím số của nhiều điện thoại không có dấu trừ */
     const am = e.target.closest('[data-am]'); if (am) { const x = am.parentElement.querySelector('input'); x.value = /^\s*[-−]/.test(x.value) ? x.value.replace(/^\s*[-−]/, '') : '-' + x.value; x.focus(); }
   };
-  moBai(HK.S().dang[q.id]); ve();
+  moBai(HK.S().dang[q.id]); if (t.cuoi && t.thu) bao = suaLai(); ve();
 }
 /* phương án là hình: { t: tên ngắn, moTa: lời tả cho trình đọc màn hình, khung, ve(but) } */
 const svgPa = a => { const b = new HK.But(); a.ve(b); return `<svg class="hinh" aria-hidden="true" viewBox="${a.khung.join(' ')}">${b.s}</svg>`; };
