@@ -6,8 +6,9 @@ try { S = { ...S, ...JSON.parse(localStorage.getItem(KHOA) || '{}') }; } catch {
 const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify(S)); } catch {} };
 const homNay = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
 HK.S = () => S;
-HK.sai = (id, b) => { S.sai[`${id}/${b}`] = { nac: 0, hen: homNay() + MOC[0] * NGAY }; luu(); };
-HK.dung = (id, b) => { const k = `${id}/${b}`, x = S.sai[k]; if (!x || x.hen > Date.now()) return; if (x.nac + 1 >= MOC.length) delete S.sai[k]; else S.sai[k] = { nac: x.nac + 1, hen: homNay() + MOC[x.nac + 1] * NGAY, lan: (x.lan || 0) + 1 }; luu(); };
+/* bo: bộ số vừa dùng, để lần gặp lại luôn lấy bộ khác */
+HK.sai = (id, b, bo = 0) => { S.sai[`${id}/${b}`] = { nac: 0, hen: homNay() + MOC[0] * NGAY, bo }; luu(); };
+HK.dung = (id, b, bo = 0) => { const k = `${id}/${b}`, x = S.sai[k]; if (!x || x.hen > Date.now()) return; if (x.nac + 1 >= MOC.length) delete S.sai[k]; else S.sai[k] = { nac: x.nac + 1, hen: homNay() + MOC[x.nac + 1] * NGAY, bo }; luu(); };
 HK.ghiCau = (id, d) => { const c = S.cau[id] || { lan: 0, dung: 0 }; c.lan++; if (d) c.dung++; S.cau[id] = c; luu(); };
 const $ = document.getElementById('trang'), theo = id => HK.mon.find(m => m.id === id), baiCua = m => m.chuong.flatMap(c => c.bai || []);
 const nen = () => { document.documentElement.dataset.nen = S.nen || (document.documentElement.dataset.theme === 'dark' ? 'toi' : 'sang'); document.getElementById('nen').textContent = document.documentElement.dataset.nen === 'toi' ? 'Nền sáng' : 'Nền tối'; };
@@ -62,15 +63,24 @@ const KHOI = {
   cau: x => HK.oCau(x.cau, x.o)
 };
 const khoi = x => typeof x === 'string' ? the('p', md(x)) : KHOI[Object.keys(x).find(k => KHOI[k])](x);
+const sangChuong = (m, c) => { const i = m.chuong.findIndex((x, j) => j > m.chuong.indexOf(c) && x.bai); return i < 0 ? '' : `<a class="nut" href="#${m.chuong[i].bai[0]}">Sang chương ${i + 1}</a>`; };
 function trangBai(b, id) {
   const m = theo(b.mon), ds = baiCua(m), i = ds.indexOf(id), ch = m.chuong.find(c => c.bai?.includes(id)); cho(m.id, m.ten); $.className = 'bai'; let s = null;
-  const danh = (k, t, p) => { const e = the('div', `<p>${p}</p><button type="button" class="nut">${t}</button>`, 'moc'), n = e.querySelector('button'), d = () => S.bai[id] === k || (k === 'doc' && S.bai[id] === 'xong'); const v = () => { n.textContent = d() ? NHAN[k] : t; n.disabled = d(); }; n.onclick = () => { S.bai[id] = k; luu(); v(); }; v(); return e; };
+  const cap = [], ghi = k => { if (k) S.bai[id] = k; else delete S.bai[id]; luu(); cap.forEach(v => v()); };
+  const danh = (k, t, p) => { const e = the('div', `<p>${p}</p><div class="hang"><button type="button" class="nut"></button><button type="button" class="nut nho">Bỏ dấu</button></div>`, 'moc'), [n, x] = e.querySelectorAll('button'), v = () => { const d = S.bai[id] === k || (k === 'doc' && S.bai[id] === 'xong'); n.textContent = d ? NHAN[k] : t; n.disabled = d; x.hidden = S.bai[id] !== k; }; n.onclick = () => ghi(k); x.onclick = () => ghi(k === 'xong' ? 'doc' : ''); cap.push(v); v(); return e; };
   b.khoi.forEach((x, j) => { if (!s || x.h) { s = document.createElement('section'); $.append(s); if (!j) s.append(the('h1', md(b.ten))); } s.append(x.moc ? danh('doc', 'Đánh dấu đã đọc trước', 'Hết phần đọc trước buổi học. Phần dưới dành cho lúc học xong trên lớp.') : khoi(x)); });
-  const c = the('section', ''); c.append(danh('xong', 'Đánh dấu đã học xong', 'Hết bài. Nội dung này theo đề cương, sẽ khớp lại ký hiệu khi có slide của lớp.')); c.append(the('div', `${ds[i - 1] ? `<a class="nut" href="#${ds[i - 1]}">Bài trước</a>` : ''}${ds[i + 1] ? `<a class="nut chinh gian" href="#${ds[i + 1]}">Bài tiếp: ${md(HK.bai[ds[i + 1]].ten)}</a>` : `<a class="nut chinh gian" href="#${m.id}-${ch.id}-luyen">Luyện tập cả chương</a>`}`, 'hang')); $.append(c);
+  const c = the('section', ''); c.append(danh('xong', 'Đánh dấu đã học xong', 'Hết bài. Nội dung này theo đề cương, sẽ khớp lại ký hiệu khi có slide của lớp.')); const truoc = ds[i - 1] ? `<a class="nut" href="#${ds[i - 1]}">Bài trước</a>` : '';
+  /* hết chương thì luyện tập trước, sang chương sau là nút phụ */
+  c.append(the('div', truoc + (ch.luyen && id === ch.bai.at(-1) ? `<a class="nut chinh gian" href="#${m.id}-${ch.id}-luyen">Luyện tập cả chương</a>${sangChuong(m, ch)}` : ds[i + 1] ? `<a class="nut chinh gian" href="#${ds[i + 1]}">Bài tiếp: ${md(HK.bai[ds[i + 1]].ten)}</a>` : `<a class="nut chinh gian" href="#${m.id}">Danh sách bài</a>`), 'hang')); $.append(c);
 }
-function trangLuyen(m, c) { cho(m.id, m.ten); $.className = 'bai'; $.append(the('section', `<h1>Luyện tập: ${c.ten[0].toLowerCase() + c.ten.slice(1)}</h1><p>Làm sai một bước thì web dừng ở đúng bước đó, nói vì sao, rồi bạn làm tiếp.</p>`)); c.luyen.forEach(q => $.append(HK.oCau(q))); }
-function trangSo(m) { cho(m.id, m.ten); $.className = 'bai'; $.append(the('section', '<h1>Sổ công thức</h1><p>Mỗi dòng ghi công thức, nghĩa từng ký hiệu và lúc nào thì dùng.</p>')); m.chuong.forEach(c => { const ds = HK.so.filter(s => s.mon === m.id && s.chuong === c.id); if (!ds.length) return; const e = the('section', `<h2>${c.ten}</h2>`); ds.forEach(s => e.append(KHOI.ct(s))); $.append(e); }); }
-function trangOn() { cho(); $.className = 'bai'; const h = toiHan(); $.append(the('section', `<h1>Bước từng sai</h1><p>${h.length ? 'Các bài dưới đây dùng bộ số khác lần trước. Làm đúng thì lần gặp sau giãn ra, làm sai thì quay về 2 ngày.' : 'Chưa có bước nào tới ngày gặp lại.'}</p>`)); h.forEach(id => { const x = Object.entries(S.sai).find(([k]) => k.startsWith(id + '/'))[1]; $.append(HK.oCau(id, { bo: (x.nac || 0) + 1, san: 0 })); }); }
+function trangLuyen(m, c) { cho(m.id, m.ten); $.className = 'bai'; const xong = c.luyen.filter(q => S.cau[q]?.dung).length; $.append(the('section', `<h1>Luyện tập: ${c.ten[0].toLowerCase() + c.ten.slice(1)}</h1><p>Làm sai một bước thì web dừng ở đúng bước đó, nói vì sao, rồi bạn làm tiếp.</p>${xong ? `<p class="phu">Bạn đã làm đúng ${xong}/${c.luyen.length} bài.</p>` : ''}`)); c.luyen.forEach(q => $.append(HK.oCau(q))); $.append(the('section', `<div class="hang"><a class="nut" href="#${m.id}">Danh sách bài</a>${sangChuong(m, c)}</div>`)); }
+function trangSo(m) {
+  cho(m.id, m.ten); $.className = 'bai'; const co = m.chuong.filter(c => HK.so.some(s => s.mon === m.id && s.chuong === c.id)), so = c => m.chuong.indexOf(c) + 1;
+  const dau = the('section', `<h1>Sổ công thức</h1><p>Mỗi dòng ghi công thức, nghĩa từng ký hiệu và lúc nào thì dùng.</p>${co.length > 1 ? `<div class="hang">${co.map(c => `<button type="button" class="nut nho" data-c="${so(c)}">Chương ${so(c)}</button>`).join('')}</div>` : ''}`); $.append(dau);
+  co.forEach(c => { const e = the('section', `<h2>Chương ${so(c)}. ${c.ten}</h2>`); e.id = 'so-' + so(c); HK.so.filter(s => s.mon === m.id && s.chuong === c.id).forEach(s => e.append(KHOI.ct(s))); $.append(e); });
+  dau.onclick = e => { const b = e.target.closest('[data-c]'); if (b) document.getElementById('so-' + b.dataset.c).scrollIntoView(); };
+}
+function trangOn() { cho(); $.className = 'bai'; const h = toiHan(); $.append(the('section', `<h1>Bước từng sai</h1><p>${h.length ? 'Các bài dưới đây dùng bộ số khác lần trước. Làm đúng thì lần gặp sau giãn ra, làm sai thì quay về 2 ngày.' : 'Chưa có bước nào tới ngày gặp lại.'}</p>`)); h.forEach(id => { const x = Object.entries(S.sai).find(([k, x]) => k.startsWith(id + '/') && x.hen <= Date.now())[1]; $.append(HK.oCau(id, { bo: (x.bo ?? x.nac ?? 0) + 1, san: 0 })); }); }
 /* ---------- lịch và tiến độ ---------- */
 function trangLich() {
   cho(); $.className = 'bai'; const e = the('section', '<h1>Thời khóa biểu</h1><p>Lịch chỉ lưu trong trình duyệt của bạn, không đưa lên web.</p><form class="bieu"></form><div class="dong"></div>'); $.append(e);
@@ -83,9 +93,11 @@ function trangLich() {
   t.querySelector('#t-file').onchange = async x => { const q = x.target.files[0]; if (q) nhap(await q.text()); };
 }
 /* ---------- điều hướng ---------- */
+/* web mở sẵn từ lâu thì chưa biết các bài mới thêm, nên nói rõ thay vì về trang chủ */
+function trangLa() { cho(); $.className = 'bai'; const e = the('section', '<h1>Không có trang này</h1><p>Có thể bài này được thêm sau khi bạn mở web. Bạn tải lại trang để lấy bản mới nhất.</p><div class="hang"><button type="button" class="nut chinh">Tải lại trang</button><a class="nut" href="#trang-chu">Về trang chủ</a></div>'); e.querySelector('button').onclick = () => location.reload(); $.append(e); }
 function di() {
-  const h = decodeURIComponent(location.hash.slice(1)); $.replaceChildren(); nen(); const m = HK.mon.find(x => h === x.id || h.startsWith(x.id + '-')), c = m?.chuong.find(x => h === `${m.id}-${x.id}-luyen`);
-  if (HK.bai[h]) trangBai(HK.bai[h], h); else if (c?.luyen) trangLuyen(m, c); else if (m && h === m.id + '-so') trangSo(m); else if (m && h === m.id) trangMon(m); else if (h === 'lich') trangLich(); else if (h === 'on-lai') trangOn(); else trangChu();
+  let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = '?'; } $.replaceChildren(); nen(); const m = HK.mon.find(x => h === x.id || h.startsWith(x.id + '-')), c = m?.chuong.find(x => h === `${m.id}-${x.id}-luyen`);
+  if (HK.bai[h]) trangBai(HK.bai[h], h); else if (c?.luyen) trangLuyen(m, c); else if (m && h === m.id + '-so') trangSo(m); else if (m && h === m.id) trangMon(m); else if (h === 'lich') trangLich(); else if (h === 'on-lai') trangOn(); else if (!h || h === 'trang-chu') trangChu(); else trangLa();
   document.title = ($.querySelector('h1')?.textContent || 'Học kỳ 2') + ' | HK262'; scrollTo(0, 0);
 }
 addEventListener('hashchange', di); let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { const t = $.querySelector('.tuan'); if (t) tuan(t); }, 120); });

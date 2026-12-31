@@ -13,10 +13,10 @@ const kq = { so: '3.3', chuThich: 'Mô men uốn, góc xoay và độ võng dọ
 const nham = sai => b => { const T = truc(3, 220, 50), k = sai ? 2.2 : 1.7, y = sai ? 74 : 44; b.tuong(50, y - 30, y + 30); const Y = than(b, sai ? x => 2 * x ** 3 / 3 : s.v, 3, { X: T, y, k, h: 6 }), t = Y(3) - 7; b.ten(268, t - 30, 268, t, 'p', 4, 14).ten(290, y, 290, Y(3), sai ? 'p' : 'e', 3.5, 14).chu(sai ? 200 : 180, sai ? 120 : 140, sai ? '+2.25 mm' : '−4.5 mm', { a: 'giua', c: sai ? 'p' : 'e' }); };
 HK.bai['tr2005-c8-b3'] = { mon: 'tr2005', ten: 'Tính độ võng từ mô men uốn', phut: 9, khoi: [
   'Một đoạn dầm ngắn ở gần tường chỉ cần cong một chút là cả phần dầm phía ngoài hạ xuống.', { hinh: don },
-  'Bài trước đã có 1/*ρ* = *M*/(*EI*). Một đoạn dầm dài *dx* cong theo bán kính *ρ* thì quay thêm một góc *dx*/*ρ*, vì chiều dài cung bằng bán kính nhân góc. Vậy đi sang phải mỗi mét, góc xoay đổi một lượng *M*/(*EI*). Dầm nghiêng góc *θ* thì đi sang phải mỗi mét, độ võng đổi một lượng *θ*.',
+  'Bài trước đã có 1/*ρ* = *M*/(*EI*). Một đoạn dầm dài d*x* cong theo bán kính *ρ* thì quay thêm một góc d*x*/*ρ*, vì chiều dài cung bằng bán kính nhân góc. Vậy đi sang phải mỗi mét, góc xoay đổi một lượng *M*/(*EI*). Dầm nghiêng góc *θ* thì đi sang phải mỗi mét, độ võng đổi một lượng *θ*.',
   'Cộng dồn liên tục dọc theo dầm chính là phép tích phân. Từ *M* tích phân một lần thì ra *θ*, thêm một lần nữa thì ra *v*:',
-  { ct: '*EI* · {e:*θ*} = ∫ {m:*M*} *dx* + *C*_{1}', khi: ['{m:*M*}: mô men uốn viết theo *x*, với *x* là khoảng cách từ đầu trái dầm (m).', '*EI* không đổi dọc theo dầm. Góc xoay nhỏ, ứng suất chưa vượt giới hạn chảy.'] },
-  { ct: '*EI* · {e:*v*} = ∫ (*EI* · {e:*θ*}) *dx* + *C*_{2}', khi: ['*M* dùng kN·m, *EI* dùng kN·m² thì *v* ra mét, *θ* ra radian.'] }, { moc: 1 },
+  { ct: '*EI* · {e:*θ*} = ∫ {m:*M*} d*x* + *C*_{1}', khi: ['{m:*M*}: mô men uốn viết theo *x*, với *x* là khoảng cách từ đầu trái dầm (m).', '*EI* không đổi dọc theo dầm. Góc xoay nhỏ, ứng suất chưa vượt giới hạn chảy.'] },
+  { ct: '*EI* · {e:*v*} = ∫ (*EI* · {e:*θ*}) d*x* + *C*_{2}', khi: ['*M* dùng kN·m, *EI* dùng kN·m² thì *v* ra mét, *θ* ra radian.'] }, { moc: 1 },
   { h: 'Tìm hai hằng số' }, 'Tích phân chỉ cho biết *θ* và *v* thay đổi bao nhiêu, chưa cho biết lúc bắt đầu là bao nhiêu. Hai con số còn thiếu đó là *C*_{1} và *C*_{2}, gọi là **hằng số tích phân**. *C*_{1} tính bằng kN·m², *C*_{2} tính bằng kN·m³.',
   'Muốn tìm *C*_{1} và *C*_{2} thì dùng chỗ đã biết trước *θ* hoặc *v*. Điều đã biết trước đó gọi là **điều kiện biên**. Tường giữ chặt đầu dầm, nên tại tường có hai điều kiện biên:',
   { ct: 'Tại ngàm: {e:*v*} = 0 và {e:*θ*} = 0', khi: ['Ngàm là chỗ dầm gắn chặt vào tường. Ở đó dầm không hạ xuống và không nghiêng.', 'Ngàm nằm ở *x* = 0 thì thường được *C*_{1} = 0 và *C*_{2} = 0. Vẫn cần thế *x* = 0 vào để kiểm.'] },
@@ -26,5 +26,5 @@ HK.bai['tr2005-c8-b3'] = { mon: 'tr2005', ten: 'Tính độ võng từ mô men u
   { h: 'Chỗ dễ nhầm' }, 'Mô men uốn của dầm này viết theo *x* thế nào?', { doi: [{ khung: [10, 0, 330, 150], hinh: nham(0), t: 'Có cả mô men ngàm: *M* = −12 + 4*x*. Đầu *B* hạ xuống 4.5 mm.' }, { khung: [10, 0, 330, 150], hinh: nham(1), t: 'Quên mô men ngàm, chỉ viết *M* = 4*x*. Tính ra *v*_{B} = +2.25 mm, tức là ấn xuống mà đầu dầm lại cong lên.' }] },
   { h: 'Luyện tập' }, { cau: 'c8-b3' }
 ] };
-HK.so.push({ mon: 'tr2005', chuong: 'c8', ct: '*EIθ* = ∫ {m:*M*} *dx* + *C*_{1}, *EIv* = ∫ *EIθ* *dx* + *C*_{2}', khi: ['*M* viết theo *x*, *x* đo từ đầu trái. *M* (kN·m), *EI* (kN·m²) thì *v* ra m, *θ* ra rad.', 'Dùng khi *EI* không đổi, góc xoay nhỏ, ứng suất chưa vượt giới hạn chảy.', 'Tìm *C*_{1}, *C*_{2} từ điều kiện biên. Tại ngàm: *v* = 0 và *θ* = 0.'] });
+HK.so.push({ mon: 'tr2005', chuong: 'c8', ct: '*EIθ* = ∫ {m:*M*} d*x* + *C*_{1}, *EIv* = ∫ *EIθ* d*x* + *C*_{2}', khi: ['*M* viết theo *x*, *x* đo từ đầu trái. *M* (kN·m), *EI* (kN·m²) thì *v* ra m, *θ* ra rad.', 'Dùng khi *EI* không đổi, góc xoay nhỏ, ứng suất chưa vượt giới hạn chảy.', 'Tìm *C*_{1}, *C*_{2} từ điều kiện biên. Tại ngàm: *v* = 0 và *θ* = 0.'] });
 })();

@@ -18,7 +18,7 @@ const daiH = { so: '2.2', chuThich: 'Mặt cắt chia dải, nhìn từ đầu d
   b.duong(`M${X} ${yn - h}V${yn + h}`, { c: 'ink' }); const l = 130 * (yt - yn) / h; if (p.s > .01) { for (let i = 0; i < n; i++) { const z = -h + dy * (i + .5), a = 130 * Math.abs(z) / h; z > 0 ? b.ten(X, yn + z, X + a, yn + z, 's', 1.6, 9, p.s * .45) : b.ten(X + a, yn + z, X, yn + z, 's', 1.6, 9, p.s * .45); } b.ten(X, yt, X + l, yt, 's', 5, 17, p.s); }
   if (yy > 22) b.ktd(yn, yt, 212, '*y*', { o: p.r }).duong(`M${cx + 30} ${f(yt)}H${X}`, { c: 'mut', w: 1.2, o: p.r });
 }, canh: [
-  { ten: 'Chia mặt cắt thành nhiều dải mỏng', chu: 'Dải nào càng xa trục trung hòa thì càng bị kéo hoặc ép mạnh. Dải tô đậm nằm ở mép nên có mũi tên dài nhất.', buoc: [[1100, { s: 1 }]] },
+  { ten: 'Chia mặt cắt thành nhiều dải mỏng', chu: 'Dải nào càng xa trục trung hòa thì càng bị kéo hoặc nén mạnh. Dải tô đậm nằm ở mép nên có mũi tên dài nhất.', buoc: [[1100, { s: 1 }]] },
   { ten: 'Dải ở xa được lợi hai lần', chu: 'Lực của dải tỉ lệ với *y*. Lực này lại cách trục trung hòa một đoạn *y*, nên tác dụng quay của dải tỉ lệ với *y* · *y* = *y*². Các số phần trăm so với dải nằm ở mép.', buoc: [[700, { r: 1 }], [1600, { y: 50 }]], keo: { ten: 'Kéo để dời dải', k: 'y', min: 0, max: 100, buoc: 5, so: p => `<span>*y* = ${Math.round(p.y)} mm</span><span>Lực: ${Math.round(p.y)}%</span><span>Tác dụng quay: ${Math.round(p.y * p.y / 100)}%</span>` } }] };
 const kichI = { so: '2.3', chuThich: 'Mặt cắt 60 × 200 mm (a) dựng đứng và (b) đặt nằm.', khung: [0, 0, 600, 264], p0: {}, ve(b) {
   mat(b, cn(60, 200), 130, 176, .75); th(b, 82, 178, 101); b.ktd(26, 176, 214, '*h*').kt(107.5, 152.5, 204, '*b*', { g: 9, doc: 16 });
@@ -29,7 +29,7 @@ const nham = sai => b => { mat(b, cn(200, 60), 150, 96, .9); th(b, 46, 254, 69);
 HK.bai['tr2005-c6-b2'] = { mon: 'tr2005', ten: 'Mô men quán tính của mặt cắt', phut: 7, khoi: [
   'Một cây thước đặt nằm thì ấn nhẹ đã cong. Dựng thước lên thì rất khó ấn cong.', { hinh: thuoc },
   { h: 'Vì sao dựng lên thì khó cong' },
-  'Dầm chống lại việc bị uốn nhờ các lực kéo và ép trên mặt cắt ngang. Lấy mặt cắt 60 × 200 mm của dầm *AB* và chia thành nhiều dải nằm ngang. Dải nào góp nhiều tác dụng quay nhất?', { hinh: daiH },
+  'Dầm chống lại việc bị uốn nhờ các lực kéo và nén trên mặt cắt ngang. Lấy mặt cắt 60 × 200 mm của dầm *AB* và chia thành nhiều dải nằm ngang. Dải nào góp nhiều tác dụng quay nhất?', { hinh: daiH },
   'Lấy diện tích từng dải nhân với *y*² rồi cộng lại trên cả mặt cắt thì được **mô men quán tính** *I* của mặt cắt. Diện tích nằm càng xa trục trung hòa thì *I* càng lớn, và dầm càng khó cong. Khi dựng thước lên, phần lớn diện tích nằm xa trục trung hòa, nên *I* lớn.',
   'Tên có chữ mô men, nhưng *I* không phải là một lực hay một tác dụng quay. *I* chỉ phụ thuộc vào hình dạng và kích thước mặt cắt.',
   { h: 'Mặt cắt chữ nhật' },

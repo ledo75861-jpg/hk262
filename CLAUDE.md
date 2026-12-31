@@ -118,6 +118,8 @@ Soát lại trước khi xong bài: liệt kê mọi thuật ngữ và ký hiệ
   - Dễ nhầm: "Gối đẩy phần bên trái lên, lực ấn đẩy phần bên phải xuống. Nếu không dính vào nhau, hai phần sẽ trượt lệch." Đọc nhanh thì tưởng gối và lực ấn dính vào nhau.
   - Rõ: "Gối đẩy phần bên trái lên, lực ấn đẩy phần bên phải xuống. Nếu hai phần của dầm không dính vào nhau thì chúng sẽ trượt lệch."
   - Cách soát: đọc riêng từng câu, che câu trước đi, vẫn biết ngay câu đó nói về vật nào.
+- Một chữ cái mang hai nghĩa ở hai chương (như *q*, *ρ*, *Q*) thì công thức dùng sau có một dòng nhắc trong phần nghĩa ký hiệu.
+- Nói về lực dọc và ứng suất thì dùng chữ "nén" như sách và đề thi, không dùng chữ "ép".
 - Tránh chữ dễ hiểu lầm về vị trí như "sát", và chữ "phải" theo nghĩa bắt buộc khi đang nói về trái, phải.
 
 ## Hình
@@ -159,7 +161,7 @@ Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt c
 - Màu của vật đi theo đại lượng đang nói (dầm đậm dần theo độ cong), tắt màu ở cảnh không nói tới nó.
 - Nhìn gần thì phóng máy quay vào đúng chỗ đó, không nhảy sang hình khác.
 - Đại lượng nào người đọc tự thay đổi được thì có thanh kéo: lực ấn, vị trí mặt cắt. Thanh kéo kèm giá trị đang có, chạy liền không nhảy nấc. Con số được làm tròn, còn hình thì không. Chỗ ghi con số rộng cố định để thanh kéo không co giãn khi đang kéo.
-- Mũi tên lực hay mô men lớn dần cùng nhịp với biến dạng: cùng bắt đầu, cùng dừng, độ dài tỉ lệ với lực. Kéo thanh kéo thì cả hai cùng đổi. Không để mũi tên dài hết cỡ trước rồi vật mới biến dạng tiếp.
+- Mũi tên lực hay mô men lớn dần cùng nhịp với biến dạng: cùng bắt đầu, cùng dừng, độ dài tỉ lệ với lực. Kéo thanh kéo thì cả hai cùng đổi. Không để mũi tên dài hết cỡ trước rồi vật mới biến dạng tiếp. Lực không đổi thì mũi tên giữ nguyên độ dài, dù vật dời chỗ.
 - Hình dạng tính từ công thức thật (đường võng, *V*, *M*), chỉ phóng đại độ lớn.
 - Mỗi bước 1–4 giây. Máy bật "giảm chuyển động" thì hiện luôn trạng thái cuối.
 - Hình, lời và hàng điều khiển nằm gọn trong một màn hình laptop.
@@ -199,6 +201,7 @@ Quy tắc soạn câu:
 - Chọn số sao cho mỗi cách làm sai hay gặp ra một đáp số riêng, không trùng nhau và không trùng đáp số đúng. Nhờ vậy nhìn con số là biết nhầm ở đâu.
 - Không dùng phương án "Cả A và B đều đúng".
 - Phương án đúng không được luôn là phương án dài nhất.
+- Phương án là chữ được web xáo thứ tự mỗi lần mở, nên lời giải thích không gọi phương án theo vị trí.
 - Mỗi câu có mã cố định theo môn và chương.
 
 ## Thiết kế

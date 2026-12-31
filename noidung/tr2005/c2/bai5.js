@@ -1,8 +1,8 @@
 (() => {
 const thun = { so: '5.1', chuThich: 'Dải cao su bị kéo dài thì hẹp lại.', khung: [0, 0, 600, 226], p0: { e: 0, h: 0 },
   ve(b, p) {
-    const L = 270 * (1 + p.e), H = 130 / Math.sqrt(1 + p.e), a = 300 - L / 2, y = 104, q = Math.min(1, p.e / .06); b.hcn(a, y - H / 2, L, H).hcn(165, y - 65, 270, 130, { f: 'none', c: 'mut', w: 1.4, da: '7 5' });
-    b.ten(a - 2, y, a - 58, y, 'p', 4.5, 18, q).ten(a + L + 2, y, a + L + 58, y, 'p', 4.5, 18, q).chu(a - 34, y - 16, '*F*', { a: 'giua', c: 'p', o: q }).chu(a + L + 34, y - 16, '*F*', { a: 'giua', c: 'p', o: q });
+    const L = 270 * (1 + p.e), H = 130 / Math.sqrt(1 + p.e), a = 300 - L / 2, y = 104, q = Math.min(1, p.e / .06), l = 140 * p.e; b.hcn(a, y - H / 2, L, H).hcn(165, y - 65, 270, 130, { f: 'none', c: 'mut', w: 1.4, da: '7 5' });
+    b.ten(a - 2, y, a - 2 - l, y, 'p', 4.5, 18).ten(a + L + 2, y, a + L + 2 + l, y, 'p', 4.5, 18).chu(a - 34, y - 16, '*F*', { a: 'giua', c: 'p', o: q }).chu(a + L + 34, y - 16, '*F*', { a: 'giua', c: 'p', o: q });
     if (p.h > .01 && p.e > .01) { b.hcn(165, y - 65, 270, 65 - H / 2, { f: 'et', c: 'none', o: p.h }).hcn(165, y + H / 2, 270, 65 - H / 2, { f: 'et', c: 'none', o: p.h }).chu(300, y + 65 + 40, 'Phần tô màu là phần đã hẹp lại', { a: 'giua', c: 'e', o: p.h }); }
   },
   canh: [{ ten: 'Kéo hai đầu', chu: 'Hai lực {p:*F*} chỉ kéo theo chiều dài. Đường nét đứt là hình dạng lúc chưa kéo.', buoc: [[2000, { e: .4 }]] },

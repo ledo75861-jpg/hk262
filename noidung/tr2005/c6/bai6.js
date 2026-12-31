@@ -16,7 +16,7 @@ const nham = sai => b => { const k = .9, cx = 110, yd = 178, Y = y => yd - y * k
 HK.bai['tr2005-c6-b6'] = { mon: 'tr2005', ten: 'Công thức ứng suất cắt', phut: 8, khoi: [
   'Dầm chữ T ghép từ hai tấm ván mà không đóng đinh thì hai tấm trượt lên nhau khi bị ấn.', { hinh: go },
   { h: 'Phần mặt cắt nằm phía ngoài chỗ đang xét' },
-  'Hình 5.3 của bài trước tách phần dầm nằm phía trên một mức. Phần tách ra sắp trượt vì lực ép ở hai bên chênh nhau. Phần đó càng to thì lực chênh càng lớn. Phần đó càng xa trục trung hòa thì ứng suất pháp ở đó càng lớn, nên lực chênh cũng càng lớn. Với dầm chữ T, phần nằm phía trên chỗ nối chính là cánh.', { hinh: hq },
+  'Hình 5.3 của bài trước tách phần dầm nằm phía trên một mức. Phần tách ra sắp trượt vì lực nén ở hai bên chênh nhau. Phần đó càng to thì lực chênh càng lớn. Phần đó càng xa trục trung hòa thì ứng suất pháp ở đó càng lớn, nên lực chênh cũng càng lớn. Với dầm chữ T, phần nằm phía trên chỗ nối chính là cánh.', { hinh: hq },
   '**Phần nằm ngoài** là phần mặt cắt từ chỗ đang xét ra tới mép trên. Lấy diện tích phần nằm ngoài nhân với khoảng cách từ trọng tâm phần đó tới trục trung hòa thì được **mô men tĩnh** *Q*. *Q* lớn nhất khi xét ngay tại trục trung hòa, và bằng 0 ở mép vì phía ngoài mép không còn gì.',
   { ct: '*Q* = *A*\u2032 · *ȳ*\u2032', khi: ['*A*\u2032: diện tích phần nằm ngoài chỗ đang xét (mm²).', '*ȳ*\u2032: khoảng cách từ trọng tâm phần đó tới trục trung hòa của cả mặt cắt (mm).', '*Q*: tính bằng mm³. Lấy phần từ chỗ đang xét ra tới mép dưới cũng ra cùng một độ lớn, nên chọn phía nào dễ tính hơn.', 'Phần đó gồm nhiều hình chữ nhật thì tính *Q* từng hình rồi cộng lại.'] }, { moc: 1 },
   { h: 'Công thức ứng suất cắt' },
