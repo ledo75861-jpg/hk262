@@ -32,12 +32,14 @@ class But {
 }
 HK.But = But; HK.f = f;
 // chữ trong bài: *x* nghiêng, x_{..} chỉ số dưới, {n:..} tô màu đại lượng, [[tử|mẫu]] phân số, #{..} căn, **đậm**
+/* số mũ thành <sup> để mọi chữ số cùng một phông; đứng sau chỉ số dưới thì hai cái xếp thẳng cột */
 /* khoảng trắng không xuống dòng: số đi liền đơn vị, phép tính ngắn nằm trọn một dòng, phép tính dài chỉ xuống dòng trước dấu bằng */
 const NB = '\u00a0', dinh = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/(\d) (?=(?:mm²|mm|MPa|GPa|kN|N|m|rad|lần)(?![\p{L}\d]))/gu, '$1' + NB)
   .replace(/(?:\[\[.+?\]\]|[^ ])+(?: [=·+−<>≈≥≤×:/] (?:\[\[.+?\]\]|[^ ])+)+/g, c => c.replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, a, b) => a.length > b.length ? a : b).replace(/_|\{[pvmnstec]:|[*{}#]/g, '').length <= 24 ? c.replace(/ /g, NB) : c.replace(/ (?![=<>≈≥≤] )/g, NB));
 HK.md = s => dinh(String(s))
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-  .replace(/\*([^*]+)\*(?:_\{([^}]+)\})?/g, (_, a, b) => `<i>${a}${b ? `<sub>${b}</sub>` : ''}</i>`)
+  .replace(/\*([^*]+)\*(?:_\{([^}]+)\}(?:(\}?)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+))?)?/g, (_, a, b, c = '', m) => `<i>${a}${m ? `<span class="mu"><sup>${m}</sup><sub>${b}</sub></span>` : b ? `<sub>${b}</sub>` : ''}</i>${c}`)
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m, i, s) => { const t = m.replace(/./g, k => '0123456789−'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(k)]); return s.slice(0, i).endsWith('<sup>') ? t : `<sup>${t}</sup>`; })
   .replace(/\[\[(.+?)\|(.+?)\]\]/g, '<span class="ps"><span>$1</span><span>$2</span></span>')
   .replace(/#\{([^}]*)\}/g, '<span class="can"><span>$1</span></span>')
   .replace(/\{([pvmnstec]):([^}]*)\}/g, '<span class="k-$1">$2</span>');

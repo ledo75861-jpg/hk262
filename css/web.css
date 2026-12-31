@@ -11,7 +11,9 @@ h2{font-size:clamp(28px,2.4vw,35px);line-height:1.25;text-wrap:balance}
 h3{font-size:clamp(23px,2vw,28px);line-height:1.3;text-wrap:balance}
 p,li{text-wrap:pretty}
 a{color:var(--v);text-underline-offset:.18em}
-sub{font-size:.72em;line-height:0}
+sub,sup{font-size:.72em;line-height:0}
+sup{font-style:normal;vertical-align:baseline;position:relative;top:-.5em}
+.mu{display:inline-grid;margin-right:.1em;line-height:0;align-items:baseline}.mu>*{grid-area:1/1;vertical-align:baseline;position:relative}.mu>sup{top:-.58em;left:.08em}.mu>sub{top:.3em}
 i{font-style:italic}
 :focus-visible{outline:3px solid var(--v);outline-offset:2px}
 .k-p{color:var(--p)}.k-v{color:var(--v)}.k-m{color:var(--m)}.k-n{color:var(--n)}.k-s{color:var(--s)}.k-t{color:var(--t)}.k-e{color:var(--e)}.k-c{color:var(--c)}

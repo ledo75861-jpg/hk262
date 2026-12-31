@@ -16,14 +16,14 @@ HK.viSao = (b, s, v) => {
 };
 const dau = (q, loai) => `<div class="loai">${LOAI[loai || q.loai]}${HK.S().cau[q.id]?.dung ? ', đã làm đúng' : ''}</div>${q.ten ? `<h3>${md(q.ten)}</h3>` : ''}`;
 /* phép thế số rồi tới kết quả; phép thế số chỉ có đúng con số kết quả thì ghi một lần */
-const kq = (s, b) => { const t = s.the(b), r = HK.soViet(s.dap(b)), i = t.lastIndexOf(' = '), d = `<strong>${r}${s.dv ? '\u00a0' + s.dv : ''}</strong>`; return HK.phep(i > 0 && t.slice(i + 3) === r ? t.slice(0, i) : t, ' =\u00a0' + d); };
+const kq = (s, b) => { const t = s.the(b), r = HK.soViet(s.dap(b)), i = t.lastIndexOf(' = '), d = `<strong>${r}${s.dv ? '\u00a0' + md(s.dv) : ''}</strong>`; return HK.phep(i > 0 && t.slice(i + 3) === r ? t.slice(0, i) : t, ' =\u00a0' + d); };
 function tungBuoc(q, el, bo, san) {
   let i = Math.min(san, q.buoc.length - 1), lan = 0, saiLan = false; const b = q.bo[bo], xong = [];
   const ve = (bao = '', nhap = '') => {
     const het = i >= q.buoc.length;
     el.innerHTML = dau(q, san ? 'do' : 'buoc') + `<p>${md(q.de(b))}</p><div data-h></div>` + q.buoc.slice(0, i).map((s, j) => `<div class="b roi"><div>${j + 1}. ${md(s.hoi)}</div><div>${kq(s, b)}</div></div>`).join('')
       + (het ? `<div class="bao d"><div class="dau2">${saiLan ? 'Xong bài này. Bước bạn từng sai sẽ gặp lại sau 2 ngày, với bộ số khác.' : 'Đúng hết các bước.'}</div>${q.ket ? `<div>${md(q.ket(b))}</div>` : ''}</div>`
-        : `<form class="b"><label for="${q.id}-n"><strong>${i + 1}.</strong> ${md(q.buoc[i].hoi)}</label><div class="nhap"><button type="button" class="nut nho dau-so" data-am aria-label="Đổi dấu">±</button><input id="${q.id}-n" inputmode="decimal" autocomplete="off" value="${nhap}"><span>${q.buoc[i].dv || ''}</span><button class="nut chinh">Kiểm tra</button></div></form>` + bao)
+        : `<form class="b"><label for="${q.id}-n"><strong>${i + 1}.</strong> ${md(q.buoc[i].hoi)}</label><div class="nhap"><button type="button" class="nut nho dau-so" data-am aria-label="Đổi dấu">±</button><input id="${q.id}-n" inputmode="decimal" autocomplete="off" value="${nhap}"><span>${md(q.buoc[i].dv || '')}</span><button class="nut chinh">Kiểm tra</button></div></form>` + bao)
       + `<div class="hang">${het ? `<button type="button" class="nut" data-moi>Làm với bộ số khác</button>` : ''}</div>`;
     if (q.hinh) el.querySelector('[data-h]').replaceWith(HK.hinh(q.hinh(b)));
   };
