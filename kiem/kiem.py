@@ -342,6 +342,8 @@ bo = {q['id']: [json.dumps(x['b'], sort_keys=True) for x in q['bo']] for q in D[
 if D['thieuCuoi']: loi.append(('bài chưa có câu luyện tập ở cuối', D['thieuCuoi']))
 if D['hinhLoi']: loi.append(('hình lỗi', D['hinhLoi']))
 if D['thieu']: loi.append(('thiếu', D['thieu']))
+if D['thieuLink']: loi.append(('câu luyện tập thiếu link về bài giảng, hoặc link thừa', D['thieuLink']))
+if D['cuoiLoi']: loi.append(('câu có ô đáp số cuối bị khai báo sai, hoặc đề không có câu hỏi', D['cuoiLoi']))
 dem += D['soChu']
 if D['sot']: loi.append(('chữ còn sót ký hiệu đánh dấu', D['sot'][:6]))
 # số trong bài mẫu và phần dễ nhầm

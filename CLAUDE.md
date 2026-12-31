@@ -180,10 +180,39 @@ Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt c
 | --- | --- | --- |
 | Chọn cách giải | Chọn phương pháp và công thức, chưa tính | TR2005, EE2011, MT1009 |
 | Bài làm dở | Lời giải có sẵn, điền bước cuối, lần sau điền hai bước cuối, rồi tới tự giải trọn | TR2005, EE2011, MT1009 |
-| Giải trọn từng bước | Nhập kết quả từng bước tới đáp số | TR2005, EE2011, MT1009 |
+| Giải trọn từng bước | Nhập kết quả từng bước tới đáp số, ở lần làm đầu tiên | TR2005, EE2011, MT1009 |
+| Tự giải trọn | Chỉ có đề, hình và ô đáp số cuối, từ lần làm thứ hai | TR2005, EE2011, MT1009 |
 | Tìm bước sai | Đọc một lời giải có đúng một lỗi thật, chỉ ra dòng sai | TR2005, EE2011, MT1009 |
 | Chọn biểu đồ đúng | Phương án sai lấy từ lỗi thật: sai dấu, thiếu bước nhảy, sai dạng đường cong | TR2005 |
 | Trắc nghiệm, điền số | Trả lời nhanh sau mỗi bài | Cả 5 môn, nhiều nhất ở SP1031 và EE2011 |
+
+Mục tiêu: luyện xong thì tự giải được một đề chưa chia bước, như lúc đi thi.
+
+Một bài tính đi qua các lần làm:
+
+1. Lần đầu giải từng bước, với bộ số đầu.
+2. Từ lần thứ hai chỉ hiện đề, hình và ô đáp số cuối, đề hỏi mấy đáp số thì mấy ô. Làm sai hoặc bấm "Mở từng bước" thì giải từng bước từ bước 1, vẫn bộ số đó.
+3. Làm xong thì lời giải ở lại trên màn hình. Lần sau mở lại, web tự lấy bộ số tiếp theo. Hết các bộ thì quay về bộ đầu, vẫn chỉ hiện ô đáp số cuối.
+4. Bỏ dở thì mở lại vẫn đúng bộ số và đúng bước đang làm.
+
+Bật cách này cho một chương thì khai báo ở mọi bài tính của chương đó (hiện mới bật ở chương 1 của TR2005, mẫu là `noidung/tr2005/c1/luyen.js`):
+
+- `cuoi`: các đáp số đề hỏi, mỗi đáp số gồm thứ tự bước (tính từ 0) và tên ghi cạnh ô. Tên không để lộ cách giải.
+- `de` có câu hỏi, chỉ hỏi kết quả cuối, không kể các bước ở giữa. Đáp số cuối dễ đoán (như chọn cỡ có sẵn) thì hỏi thêm con số tính ra ngay trước đó.
+- `nhac`: câu dạy cách giải, chỉ hiện khi giải từng bước. Câu mô tả vật thì để trong `de`, vì thiếu câu đó thì không giải được.
+- `hinh(b, gon)`: `gon` là lúc chỉ có ô đáp số cuối. Phần hình đã là một bước giải, như nút tách riêng, thì bỏ đi khi `gon`.
+
+Bước nào cũng có nút "Mình chưa biết làm": bấm lần đầu hiện công thức dạng chữ, bấm lần nữa mới hiện phép thế số. Không tính là làm sai, nhưng vẫn hẹn gặp lại bước đó.
+
+Hẹn gặp lại, ở trang "Ôn lại":
+
+- Bước làm sai hoặc chưa biết làm: sau 2 ngày, 10 ngày, 25 ngày. Đúng thì giãn sang mốc sau, sai thì quay về mốc đầu.
+- Bài đúng hết ngay lần đầu: sau 10 ngày, rồi 25 ngày (chỉ ở chương đã bật `cuoi`).
+- Bài phải mở từng bước mà bước nào cũng đúng: gặp lại cả bài sau 2 ngày.
+- Đúng đáp số cuối ngay lần đầu thì mọi bước tới hạn của bài đó coi như đúng.
+- Mỗi ngày nhắc tối đa 5 bài. Trang này liệt kê cả những bước chưa tới hạn, kèm ngày gặp lại.
+
+Câu nào ở trang luyện tập cũng có link về bài giảng, khai báo trong `noidung/<môn>/ve-bai.js`. Học xong các bài của một chương mà trang luyện tập còn câu chưa làm lần nào thì trang chủ nhắc làm luyện tập trước, không khóa chương sau.
 
 Khi làm sai một bước:
 
@@ -191,14 +220,15 @@ Khi làm sai một bước:
 2. Nói vì sao bước đó sai, dựa trên con số vừa nhập.
 3. Nhắc lại công thức dạng chữ của đúng bước đó, rồi mới thế số.
 4. Người học sửa và làm tiếp từ bước đó.
-5. Lưu bước đó lại, gặp lại với bộ số khác sau 2 ngày, 10 ngày, 25 ngày. Đúng thì giãn sang mốc sau, sai thì quay về mốc đầu. Các mốc này là điểm bắt đầu, chỉnh theo thực tế.
+5. Lưu bước đó lại, gặp lại với bộ số khác theo các mốc ở trên. Các mốc này là điểm bắt đầu, chỉnh theo thực tế.
 
 Thứ tự luyện trong một chương:
 
 1. Bài làm dở, ngay sau bài mẫu, để không nhảy thẳng từ xem sang tự giải.
 2. Giải trọn từng bước.
-3. Tìm bước sai, chỉ dùng sau khi đã xem bài đúng của dạng đó. Mỗi bài một lỗi, các dòng khác đều đúng.
-4. Trộn với các chương đã học, đề không ghi thuộc chương nào, để tự nhận ra dạng như lúc thi.
+3. Tự giải trọn, chỉ có ô đáp số cuối.
+4. Tìm bước sai, chỉ dùng sau khi đã xem bài đúng của dạng đó. Mỗi bài một lỗi, các dòng khác đều đúng.
+5. Trộn với các chương đã học, đề không ghi thuộc chương nào, để tự nhận ra dạng như lúc thi.
 
 Quy tắc soạn câu:
 
@@ -253,6 +283,7 @@ Mẫu đang dùng: Mẫu 4 (kết hợp).
 - HTML, CSS và JavaScript thường, không có bước đóng gói. Mở `index.html` bằng trình duyệt là chạy.
 - `js/ve.js` vẽ hình và chạy từng bước, `js/luyen.js` làm phần luyện tập, `js/khung.js` làm trang chủ, thời khóa biểu và tiến độ. Bài mới chỉ thêm file trong `noidung/`, không sửa ba file này nếu không cần.
 - Thêm bài: tạo file trong `noidung/<môn>/<chương>/`, ghi mã bài vào `noidung/mon.js`, thêm một dòng `<script>` vào `index.html`. Lấy các bài của chương 1 làm khuôn.
+- Tiến độ lưu thêm mục mới thì thêm giá trị trống vào `TRONG` trong `js/khung.js`, không đổi nghĩa mục cũ, để tiến độ đã lưu vẫn đọc được.
 - Không đổi mã bài và mã câu luyện tập đã có, vì tiến độ lưu theo các mã đó.
 - Trước khi báo xong thì chạy `python3 kiem/kiem.py` và `python3 kiem/tuong_phan.py`. Câu luyện tập mới thì viết thêm cách giải riêng trong `kiem.py`, không chép lại công thức của web.
 - Nội dung tách khỏi giao diện, mỗi chương một thư mục. Ký hiệu và quy ước dấu của mỗi môn để trong một file riêng.
