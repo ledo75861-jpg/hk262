@@ -350,6 +350,7 @@ for ds in nhom.values():
             dem += 1
             if all(abs(u - v) <= .05 * max(abs(u), abs(v)) for u, v in zip(a, b)): loi.append(('hai bộ số có đáp số cuối gần như nhau', q2, k2, b, q1, k1, a))
 for q in bat.values():
+    if q.get('onO') and (q['onO'] not in bat or bat[q['onO']].get('onO') or bat[q['onO']].get('chung') or len(q['bo'][0]['buoc']) > len(bat[q['onO']]['bo'][0]['buoc'])): loi.append(('onO trỏ sai câu', q['id']))
     if q.get('chung') and (q['chung'] not in bat or q['cuoi'] != bat[q['chung']]['cuoi'] or len(q['bo'][0]['buoc']) != len(bat[q['chung']]['bo'][0]['buoc'])): loi.append(('chung trỏ sai câu', q['id']))
     # bài làm dở (san) cố ý lặp lại đề để tăng dần số bước tự điền, nên không gộp
     for p in bat.values():

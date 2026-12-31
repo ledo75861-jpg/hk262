@@ -1,5 +1,6 @@
 /* cuoi: đáp số đề hỏi, [thứ tự bước tính từ 0, tên ghi cạnh ô]. nhac: câu gợi ý cách giải, chỉ hiện khi giải từng bước.
-   viSao: lý do của công thức, hiện trước công thức khi bấm “Mình chưa biết làm”. chung: mã câu ở trang luyện tập có cùng đề, hai câu tính là một bài */
+   viSao: lý do của công thức, hiện trước công thức khi bấm “Mình chưa biết làm”. chung: mã câu ở trang luyện tập có cùng đề, hai câu tính là một bài.
+   onO: mã bài gồm đủ các bước của bài này, làm xong thì chỉ hẹn ôn bài đó, còn ở bài này chỉ hẹn bước từng sai */
 /* Luyện tập chương 1. bo: các bộ số đã kiểm bằng kiem/kiem.py. nham: đáp số của từng cách làm sai hay gặp */
 (() => {
 const P = Math.PI, tron = d => P * d * d / 4, so = HK.soViet, ng = x => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), c = HK.cau, them = q => { c[q.id] = q; };
@@ -12,12 +13,12 @@ const buocBac = [
   { hoi: 'Ứng suất pháp trong đoạn *AB* bằng bao nhiêu?', dap: b => (b.F1 + b.F2) * 1e3 / b.A1, dv: 'MPa', ct: '*σ* = [[*N*|*A*]]', the: b => `*σ*_{AB} = [[${ng((b.F1 + b.F2) * 1e3)}|${b.A1}]]`, nham: [{ gt: b => b.F2 * 1e3 / b.A1, vi: () => 'Bạn lấy lực dọc của đoạn *BC* chia cho diện tích đoạn *AB*. Lực dọc và diện tích cần thuộc cùng một đoạn.' }, { gt: b => (b.F1 + b.F2) * 1e3 / b.A2, vi: () => 'Bạn lấy lực dọc của đoạn *AB* chia cho diện tích đoạn *BC*. Lực dọc và diện tích cần thuộc cùng một đoạn.' }] },
   { hoi: 'Ứng suất pháp trong đoạn *BC* bằng bao nhiêu?', dap: b => b.F2 * 1e3 / b.A2, dv: 'MPa', ct: '*σ* = [[*N*|*A*]]', the: b => `*σ*_{BC} = [[${ng(b.F2 * 1e3)}|${b.A2}]]`, nham: [{ gt: b => (b.F1 + b.F2) * 1e3 / b.A2, vi: () => 'Bạn dùng lực dọc của đoạn *AB*. Đoạn *BC* chỉ có lực dọc do lực ở *C* gây ra.' }, { gt: b => b.F2 * 1e3 / b.A1, vi: () => 'Bạn dùng diện tích của đoạn *AB*. Đoạn *BC* có mặt cắt nhỏ hơn.' }] }];
 const ket = b => { const a = (b.F1 + b.F2) * 1e3 / b.A1, d = b.F2 * 1e3 / b.A2; return `Đoạn nguy hiểm là đoạn *${a > d ? 'AB' : 'BC'}*, vì ứng suất ở đó lớn hơn (${so(Math.max(a, d))} MPa so với ${so(Math.min(a, d))} MPa).`; };
-const bac = (id, ten, san, bo) => them({ id, loai: 'buoc', ten, san, bo, de: deBac, hinh: hinhBac, buoc: buocBac, cuoi: [[2, '*σ*_{AB}'], [3, '*σ*_{BC}']], ket });
-bac('c1-do1', 'Thanh bậc có hai lực kéo', 3, [{ F1: 15, F2: 45, A1: 800, A2: 360 }, { F1: 25, F2: 40, A1: 1300, A2: 500 }, { F1: 12, F2: 27, A1: 650, A2: 180 }]);
-bac('c1-do2', 'Thanh có hai lực cùng chiều', 2, [{ F1: 18, F2: 42, A1: 750, A2: 350 }, { F1: 30, F2: 24, A1: 900, A2: 160 }, { F1: 22, F2: 66, A1: 1100, A2: 600 }]);
+const bac = (id, ten, san, bo, onO) => them({ id, loai: 'buoc', ten, san, bo, onO, de: deBac, hinh: hinhBac, buoc: buocBac, cuoi: [[2, '*σ*_{AB}'], [3, '*σ*_{BC}']], ket });
+bac('c1-do1', 'Thanh bậc có hai lực kéo', 3, [{ F1: 15, F2: 45, A1: 800, A2: 360 }, { F1: 25, F2: 40, A1: 1300, A2: 500 }, { F1: 12, F2: 27, A1: 650, A2: 180 }], 'c1-thanh');
+bac('c1-do2', 'Thanh có hai lực cùng chiều', 2, [{ F1: 18, F2: 42, A1: 750, A2: 350 }, { F1: 30, F2: 24, A1: 900, A2: 160 }, { F1: 22, F2: 66, A1: 1100, A2: 600 }], 'c1-thanh');
 bac('c1-thanh', 'Thanh có hai lực ngược chiều', 0, [{ F1: -14, F2: 40, A1: 520, A2: 250 }, { F1: -18, F2: 54, A1: 600, A2: 450 }, { F1: -25, F2: 60, A1: 700, A2: 480 }, { F1: -12, F2: 48, A1: 450, A2: 320 }]);
 /* cuối bài 1: chỉ tìm lực dọc */
-them({ id: 'c1-b1', loai: 'buoc', ten: 'Lực dọc trong thanh bậc', bo: [{ F1: -32, F2: 20 }, { F1: 28, F2: 16 }, { F1: -15, F2: 37 }], hinh: hinhBac, buoc: buocBac.slice(0, 2), cuoi: [[1, '*N*_{AB}'], [0, '*N*_{BC}']], de: b => `Thanh bậc *ABC* gắn vào tường ở *A*. Lực {p:${Math.abs(b.F1)} kN} đặt ở *B* ${b.F1 > 0 ? 'kéo thanh sang phải' : 'đẩy thanh sang trái'}, lực {p:${b.F2} kN} đặt ở *C* kéo thanh sang phải. Tìm lực dọc trong từng đoạn, kéo thì dương, nén thì âm.`,
+them({ id: 'c1-b1', loai: 'buoc', onO: 'c1-thanh', ten: 'Lực dọc trong thanh bậc', bo: [{ F1: -32, F2: 20 }, { F1: 28, F2: 16 }, { F1: -15, F2: 37 }], hinh: hinhBac, buoc: buocBac.slice(0, 2), cuoi: [[1, '*N*_{AB}'], [0, '*N*_{BC}']], de: b => `Thanh bậc *ABC* gắn vào tường ở *A*. Lực {p:${Math.abs(b.F1)} kN} đặt ở *B* ${b.F1 > 0 ? 'kéo thanh sang phải' : 'đẩy thanh sang trái'}, lực {p:${b.F2} kN} đặt ở *C* kéo thanh sang phải. Tìm lực dọc trong từng đoạn, kéo thì dương, nén thì âm.`,
   ket: b => `Đoạn *BC* bị kéo, đoạn *AB* ${b.F1 + b.F2 < 0 ? 'bị nén vì *N*_{AB} âm' : 'cũng bị kéo'}.` });
 /* mặt cắt tròn đặc */
 const dtTron = { hoi: 'Diện tích mặt cắt bằng bao nhiêu?', dap: b => tron(b.d), dv: 'mm²', ct: '*A* = [[π*d*²|4]]', the: b => `*A* = [[π · ${b.d}²|4]]`, nham: [{ gt: b => P * b.d * b.d, vi: () => 'Bạn quên chia 4. Công thức dùng đường kính là π*d*²/4.' }, { gt: b => b.d * b.d, vi: () => 'Đây là diện tích hình vuông. Thanh này có mặt cắt tròn.' }, { gt: b => P * b.d, vi: () => 'Đây là chu vi hình tròn, không phải diện tích.' }] };

@@ -94,6 +94,7 @@ textarea{width:100%;min-height:110px;font-size:16px;padding:10px;border:1.5px so
 .phu{color:var(--mut);font-size:20px;line-height:1.5}
 /* từ 997 px trở xuống thì cây dầm không ghi tên buổi học, xem js/trang-chu.js */
 @media(max-width:997px){.ngay{display:block}}
-@media(max-width:700px){.nhap label.dai{flex:1 0 100%}.nay>li{grid-template-columns:minmax(0,1fr)}.nay .loai{display:none}.nay .nut,.nay .da{justify-self:start}.nay .da{justify-content:flex-start}body{font-size:20px}.hinh{font-size:25px}.ct>div:first-child{font-size:26px}.mau .tinh{font-size:20px}.pt{display:block;margin-right:0}.phay{display:none}.dong>*{grid-template-columns:minmax(0,1fr) auto}.dong.hen>a{grid-template-columns:minmax(0,1fr)}.dong .ma{grid-column:1/-1}}
+@media(max-width:700px){.nhap label.dai{flex:1 0 100%}.b.nhieu .nhap:not(:has(.dai)){flex-wrap:nowrap}.b.nhieu .nhap>:not(input){flex-shrink:0}.nhap input{min-width:0;width:min(150px,38vw)}.nay>li{grid-template-columns:minmax(0,1fr)}.nay .loai{display:none}.nay .nut,.nay .da{justify-self:start}.nay .da{justify-content:flex-start}body{font-size:20px}.hinh{font-size:25px}.ct>div:first-child{font-size:26px}.mau .tinh{font-size:20px}.pt{display:block;margin-right:0}.phay{display:none}.dong>*{grid-template-columns:minmax(0,1fr) auto}.dong.hen>a{grid-template-columns:minmax(0,1fr)}.dong .ma{grid-column:1/-1}}
 @media(pointer:coarse){.nut.dau-so{display:inline-flex}.nhap input{width:116px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:350px){.b.nhieu .nhap{gap:5px}.b.nhieu .nhap input{padding:0 6px}}

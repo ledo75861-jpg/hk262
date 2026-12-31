@@ -204,6 +204,7 @@ Bật cách này cho một chương thì khai báo ở mọi bài tính của ch
 - `nhac`: câu dạy cách giải, chỉ hiện khi giải từng bước. Câu mô tả vật thì để trong `de`, vì thiếu câu đó thì không giải được.
 - `viSao` ở từng bước: một câu nói vì sao dùng công thức đó, hiện trước công thức khi bấm "Mình chưa biết làm". Chỉ thêm ở bước mà công thức chưa tự nói được.
 - `chung`: ghi ở câu cuối bài giảng khi đề trùng với một câu ở trang luyện tập, giá trị là mã câu luyện tập. Hai câu tính là một bài: chung số lần làm, chung một lịch gặp lại. Bỏ hết số trong đề rồi so hai đề thì tìm ra các cặp này, `kiem.py` báo nếu chương đã bật mà còn cặp chưa khai báo.
+- `onO`: ghi ở bài mà các bước đã nằm đủ trong một bài khác của chương, giá trị là mã bài kia. Lần đầu vẫn làm đủ, nhưng chỉ hẹn ôn bài kia. Ở bài này chỉ hẹn lại bước từng sai. Mẫu: c1-b1, c1-do1, c1-do2 ôn chung ở c1-thanh.
 - Tên bài theo nội dung đề, không đặt theo cách làm.
 - `hinh(b, gon)`: `gon` là lúc chỉ có ô đáp số cuối. Phần hình đã là một bước giải, như nút tách riêng, thì bỏ đi khi `gon`.
 
@@ -290,7 +291,7 @@ Từ trên xuống, trang chủ trả lời ba câu hỏi: hôm nay làm gì, m�
    - Bài chỉ hiện ô đáp số cuối thì lý do chỉ ghi "sai ở bước 4", không ghi nội dung bước, để khỏi lộ cách giải.
    - Bấm "Làm bài" thì mở đúng bài đó (`#on-lai/<mã câu>`), cuối bài có nút sang bài tiếp theo.
 2. **Phần còn lại của tuần.** Cây dầm chịu các việc còn lại từ thứ 2 tới chủ nhật: mũi tên là buổi học, mỗi khối là một bài làm lại. Việc đã qua thì mờ đi và không còn đè lên dầm. Làm xong bài rồi quay về thì dầm nhẹ bớt từ từ. Màn hình rộng từ 997 px trở xuống thì dầm không ghi tên buổi học, tên buổi nằm ở danh sách theo ngày bên dưới.
-3. **Năm môn.** Môn đã có bài thì có thanh chia theo chương, mỗi đoạn dài theo số bài, phần tô đậm là phần đã học.
+3. **Năm môn.** Môn đã có bài thì có thanh chia theo chương, mỗi đoạn dài theo số bài, phần tô đậm là phần đã học. Dòng chữ bên dưới đếm luyện tập giống trang luyện tập: đủ bài đúng mới ghi "đã xong", chưa đủ thì ghi "Luyện tập chương 1: đúng 14/19 bài".
 
 Nhắc trên điện thoại: web tĩnh không tự gửi thông báo khi đã đóng, nên nút "Thêm vào lịch" tạo lời nhắc hằng ngày trong ứng dụng lịch, kèm link về trang chủ. iPhone, iPad và máy Mac dùng file lịch, máy khác mở Google Lịch.
 
