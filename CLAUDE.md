@@ -159,6 +159,7 @@ Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt c
 - Màu của vật đi theo đại lượng đang nói (dầm đậm dần theo độ cong), tắt màu ở cảnh không nói tới nó.
 - Nhìn gần thì phóng máy quay vào đúng chỗ đó, không nhảy sang hình khác.
 - Đại lượng nào người đọc tự thay đổi được thì có thanh kéo: lực ấn, vị trí mặt cắt. Thanh kéo kèm giá trị đang có, chạy liền không nhảy nấc. Con số được làm tròn, còn hình thì không. Chỗ ghi con số rộng cố định để thanh kéo không co giãn khi đang kéo.
+- Mũi tên lực hay mô men lớn dần cùng nhịp với biến dạng: cùng bắt đầu, cùng dừng, độ dài tỉ lệ với lực. Kéo thanh kéo thì cả hai cùng đổi. Không để mũi tên dài hết cỡ trước rồi vật mới biến dạng tiếp.
 - Hình dạng tính từ công thức thật (đường võng, *V*, *M*), chỉ phóng đại độ lớn.
 - Mỗi bước 1–4 giây. Máy bật "giảm chuyển động" thì hiện luôn trạng thái cuối.
 - Hình, lời và hàng điều khiển nằm gọn trong một màn hình laptop.
@@ -207,7 +208,7 @@ Mẫu đang dùng: Mẫu 4 (kết hợp).
 - **Bố cục:** một cột chữ rộng tối đa 750 px, nằm giữa màn hình, chữ rồi tới hình rồi tới lời đọc hình, đọc từ trên xuống không phải nhìn qua lại. Không đặt ghi chú ở lề. Trang chủ được phá cách, trang bài học giữ yên tĩnh.
 - **Kiểu chữ:** STIX Two Text cho bài giảng, tiêu đề và công thức (dự phòng: Tinos, Times New Roman). Source Sans 3 cho chữ trong hình, nút bấm và thanh đầu trang. Chữ bài giảng 23 px trên laptop, 20 px trên điện thoại, giãn dòng 1.62.
 - **Ký hiệu** in nghiêng ở mọi nơi: trong chữ, công thức, hình và phần báo lỗi.
-- **Màu theo đại lượng**, giống nhau trong chữ, công thức và hình. TR2005: tải đỏ, lực cắt xanh, mô men vàng nâu. Đại lượng mới thì thêm vào bảng màu chung, không tự chọn theo từng bài.
+- **Màu theo đại lượng**, giống nhau trong chữ, công thức và hình. TR2005: tải đỏ, lực cắt xanh, mô men uốn và mô men xoắn vàng nâu. Đại lượng mới thì thêm vào bảng màu chung, không tự chọn theo từng bài.
 
 | Vai trò | Nền sáng | Nền tối |
 | --- | --- | --- |
@@ -218,11 +219,11 @@ Mẫu đang dùng: Mẫu 4 (kết hợp).
 | Vật rắn | #BCC8D6 | #4A5A6A |
 | Tải P | #BF2F1A | #FF8E78 |
 | Lực cắt V, vùng tô | #1D4FB4, #CBDAF7 | #93B7FF, #21386A |
-| Mô men M, vùng tô | #7A5000, #F9DD9A | #F1C255, #55420F |
+| Mô men uốn M, mô men xoắn T, vùng tô | #7A5000, #F9DD9A | #F1C255, #55420F |
 | Lực dọc N | #6A3AA2 | #CDA9FF |
 | Ứng suất pháp σ | #0B6B4B | #79DDB3 |
 | Ứng suất cắt τ | #0A6480 | #86D3EC |
-| Biến dạng ε, γ, δ | #9C2468 | #FF9FCE |
+| Biến dạng ε, γ, δ, góc xoắn φ | #9C2468 | #FF9FCE |
 | Công và năng lượng *U*, vùng tô | #566000, #DFE6A0 | #C6D65C, #3E4712 |
 | Trả lời đúng, nền | #0B6B4B, #CFEEDF | #79DDB3, #12382C |
 | Trả lời sai, nền | #BF2F1A, #FCE0DA | #FF8E78, #47211B |
