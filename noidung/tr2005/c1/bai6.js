@@ -3,7 +3,7 @@ const khoiVe = (b, x, y, w, h, d, o = {}) => b.duong(`M${x} ${y}h${w}L${HK.f(x +
 const xo = { so: '6.1', chuThich: 'Khối cao su bị xô nghiêng.', khung: [0, 0, 600, 250], p0: { d: 0, g: 0 },
   ve(b, p) {
     const x = 190, y = 206, w = 200, h = 130, a = Math.atan2(h, p.d) * 180 / Math.PI; b.hcn(150, y, 280, 12, { c: 'none' }).duong(`M150 ${y}h280`, { c: 'ink' }); khoiVe(b, x, y, w, h, p.d); b.duong(`M${x} ${y}v${-h}h${w}v${h}`, { c: 'mut', w: 1.4, da: '7 5' });
-    const q = Math.min(1, p.d / 10); b.ten(x + p.d - 78, y - h, x + p.d - 6, y - h, 'p', 4.5, 18, q).chu(x + p.d - 46, y - h - 14, 'Lực đẩy', { a: 'giua', c: 'p', o: q });
+    const q = Math.min(1, p.d / 10), l = 72 * p.d / 46; b.ten(x + p.d - 6 - l, y - h, x + p.d - 6, y - h, 'p', 4.5, 18).chu(x + p.d - 46, y - h - 14, 'Lực đẩy', { a: 'giua', c: 'p', o: q });
     b.cung(x, y, 74, -90, -a, 'e', 3, 12, p.g).chu(x + 12 + p.d * .28, y - 84, '*γ*', { c: 'e', a: 'giua', o: p.g }).cung(x, y, 40, -a, 0, 'ink', 2, 0, p.g).chu(x + 58, y - 22, '*θ*′', { o: p.g });
     b.ktd(y, y - h, x + w + 92, '*h*', { o: p.g }).chu(x + p.d / 2, y - h - 38, '', {}); if (p.g > .3 && p.d > 14) b.duong(`M${x + w} ${y - h - 6}v-16M${HK.f(x + w + p.d)} ${y - h - 6}v-16`, { c: 'mut', w: 1.2, o: p.g }).chu(x + w + p.d / 2, y - h - 28, 'lệch', { a: 'giua', o: p.g });
   },
