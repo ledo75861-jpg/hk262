@@ -180,10 +180,45 @@ Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt c
 | --- | --- | --- |
 | Chọn cách giải | Chọn phương pháp và công thức, chưa tính | TR2005, EE2011, MT1009 |
 | Bài làm dở | Lời giải có sẵn, điền bước cuối, lần sau điền hai bước cuối, rồi tới tự giải trọn | TR2005, EE2011, MT1009 |
-| Giải trọn từng bước | Nhập kết quả từng bước tới đáp số | TR2005, EE2011, MT1009 |
+| Giải trọn từng bước | Nhập kết quả từng bước tới đáp số, ở lần làm đầu tiên | TR2005, EE2011, MT1009 |
+| Tự giải trọn | Chỉ có đề, hình và ô đáp số cuối, từ lần làm thứ hai | TR2005, EE2011, MT1009 |
 | Tìm bước sai | Đọc một lời giải có đúng một lỗi thật, chỉ ra dòng sai | TR2005, EE2011, MT1009 |
 | Chọn biểu đồ đúng | Phương án sai lấy từ lỗi thật: sai dấu, thiếu bước nhảy, sai dạng đường cong | TR2005 |
 | Trắc nghiệm, điền số | Trả lời nhanh sau mỗi bài | Cả 5 môn, nhiều nhất ở SP1031 và EE2011 |
+
+Mục tiêu: luyện xong thì tự giải được một đề chưa chia bước, như lúc đi thi.
+
+Một bài tính đi qua các lần làm:
+
+1. Lần đầu giải từng bước, với bộ số đầu.
+2. Từ lần thứ hai chỉ hiện đề, hình và ô đáp số cuối, đề hỏi mấy đáp số thì mấy ô. Nhập sai lần đầu thì được sửa một lần: các số đã nhập còn nguyên, web báo ô nào đúng, ô nào sai, chỉ gợi ý về dấu, đơn vị hoặc làm tròn. Sai lần thứ hai hoặc bấm "Mở từng bước" thì web nói lý do rồi cho giải từng bước từ bước 1, vẫn bộ số đó.
+3. Làm xong thì lời giải ở lại trên màn hình. Lần sau mở lại, web tự lấy bộ số tiếp theo. Hết các bộ thì quay về bộ đầu, vẫn chỉ hiện ô đáp số cuối.
+4. Bỏ dở thì mở lại vẫn đúng bộ số và đúng bước đang làm.
+
+Đếm bài đúng: bài có ô đáp số cuối chỉ được đếm khi người học tự ra đáp số, không mở từng bước (đúng ở lần sửa vẫn tính). Quy tắc này dùng cho nhãn từng bài, số đếm ở trang luyện tập và trang môn. Tiến độ lưu số lần tự giải đúng (`tu`) và ngày gần nhất (`ngay`). Bài giải từng bước xong thì nút chính là "Tự giải với số khác".
+
+Bật cách này cho một chương thì khai báo ở mọi bài tính của chương đó (hiện mới bật ở chương 1 của TR2005, mẫu là `noidung/tr2005/c1/luyen.js`):
+
+- `cuoi`: các đáp số đề hỏi, mỗi đáp số gồm thứ tự bước (tính từ 0) và tên ghi cạnh ô. Tên không để lộ cách giải.
+- `de` có câu hỏi, chỉ hỏi kết quả cuối, không kể các bước ở giữa. Đáp số cuối dễ đoán (như chọn cỡ có sẵn) thì hỏi thêm con số tính ra ngay trước đó.
+- `nhac`: câu dạy cách giải, chỉ hiện khi giải từng bước. Câu mô tả vật thì để trong `de`, vì thiếu câu đó thì không giải được.
+- `viSao` ở từng bước: một câu nói vì sao dùng công thức đó, hiện trước công thức khi bấm "Mình chưa biết làm". Chỉ thêm ở bước mà công thức chưa tự nói được.
+- `chung`: ghi ở câu cuối bài giảng khi đề trùng với một câu ở trang luyện tập, giá trị là mã câu luyện tập. Hai câu tính là một bài: chung số lần làm, chung một lịch gặp lại. Bỏ hết số trong đề rồi so hai đề thì tìm ra các cặp này, `kiem.py` báo nếu chương đã bật mà còn cặp chưa khai báo.
+- `onO`: ghi ở bài mà các bước đã nằm đủ trong một bài khác của chương, giá trị là mã bài kia. Lần đầu vẫn làm đủ, nhưng chỉ hẹn ôn bài kia. Ở bài này chỉ hẹn lại bước từng sai. Mẫu: c1-b1, c1-do1, c1-do2 ôn chung ở c1-thanh.
+- Tên bài theo nội dung đề, không đặt theo cách làm.
+- `hinh(b, gon)`: `gon` là lúc chỉ có ô đáp số cuối. Phần hình đã là một bước giải, như nút tách riêng, thì bỏ đi khi `gon`.
+
+Bước nào cũng có nút "Mình chưa biết làm": bấm lần đầu hiện công thức dạng chữ, bấm lần nữa mới hiện phép thế số. Không tính là làm sai, nhưng vẫn hẹn gặp lại bước đó.
+
+Hẹn gặp lại, ở trang "Ôn lại":
+
+- Bước làm sai hoặc chưa biết làm: sau 2 ngày, 10 ngày, 25 ngày. Đúng thì giãn sang mốc sau, sai thì quay về mốc đầu.
+- Bài có ô đáp số cuối, vừa giải từng bước xong: tự giải lại cả bài sau 2 ngày. Tự giải đúng thì mới giãn ra 10 ngày, rồi 25 ngày.
+- Tự giải đúng ở lần sửa: gặp lại sau 2 ngày.
+- Đúng đáp số cuối ngay lần nhập đầu thì mọi bước tới hạn của bài đó coi như đúng.
+- Mỗi ngày nhắc tối đa 5 bài. Trang này liệt kê cả những bước chưa tới hạn, kèm ngày gặp lại.
+
+Câu nào ở trang luyện tập cũng có link về bài giảng, khai báo trong `noidung/<môn>/ve-bai.js`. Học xong các bài của một chương mà trang luyện tập còn câu chưa làm lần nào thì trang chủ nhắc làm luyện tập trước, không khóa chương sau.
 
 Khi làm sai một bước:
 
@@ -191,20 +226,22 @@ Khi làm sai một bước:
 2. Nói vì sao bước đó sai, dựa trên con số vừa nhập.
 3. Nhắc lại công thức dạng chữ của đúng bước đó, rồi mới thế số.
 4. Người học sửa và làm tiếp từ bước đó.
-5. Lưu bước đó lại, gặp lại với bộ số khác sau 2 ngày, 10 ngày, 25 ngày. Đúng thì giãn sang mốc sau, sai thì quay về mốc đầu. Các mốc này là điểm bắt đầu, chỉnh theo thực tế.
+5. Lưu bước đó lại, gặp lại với bộ số khác theo các mốc ở trên. Các mốc này là điểm bắt đầu, chỉnh theo thực tế.
 
 Thứ tự luyện trong một chương:
 
 1. Bài làm dở, ngay sau bài mẫu, để không nhảy thẳng từ xem sang tự giải.
 2. Giải trọn từng bước.
-3. Tìm bước sai, chỉ dùng sau khi đã xem bài đúng của dạng đó. Mỗi bài một lỗi, các dòng khác đều đúng.
-4. Trộn với các chương đã học, đề không ghi thuộc chương nào, để tự nhận ra dạng như lúc thi.
+3. Tự giải trọn, chỉ có ô đáp số cuối.
+4. Tìm bước sai, chỉ dùng sau khi đã xem bài đúng của dạng đó. Mỗi bài một lỗi, các dòng khác đều đúng.
+5. Trộn với các chương đã học, đề không ghi thuộc chương nào, để tự nhận ra dạng như lúc thi.
 
 Quy tắc soạn câu:
 
 - Chương nào cũng có câu cần tự tìm lực trước (cân bằng nút, lấy mô men, cắt vật), rồi mới tính ứng suất hay biến dạng.
 - Đáp số tính bằng script, rồi được giải lại độc lập khi chưa xem đáp án. Loại câu có đáp án không chắc chắn.
 - Bộ số khác được tạo sẵn và kiểm từng bộ, lời giải dùng đúng số của bộ đó.
+- Hai bộ số bất kỳ của một bài có ít nhất một đáp số cuối chênh nhau hơn 5%, tính cả các bộ của câu cùng cặp `chung`. `kiem.py` kiểm điều này.
 - Chọn số sao cho mỗi cách làm sai hay gặp ra một đáp số riêng, không trùng nhau và không trùng đáp số đúng. Nhờ vậy nhìn con số là biết nhầm ở đâu.
 - Không dùng phương án "Cả A và B đều đúng".
 - Phương án đúng không được luôn là phương án dài nhất.
@@ -244,15 +281,30 @@ Mẫu đang dùng: Mẫu 4 (kết hợp).
 - Nền sáng mặc định, có nút đổi nền tối.
 - Dùng tốt trên laptop và điện thoại, công thức và bảng không tràn ngang.
 
+## Trang chủ
+
+Từ trên xuống, trang chủ trả lời ba câu hỏi: hôm nay làm gì, mấy ngày tới có gì, học tới đâu rồi.
+
+1. **Việc hôm nay.** Mỗi dòng ghi tên bài, lý do có bài đó và một nút. Nút của việc nên làm tiếp theo tô đậm, các nút khác chỉ có viền.
+   - Thứ tự: bài làm lại (quá hạn lâu nhất đứng đầu), bài lớp vừa học, luyện tập của chương đã học xong, bài mới.
+   - Danh sách chốt một lần trong ngày. Làm xong thì dòng đó ở lại và ghi "Đã xong", không đẩy thêm việc mới vào. Xong hết thì mới gợi ý bài tiếp theo, bằng một link nhỏ.
+   - Bài chỉ hiện ô đáp số cuối thì lý do chỉ ghi "sai ở bước 4", không ghi nội dung bước, để khỏi lộ cách giải.
+   - Bấm "Làm bài" thì mở đúng bài đó (`#on-lai/<mã câu>`), cuối bài có nút sang bài tiếp theo.
+2. **Phần còn lại của tuần.** Cây dầm chịu các việc còn lại từ thứ 2 tới chủ nhật: mũi tên là buổi học, mỗi khối là một bài làm lại. Việc đã qua thì mờ đi và không còn đè lên dầm. Làm xong bài rồi quay về thì dầm nhẹ bớt từ từ. Màn hình rộng từ 997 px trở xuống thì dầm không ghi tên buổi học, tên buổi nằm ở danh sách theo ngày bên dưới.
+3. **Năm môn.** Môn đã có bài thì có thanh chia theo chương, mỗi đoạn dài theo số bài, phần tô đậm là phần đã học. Dòng chữ bên dưới đếm luyện tập giống trang luyện tập: đủ bài đúng mới ghi "đã xong", chưa đủ thì ghi "Luyện tập chương 1: đúng 14/19 bài".
+
+Nhắc trên điện thoại: web tĩnh không tự gửi thông báo khi đã đóng, nên nút "Thêm vào lịch" tạo lời nhắc hằng ngày trong ứng dụng lịch, kèm link về trang chủ. iPhone, iPad và máy Mac dùng file lịch, máy khác mở Google Lịch.
+
 ## Kỹ thuật
 
 - Trang tĩnh, repo công khai, đăng bằng GitHub Pages qua Actions. Không tài khoản, không máy chủ.
 - Tiến độ lưu trong trình duyệt, có nút xuất và nhập file để chuyển máy.
 - Thời khóa biểu do người dùng tự nhập, lưu trong trình duyệt, không ghi vào repo.
-- Trang chủ dựa vào thời khóa biểu để hiện bài cần đọc trước và bài cần xem lại.
+- Trang chủ hiện việc cần làm hôm nay, xem mục "Trang chủ".
 - HTML, CSS và JavaScript thường, không có bước đóng gói. Mở `index.html` bằng trình duyệt là chạy.
-- `js/ve.js` vẽ hình và chạy từng bước, `js/luyen.js` làm phần luyện tập, `js/khung.js` làm trang chủ, thời khóa biểu và tiến độ. Bài mới chỉ thêm file trong `noidung/`, không sửa ba file này nếu không cần.
+- `js/ve.js` vẽ hình và chạy từng bước, `js/luyen.js` làm phần luyện tập, `js/khung.js` làm điều hướng, thời khóa biểu và tiến độ, `js/trang-chu.js` vẽ trang chủ từ số liệu do `duLieuNha` trong `js/khung.js` đưa sang. Bài mới chỉ thêm file trong `noidung/`, không sửa bốn file này nếu không cần.
 - Thêm bài: tạo file trong `noidung/<môn>/<chương>/`, ghi mã bài vào `noidung/mon.js`, thêm một dòng `<script>` vào `index.html`. Lấy các bài của chương 1 làm khuôn.
+- Tiến độ lưu thêm mục mới thì thêm giá trị trống vào `TRONG` trong `js/khung.js`, không đổi nghĩa mục cũ, để tiến độ đã lưu vẫn đọc được.
 - Không đổi mã bài và mã câu luyện tập đã có, vì tiến độ lưu theo các mã đó.
 - Trước khi báo xong thì chạy `python3 kiem/kiem.py` và `python3 kiem/tuong_phan.py`. Câu luyện tập mới thì viết thêm cách giải riêng trong `kiem.py`, không chép lại công thức của web.
 - Nội dung tách khỏi giao diện, mỗi chương một thư mục. Ký hiệu và quy ước dấu của mỗi môn để trong một file riêng.

@@ -2,9 +2,11 @@
 import fs from 'node:fs'; import vm from 'node:vm';
 const html = fs.readFileSync('index.html', 'utf8'), g = { matchMedia: () => ({ matches: true }), console }; g.window = g; vm.createContext(g);
 for (const [, f] of html.matchAll(/<script src="([^"]+)"/g)) if (!f.endsWith('khung.js')) vm.runInContext(fs.readFileSync(f, 'utf8'), g, { filename: f });
-const HK = g.HK, cau = Object.values(HK.cau).map(q => q.loai === 'buoc' ? { id: q.id, loai: q.loai, bo: q.bo.map(b => ({ b, de: q.de(b), buoc: q.buoc.map(s => ({ dap: s.dap(b), dv: s.dv, the: s.the(b), nham: (s.nham || []).map(n => [n.gt(b), n.vi(b)]) })) })) } : { id: q.id, loai: q.loai, pa: (q.pa || q.dong).map(a => ({ t: HK.md(a.t).replace(/<[^>]+>/g, ''), d: !!(a.dung || a.sai), vi: a.vi })) });
+const HK = g.HK, cau = Object.values(HK.cau).map(q => q.loai === 'buoc' ? { id: q.id, loai: q.loai, san: q.san, chung: q.chung, onO: q.onO, cuoi: q.cuoi?.map(c => c[0]), bo: q.bo.map(b => ({ b, de: q.de(b), buoc: q.buoc.map(s => ({ dap: s.dap(b), dv: s.dv, the: s.the(b), nham: (s.nham || []).map(n => [n.gt(b), n.vi(b)]) })) })) } : { id: q.id, loai: q.loai, pa: (q.pa || q.dong).map(a => ({ t: HK.md(a.t).replace(/<[^>]+>/g, ''), d: !!(a.dung || a.sai), vi: a.vi })) });
+/* câu có ô đáp số cuối thì soát cả hình lúc giải từng bước lẫn hình lúc chỉ có đề */
+const hinhCua = q => q.hinh ? (q.bo || [0]).flatMap(b => q.cuoi ? [q.hinh(b), q.hinh(b, true)] : [q.hinh(b)]) : [];
 const hinhLoi = []; for (const [id, b] of Object.entries(HK.bai)) for (const k of b.khoi) if (k.hinh) { let c = { ...k.hinh.p0 }; for (const s of k.hinh.canh || [{ buoc: [] }]) { s.buoc.forEach(x => { c = { ...c, ...x[1] }; }); const t = new HK.But(); k.hinh.ve(t, c); if (/NaN|undefined/.test(t.s)) hinhLoi.push([id, k.hinh.so]); } }
-for (const q of Object.values(HK.cau)) for (const h of [...(q.hinh ? (q.bo || [0]).map(b => q.hinh(b)) : []), ...(q.pa || []).filter(a => a.ve)]) { const t = new HK.But(); h.ve(t, h.p0 || {}); if (/NaN|undefined/.test(t.s)) hinhLoi.push([q.id]); }
+for (const q of Object.values(HK.cau)) for (const h of [...hinhCua(q), ...(q.pa || []).filter(a => a.ve)]) { const t = new HK.But(); h.ve(t, h.p0 || {}); if (/NaN|undefined/.test(t.s)) hinhLoi.push([q.id]); }
 const thieuCuoi = Object.entries(HK.bai).filter(([, b]) => !b.khoi.at(-1).cau).map(([id]) => id);
 const mon = HK.mon.flatMap(m => m.chuong.flatMap(c => [...(c.bai || []).filter(b => !HK.bai[b]), ...(c.luyen || []).filter(q => !HK.cau[q])]));
 const dungTrongBai = Object.values(HK.bai).flatMap(b => b.khoi.filter(k => k.cau).map(k => k.cau)).filter(q => !HK.cau[q]);
@@ -14,6 +16,11 @@ const chu = (cho, x) => { if (typeof x === 'string') xet(cho, HK.md(x).replace(/
 const ve = (cho, f) => { const t = new HK.But(); f(t); for (const [, d] of t.s.matchAll(/<text[^>]*>(.*?)<\/text>/g)) xet(cho, d.replace(/<[^>]+>/g, '')); };
 const quet = (id, ds) => ds.forEach(k => { if (k.hinh) { let c = { ...k.hinh.p0 }; for (const s of k.hinh.canh || [{ buoc: [] }]) { s.buoc.forEach(x => { c = { ...c, ...x[1] }; }); ve(id, t => k.hinh.ve(t, c)); if (s.keo) chu(id, s.keo.so(c)); } } if (k.doi) k.doi.forEach(o => o.hinh && ve(id, t => o.hinh(t))); if (k.them) quet(id, k.nd); });
 for (const [id, b] of Object.entries(HK.bai)) { chu(id, [b.ten, b.khoi]); quet(id, b.khoi); }
-for (const q of Object.values(HK.cau)) { chu(q.id, [q.ten, q.hoi, q.pa, q.dong, q.sua, (q.buoc || []).map(s => [s.hoi, s.ct, s.dv])]); for (const b of q.bo || []) chu(q.id, [q.de(b), q.ket?.(b), q.buoc.map(s => [s.the(b), s.goi?.(b), (s.nham || []).map(n => n.vi(b))])]); if (!q.bo) chu(q.id, q.de); for (const h of [...(q.hinh ? (q.bo || [0]).map(b => q.hinh(b)) : []), ...(q.pa || []).filter(a => a.ve)]) ve(q.id, t => h.ve(t, h.p0 || {})); }
+for (const q of Object.values(HK.cau)) { chu(q.id, [q.ten, q.cuoi?.map(c => c[1]), q.hoi, q.pa, q.dong, q.sua, (q.buoc || []).map(s => [s.hoi, s.viSao, s.ct, s.dv])]); for (const b of q.bo || []) chu(q.id, [q.de(b), q.nhac?.(b), q.ket?.(b), q.buoc.map(s => [s.the(b), s.goi?.(b), (s.nham || []).map(n => n.vi(b))])]); if (!q.bo) chu(q.id, q.de); for (const h of [...hinhCua(q), ...(q.pa || []).filter(a => a.ve)]) ve(q.id, t => h.ve(t, h.p0 || {})); }
 chu('sổ công thức', HK.so);
-console.log(JSON.stringify({ cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));
+/* câu ở trang luyện tập nào cũng có link về một bài cùng chương */
+const thieuLink = HK.mon.flatMap(m => m.chuong.flatMap(c => (c.luyen || []).filter(q => !c.bai.includes(HK.veBai[q])))), linkThua = Object.keys(HK.veBai).filter(q => !HK.cau[q]);
+/* cuoi trỏ đúng bước, có bước cuối cùng. Chương nào đã bật thì mọi bài tính của chương đó đều có, và đề có câu hỏi */
+const tinh = Object.values(HK.cau).filter(q => q.loai === 'buoc'), chuongCua = q => q.id.split('-')[0], bat = new Set(tinh.filter(q => q.cuoi).map(chuongCua));
+const cuoiLoi = tinh.filter(q => bat.has(chuongCua(q))).filter(q => !q.cuoi?.length || q.cuoi.some(([j, t]) => !q.buoc[j] || !t) || !q.cuoi.some(([j]) => j === q.buoc.length - 1) || q.bo.some(b => !/Tính|Tìm|Chọn/.test(q.de(b)))).map(q => q.id);
+console.log(JSON.stringify({ thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));
