@@ -118,11 +118,53 @@ def giai5(q, b):
     if q == 'c5-tuong': A, _, Ma, V, M = dam5(L, [(L, b['P'])], [(0, L, b['w'])]); return [A, Ma, V(L - e), M(e)]
     if q == 'c5-chia': A, B, _, V, M = dam5(b['l'] + b['e'], [(b['a'], b['P']), (b['l'] + b['e'], b['Q'])], goi=(0, b['l'])); return [A, B, M(b['a']), M(b['l'])]
     if q == 'c5-mo': A, _, _, V, M = dam5(L, mo=[(b['a'], b['M'])], goi=(0, L)); return [A, M(b['a'] - e), M(b['a'] + e)]
+def dam8(L, P=(), w=0, giu=(), them=()):
+    """Độ võng bằng phần tử hữu hạn (ma trận độ cứng), web thì tích phân M. Trả về EIv, EIθ tại các nút và phản lực tại chỗ giữ. giu: [(x, 0 giữ v | 1 giữ θ)]"""
+    X = sorted({0, L, *(p[0] for p in P), *(g[0] for g in giu), *them}); n = 2 * len(X); K = [[0.0] * n for _ in range(n)]; F = [0.0] * n
+    for i in range(len(X) - 1):
+        l = X[i + 1] - X[i]; k = [[12, 6 * l, -12, 6 * l], [6 * l, 4 * l * l, -6 * l, 2 * l * l], [-12, -6 * l, 12, -6 * l], [6 * l, 2 * l * l, -6 * l, 4 * l * l]]
+        for a in range(4):
+            F[2 * i + a] -= w * [l / 2, l * l / 12, l / 2, -l * l / 12][a]
+            for c in range(4): K[2 * i + a][2 * i + c] += k[a][c] / l ** 3
+    for x, p in P: F[2 * X.index(x)] -= p
+    A = [r[:] + [f] for r, f in zip(K, F)]
+    for x, j in giu: d = 2 * X.index(x) + j; A[d] = [float(m == d) for m in range(n)] + [0.0]
+    for i in range(n):
+        m = max(range(i, n), key=lambda r: abs(A[r][i])); A[i], A[m] = A[m], A[i]
+        for r in range(n):
+            if r != i and A[r][i]: t = A[r][i] / A[i][i]; A[r] = [u - t * v for u, v in zip(A[r], A[i])]
+    u = [A[i][n] / A[i][i] for i in range(n)]; R = [sum(K[i][j] * u[j] for j in range(n)) - F[i] for i in range(n)]
+    return (lambda x: u[2 * X.index(x)]), (lambda x: u[2 * X.index(x) + 1]), (lambda x, j=0: R[2 * X.index(x) + j])
+def giai8(q, b):
+    q = {'c8-do1': 'c8-b3', 'c8-do2': 'c8-b4'}.get(q, q); L = b.get('L'); goi = [(0, 0), (L, 0)]; ng = [(0, 0), (0, 1)]; EI = b.get('EI')
+    if 'h' in b: n = 20000; dy = b['h'] / n; In = 2 * sum(b['b'] * dy * ((i + .5) * dy) ** 2 for i in range(n // 2)); EI = b['E'] * 1e9 * In * 1e-12 / 1e3  # I: cộng từng lớp mỏng
+    if q == 'c8-b1':  # đi dọc CB từng mm
+        v = -b['v']
+        for _ in range(int(b['l'] * 1000)): v += -b['t'] / 1000
+        return [-b['t'] / 1000, v]
+    if q == 'c8-b2': return [In / 1e6, EI, 1 / (b['M'] / EI)]
+    if q == 'c8-b3': v, t, R = dam8(L, [(L, b['P'])], giu=ng); return [-R(0, 1), t(L) / EI, v(L) / EI * 1e3]
+    if q == 'c8-b4': v, t, R = dam8(L, w=b['w'], giu=goi, them=[L / 2]); return [R(0), t(0), t(0) / EI, v(L / 2) / EI * 1e3]
+    if q in ('c8-b5', 'c8-tai'):
+        v, t, R = dam8(L, [(b['a'], b['P'])], giu=goi); r = [R(0), t(0)]
+        if q == 'c8-b5': return r + [v(b['a']) / EI * 1e3]
+        lo, hi = 0.01, b['a'] - .001
+        for _ in range(50): m = (lo + hi) / 2; lo, hi = (m, hi) if dam8(L, [(b['a'], b['P'])], giu=goi, them=[m])[1](m) < 0 else (lo, m)
+        return r + [lo, dam8(L, [(b['a'], b['P'])], giu=goi, them=[lo])[0](lo) / EI * 1e3]
+    if q == 'c8-b6': f = lambda P, w: -dam8(L, P, w, ng)[0](L) / EI * 1e3; return [f([], b['w']), f([(L, b['P'])], 0), f([(L, b['P'])], b['w'])]
+    if q == 'c8-ghep': v, t, R = dam8(L, [(b['a'], b['P'])], giu=ng); return [t(b['a']) / EI, v(b['a']) / EI * 1e3, v(L) / EI * 1e3]
+    if q == 'c8-chong': f = lambda P, w: -dam8(L, P, w, goi, [L / 2])[0](L / 2) / EI * 1e3; return [In / 1e6, EI, f([], b['w']), f([(L / 2, b['P'])], 0), f([(L / 2, b['P'])], b['w'])]
+    if q == 'c8-treo':
+        # tổng độ võng kiểm bằng năng lượng: P·v = N²l/(EA) + P²L³/(48EI)
+        v, t, R = dam8(L, [(L / 2, b['P'])], giu=goi); N = R(L); d = N * 1e3 / b['A'] / 2e5 * b['l'] * 1e3; u = -v(L / 2) / EI * 1e3
+        tong = (N * d + b['P'] * u) / b['P']; return [N, d, tong - u, u, tong]
+    if q == 'c8-b7': v, t, R = dam8(L, w=b['w'], giu=ng + [(L, 0)]); return [R(L), R(0), R(0, 1)]
+    if q == 'c8-giua': v, t, R = dam8(L, w=b['w'], giu=goi + [(L / 2, 0)]); return [R(L / 2), R(0), R(0) * L / 2 - b['w'] * (L / 2) ** 2 / 2]
 gan = lambda a, b, t=.012: abs(a - b) <= max(abs(b) * t, 1e-9)
 for q in D['cau']:
     if q['loai'] == 'buoc':
         for x in q['bo']:
-            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c5': giai5}[q['id'][:2]](q['id'], x['b'])
+            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c5': giai5, 'c8': giai8}[q['id'][:2]](q['id'], x['b'])
             if len(dung) != len(x['buoc']): loi.append((q['id'], 'số bước'))
             for i, (s, d) in enumerate(zip(x['buoc'], dung)):
                 dem += 1
@@ -148,6 +190,13 @@ _c = dam5(6, [(2, 12)], goi=(0, 6)); _r = dam5(6, w=[(0, 6, 2)], goi=(0, 6)); _g
 for ten, a, b in [('Ay', _c[0], 8), ('By', _c[1], 4), ('V3', _c[3](3), -4), ('M3', _c[4](3), 12), ('MC', _c[4](2), 16), ('V1', _c[3](1), 8), ('rải A', _r[0], 6), ('rải M4', _r[4](4), 8), ('rải M3', _r[4](3), 9), ('dồn M3', _d[4](3), 18), ('gộp A', _g[0], 16), ('gộp B', _g[1], 14), ('gộp V2-', _g[3](1.99999), 8), ('gộp V2+', _g[3](2.00001), 2), ('gộp MC', _g[4](2), 24), ('gộp MD', _g[4](2.5), 24.5), ('gộp VD', _g[3](2.5), 0), ('tường A', _n[0], 4), ('tường MA', _n[2], 12), ('tường M0', _n[4](1e-7), -12), ('chìa A', _h[0], 3.5), ('chìa M2', _h[4](2), 7), ('chìa MB', _h[4](4), -10), ('vặn A', _m[0], -2), ('vặn B', _m[1], 2), ('vặn trước', _m[4](1.999999), -4), ('vặn sau', _m[4](2.000001), 8), ('ts1 A', _s1[0], 10), ('ts1', _s1[4](5), 18), ('ts2', _s2[4](3), 18), ('ts3 A', _s3[0], 3), ('ts3 M', _s3[4](2), 6), ('ts3 MB', _s3[4](4), -8), ('bdv A', _v[0], 8), ('bdv CD', _v[3](3), -1), ('bdv DB', _v[3](5), -7), ('bdm A', _k[0], 9), ('bdm B', _k[1], 3), ('bdm 1.5', _k[4](1.5), 6.75), ('bdm C', _k[4](2), 6)]:
     dem += 1
     if abs(a - b) > .002: loi.append(('chương 5', ten, a, b))
+# chương 8: bài giảng, giải bằng phần tử hữu hạn
+_ng = [(0, 0), (0, 1)]; _hg = [(0, 0), (6, 0)]; _a = dam8(3, [(2, 12)], giu=_ng); _b3 = dam8(3, [(3, 4)], giu=_ng); _b4 = dam8(6, w=4, giu=_hg, them=[3]); _b5 = dam8(6, [(2, 12)], giu=_hg, them=[2.734, 3]); _p = dam8(6, [(3, 12)], giu=_hg); _b7 = dam8(3, w=8, giu=_ng + [(3, 0)]); _t1 = dam8(4, [(4, 6)], giu=_ng); _t2 = dam8(4, w=6, giu=[(0, 0), (4, 0)]); _t3 = dam8(2, w=3, giu=_ng); _t4 = dam8(2, [(2, 2)], giu=_ng)
+for ten, a, b, ss in [('b1 vC', _a[0](2) / 8, -4, .001), ('b1 θC', _a[1](2) / 8000, -.003, 1e-7), ('b1 vB', _a[0](3) / 8, -7, .001), ('b2 I', 60 * 200 ** 3 / 12e6, 40, .001), ('b2 I nhầm', 200 * 60 ** 3 / 12e6, 3.6, .001), ('b2 ρ', 8000 / 16, 500, .1), ('b3 θ', _b3[1](3) / 8000, -.00225, 1e-7), ('b3 v', _b3[0](3) / 8, -4.5, .001), ('b3 nhầm', 4 * 27 / 6 / 8, 2.25, .001), ('b4 C1', _b4[1](0), -36, .001), ('b4 EIv', _b4[0](3), -67.5, .001), ('b4 v', _b4[0](3) / 8, -8.44, .005), ('b4 θA', _b4[1](0) / 8000, -.0045, 1e-7), ('b4 nhầm', (2 * 216 - 6 ** 4 / 6) / 8, 27, .001),
+    ('b5 C1', _b5[1](0), -26.67, .005), ('b5 EIvC', _b5[0](2), -42.67, .005), ('b5 vC', _b5[0](2) / 8, -5.33, .005), ('b5 θC', _b5[1](2), -10.67, .005), ('b5 θD', _b5[1](2.734), 0, .01), ('b5 EIvD', _b5[0](2.734), -46.45, .005), ('b5 vD', _b5[0](2.734) / 8, -5.81, .005), ('b6 v2', _p[0](3) / 8, -6.75, .001), ('b6 tổng', (_p[0](3) + _b4[0](3)) / 8, -15.19, .005), ('b6 giữa', _b5[0](3) / 8, -5.75, .001), ('b6 đúng', (_b5[0](3) + _b4[0](3)) / 8, -14.19, .005), ('b6 nhầm', 8.44 + 5.33, 13.77, .001),
+    ('b7 B', _b7[2](3), 9, .001), ('b7 A', _b7[2](0), 15, .001), ('b7 MA', _b7[2](0, 1), 9, .001), ('b7 M max', max(-9 + 15 * i / 1000 - 4 * (i / 1000) ** 2 for i in range(3000)), 5.06, .005), ('ts1', _t1[0](4) / 8, -16, .001), ('ts2 C1', _t2[1](0), -16, .001), ('ts3 v1', -_t3[0](2) / 1.152, 5.21, .005), ('ts3 v2', -_t4[0](2) / 1.152, 4.63, .005), ('ts3 tổng', -(_t3[0](2) + _t4[0](2)) / 1.152, 9.84, .005), ('ts3 sai', 2 * 8 / 48 / 1.152, .29, .005)]:
+    dem += 1
+    if abs(a - b) > ss: loi.append(('chương 8', ten, a, b))
 for ten, a, b in [('σAB', 50000 / 1000, 50), ('σBC', 30000 / 300, 100), ('A20', r2(20), 314), ('4A20', P * 400, 1257), ('A16', r2(16), 201.1), ('τ1', 20000 / r2(16), 99.5), ('τ2', 10000 / r2(16), 49.7), ('σcp', 240 / 1.6, 150), ('A', 50000 / 150, 333.3), ('d', math.sqrt(4 * 50000 / 150 / P), 20.6), ('A22', r2(22), 380.1), ('σ22', 50000 / r2(22), 131.5), ('σ20', 50000 / r2(20), 159.2), ('δ', 6 * 2 / 3, 4), ('γ', 2 / 50, .04), ('θ', P / 2 - .04, 1.531), ('θ độ', math.degrees(P / 2 - .04), 87.7), ('γ độ', math.degrees(.04), 2.29), ('tan', math.tan(.04), .04002), ('ts1', 60000 / 800, 75), ('ts2 A', r2(18), 254.5), ('ts2', 20000 / r2(18), 78.6), ('ts3 A', 70000 / 150, 466.7), ('ts3 d', math.sqrt(4 * 70000 / 150 / P), 24.4), ('ts3 22', 70000 / r2(22), 184), ('đứt mảnh', 80000 / 200, 400),
     ('biểu đồ AB', 45 - 20, 25), ('nhầm dấu', 45 + 20, 65), ('ε nhầm', 4 / 1, 4), ('dài 5 lần', 1000 * (1 + 4), 5000), ('2.29 rad', math.degrees(2.29), 131),
     # chương 2
