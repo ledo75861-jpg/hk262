@@ -37,7 +37,8 @@ HK.bai['tr2005-c1-b3'] = { mon: 'tr2005', ten: 'Ứng suất cắt', phut: 7, kh
   { ds: ['Nối hai tấm thép thì bu lông bị cắt ở một chỗ. Chỗ đó chịu trọn lực: *V* = *F*.', 'Nối ba tấm thép thì bu lông bị cắt ở hai chỗ. Đoạn bu lông ở giữa bị kéo bằng lực *F* và được hai chỗ giữ lại, mỗi chỗ giữ một nửa: *V* = *F*/2.'] },
   { h: 'Bài mẫu' }, 'Lực kéo *F* = 20 kN, bu lông đường kính *d* = 16 mm. Tính ứng suất cắt trong bu lông khi nối hai tấm và khi nối ba tấm.',
   { mau: [['Diện tích mặt cắt ngang thân bu lông', '*A* = [[π · 16²|4]] = 201.1 mm²', 'Bu lông bị cắt ngang thân, nên lấy diện tích hình tròn đường kính 16 mm.'], ['Nối hai tấm thép: một chỗ bị cắt', '*τ* = [[20 000|201.1]] = 99.5 MPa', 'Chỗ bị cắt duy nhất chịu trọn 20 kN.'], ['Nối ba tấm thép: hai chỗ bị cắt', '*τ* = [[10 000|201.1]] = 49.7 MPa', 'Mỗi chỗ chỉ chịu 10 kN, nên ứng suất cắt giảm một nửa.']] },
-  { h: 'Chỗ dễ nhầm' }, 'Nối ba tấm thép, lực cắt ở mỗi chỗ là bao nhiêu?', { doi: [{ khung: [40, 6, 250, 124], hinh: nua(1), t: 'Đoạn giữa của bu lông đứng yên, nên hai lực giữ cộng lại bằng *F*. Mỗi lực là *F*/2.' }, { khung: [40, 6, 250, 124], hinh: nua(0), t: 'Lấy *V* = *F* ở cả hai chỗ. Hai lực giữ cộng lại thành 2*F*, lớn hơn lực kéo, nên đoạn giữa không thể đứng yên.' }] }
+  { h: 'Chỗ dễ nhầm' }, 'Nối ba tấm thép, lực cắt ở mỗi chỗ là bao nhiêu?', { doi: [{ khung: [40, 6, 250, 124], hinh: nua(1), t: 'Đoạn giữa của bu lông đứng yên, nên hai lực giữ cộng lại bằng *F*. Mỗi lực là *F*/2.' }, { khung: [40, 6, 250, 124], hinh: nua(0), t: 'Lấy *V* = *F* ở cả hai chỗ. Hai lực giữ cộng lại thành 2*F*, lớn hơn lực kéo, nên đoạn giữa không thể đứng yên.' }] },
+  { h: 'Luyện tập' }, { cau: 'c1-b3' }
 ] };
 HK.so.push({ mon: 'tr2005', chuong: 'c1', ct: '{t:*τ*} = [[{v:*V*}|*A*]]', khi: ['*τ*: ứng suất cắt trung bình (MPa). *V*: lực cắt (N). *A*: diện tích chỗ bị cắt (mm²).', 'Bu lông bị cắt một chỗ: *V* = *F*. Bị cắt hai chỗ: *V* = *F*/2.'] });
 })();

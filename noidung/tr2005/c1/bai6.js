@@ -12,6 +12,8 @@ const xo = { so: '6.1', chuThich: 'Khối cao su bị xô nghiêng.', khung: [0,
 const hai = { so: '6.2', chuThich: '(a) Biến dạng dài, (b) biến dạng góc.', khung: [0, 0, 600, 190], p0: {}, ve(b) {
   b.hcn(60, 50, 176, 70).hcn(60, 50, 140, 70, { f: 'none', c: 'mut', w: 1.4, da: '7 5' }).ten(237, 85, 280, 85, 'p', 4, 16).ten(59, 85, 16, 85, 'p', 4, 16).chu(218, 40, '*δ*', { a: 'giua', c: 'e' }).duong('M200 50v-14M236 50v-14', { c: 'mut', w: 1.2 }).chu(148, 172, '(a) *ε*', { a: 'giua', c: 'e' });
   khoiVe(b, 370, 130, 130, 90, 34); b.duong('M370 130v-90h130v90', { c: 'mut', w: 1.4, da: '7 5' }).ten(340, 40, 398, 40, 'p', 4, 16).cung(370, 130, 56, -90, -69, 'e', 3, 10).chu(388, 62, '*γ*', { a: 'giua', c: 'e' }).chu(440, 172, '(b) *γ*', { a: 'giua', c: 'e' }); } };
+/* cạnh bên của miếng đệm nghiêng đúng góc: 0.04 rad hoặc 2.29 rad */
+const nghieng = sai => b => { const g = sai ? 2.29 : .04, x = 120, y = 100, h = 72, X = x + h * Math.sin(g), Y = y - h * Math.cos(g), c = sai ? 'p' : 'e'; b.duong('M40 100h240', { c: 'ink' }).duong(`M${x} ${y}v${-h}`, { c: 'mut', w: 1.4, da: '7 5' }); if (!sai) khoiVe(b, x, y, 110, h, h * Math.tan(g)); b.duong(`M${x} ${y}L${HK.f(X)} ${HK.f(Y)}`, { c, w: 4 }); if (sai) b.cung(x, y, 44, -90, 41, 'p', 3, 13); b.chu(sai ? 176 : 120, sai ? 78 : 136, sai ? '2.29 rad = 131°' : '0.04 rad = 2.29°', { c }); };
 HK.bai['tr2005-c1-b6'] = { mon: 'tr2005', ten: 'Biến dạng góc', phut: 6, khoi: [
   'Đặt một khối cao su trên bàn rồi đẩy ngang mặt trên của khối. Khối cao su không dài ra mà bị xô nghiêng.', { hinh: xo },
   'Phần góc vuông bị mất đi gọi là {e:biến dạng góc *γ*}, tính bằng radian. Khối cao su bị xô càng nghiêng thì biến dạng góc càng lớn.', { hinh: hai },
@@ -19,8 +21,9 @@ HK.bai['tr2005-c1-b6'] = { mon: 'tr2005', ten: 'Biến dạng góc', phut: 6, kh
   { ct: '{e:*γ*} = [[π|2]] − *θ*′', khi: ['*θ*′: góc còn lại sau khi vật biến dạng, lúc đầu là góc vuông (π/2 rad).', '*γ* dương khi góc hẹp lại, âm khi góc mở rộng ra.', 'Khi *γ* nhỏ thì *γ* ≈ [[lệch|*h*]], với “lệch” là đoạn mặt trên bị đẩy sang ngang, *h* là chiều cao khối.'] }, { moc: 1 },
   { h: 'Bài mẫu' }, 'Một miếng đệm cao su cao 50 mm nằm giữa hai tấm thép. Tấm thép trên bị đẩy lệch 2 mm so với tấm thép dưới. Tính biến dạng góc của miếng đệm và góc còn lại ở chân miếng đệm.',
   { mau: [['Biến dạng góc của miếng đệm', '*γ* = [[2|50]] = 0.04 rad', 'Đoạn lệch nhỏ hơn chiều cao rất nhiều, nên lấy lệch chia chiều cao là đủ chính xác.'], ['Góc còn lại', '*θ*′ = [[π|2]] − 0.04 = 1.531 rad', 'Góc vuông là π/2 = 1.571 rad, bớt đi phần bị mất. Đổi ra độ là 87.7°.']] },
-  { h: 'Chỗ dễ nhầm' }, 'Miếng đệm ở trên có biến dạng góc bao nhiêu?', { doi: [{ t: '*γ* = 0.04, tính bằng radian. Mọi công thức sau này đều dùng *γ* theo radian.' }, { t: 'Bấm máy ra 2.29 rồi ghi *γ* = 2.29. Đó là số đo theo độ, lớn gấp 57 lần số đo theo radian.' }] },
-  { them: 'Vì sao góc nhỏ thì lấy lệch chia chiều cao được?', nd: ['Trong tam giác vuông có hai cạnh là đoạn lệch và chiều cao *h*, ta có tan *γ* = lệch/*h*.', 'Góc nhỏ thì tan *γ* gần bằng *γ* khi tính theo radian. Ví dụ *γ* = 0.04 thì tan *γ* = 0.04002, chỉ khác nhau ở chữ số thứ năm sau dấu chấm.'] }
+  { h: 'Chỗ dễ nhầm' }, 'Miếng đệm ở trên có biến dạng góc bao nhiêu?', { doi: [{ khung: [0, 0, 340, 170], hinh: nghieng(0), t: '*γ* = 0.04, tính bằng radian. Mọi công thức sau này đều dùng *γ* theo radian.' }, { khung: [0, 0, 340, 170], hinh: nghieng(1), t: 'Bấm máy ra 2.29 rồi ghi *γ* = 2.29. Đó là số đo theo độ. Góc 2.29 rad là 131°, tức là cạnh bên của miếng đệm quay xuống dưới cả mặt đáy.' }] },
+  { them: 'Vì sao góc nhỏ thì lấy lệch chia chiều cao được?', nd: ['Trong tam giác vuông có hai cạnh là đoạn lệch và chiều cao *h*, ta có tan *γ* = lệch/*h*.', 'Góc nhỏ thì tan *γ* gần bằng *γ* khi tính theo radian. Ví dụ *γ* = 0.04 thì tan *γ* = 0.04002, chỉ khác nhau ở chữ số thứ năm sau dấu chấm.'] },
+  { h: 'Luyện tập' }, { cau: 'c1-b6' }
 ] };
 HK.so.push({ mon: 'tr2005', chuong: 'c1', ct: '{e:*γ*} = [[π|2]] − *θ*′ ≈ [[lệch|*h*]]', khi: ['*γ*: biến dạng góc (rad). *θ*′: góc còn lại. *h*: chiều cao khối.', 'Dạng gần đúng chỉ dùng khi đoạn lệch nhỏ hơn chiều cao nhiều lần.'] });
 })();

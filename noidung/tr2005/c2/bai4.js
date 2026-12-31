@@ -5,7 +5,7 @@ const dut = { so: '4.1', chuThich: 'Thanh thép và thanh gang bị kéo tới �
     const v = (y, d, th, ho, q, ten) => { const a = 180 - d / 2, z = 420 + d / 2; c2.than(b, a, z, y, 40, th, ho); b.duong(`M180 ${y - 34}v68M420 ${y - 34}v68`, { c: 'mut', w: 1.4, da: '6 5' }); c2.keo2(b, a - ho / 2, z + ho / 2, y, 50 * q, Math.min(1, q * 3)); b.chu(300, y - 38, ten, { a: 'giua' }); };
     v(62, p.d, p.t, p.h * 36, p.q * (1 - p.h), 'Thép'); v(178, p.g > 0 ? 2 : p.q * 2, 0, p.g * 12, p.q * (1 - p.g), 'Gang');
   },
-  canh: [{ ten: 'Kéo cả hai thanh', chu: 'Vạch đứt là chiều dài lúc đầu. Thanh gang đứt khi hai đầu gần như chưa rời khỏi vạch.', buoc: [[1500, { q: .7, d: 12 }], [350, { g: 1 }]] },
+  canh: [{ ten: 'Kéo cả hai thanh', chu: 'Đường nét đứt đánh dấu chiều dài lúc đầu. Thanh gang bị đứt khi hai đầu gần như chưa rời khỏi hai đường đó.', buoc: [[1500, { q: .7, d: 12 }], [350, { g: 1 }]] },
     { ten: 'Kéo tiếp thanh thép', chu: 'Thanh thép dài ra nhiều, thắt lại ở giữa, rồi mới đứt.', buoc: [[1900, { q: 1, d: 60 }], [900, { d: 74, t: .5 }], [400, { h: 1 }]] }] };
 const hai = { so: '4.2', chuThich: 'Biểu đồ của thép và của gang khi bị kéo.', khung: [0, 0, 600, 306], p0: {}, ve(b) {
   const x0 = 78, y0 = 268, k = .52; c2.truc(b, x0, y0, 556, 26); b.duong(c2.thep(x0, y0, k, 4), { c: 'ink', w: 3.5 }).chu(x0 + 418, y0 - 148, 'Thép đứt', { a: 'phai' });
@@ -25,7 +25,8 @@ HK.bai['tr2005-c2-b4'] = { mon: 'tr2005', ten: 'Vật liệu dẻo và vật li�
   { ct: '{s:*σ*_{allow}} = [[*σ*_{fail}|F.S.]]', khi: ['Vật liệu dẻo: *σ*_{fail} = *σ*_{Y}, vì thanh dài hẳn ra thì không dùng tiếp được.', 'Vật liệu giòn: *σ*_{fail} = *σ*_{u}, vì vật liệu này đứt luôn mà không chảy.', 'Bảng ghi riêng *σ*_{u} khi kéo và khi nén, vì gang và bê tông chịu nén khỏe hơn nhiều. Thanh bị kéo thì lấy số khi kéo.'] },
   { h: 'Bài mẫu' }, 'Đoạn *BC* của thanh bậc *ABC* bị kéo với ứng suất 100 MPa. Lấy F.S. = 2. Làm đoạn này bằng thép (*σ*_{Y} = 240 MPa, *σ*_{u} = 400 MPa) hay bằng gang (*σ*_{u} khi kéo = 180 MPa) thì an toàn?',
   { mau: [['Thép là vật liệu dẻo', '*σ*_{allow} = [[240|2]] = 120 MPa', 'Lấy giới hạn chảy làm mức hỏng.'], ['Gang là vật liệu giòn', '*σ*_{allow} = [[180|2]] = 90 MPa', 'Gang không chảy, nên lấy giới hạn bền khi kéo làm mức hỏng.'], ['So với ứng suất 100 MPa', '100 < 120, 100 > 90', 'Đoạn *BC* bằng thép thì an toàn, bằng gang thì không.']] },
-  { h: 'Chỗ dễ nhầm' }, 'Thép có *σ*_{Y} = 240 MPa và *σ*_{u} = 400 MPa. Lấy số nào làm mức hỏng?', { doi: [{ khung: [0, 0, 350, 136], hinh: chonHong(1), t: 'Lấy 240 MPa. Với F.S. = 1.6 thì mức cho phép là 150 MPa, thanh không chảy.' }, { khung: [0, 0, 350, 136], hinh: chonHong(0), t: 'Lấy 400 MPa. Với F.S. = 1.6 thì mức cho phép là 250 MPa, cao hơn cả giới hạn chảy.' }] }
+  { h: 'Chỗ dễ nhầm' }, 'Thép có *σ*_{Y} = 240 MPa và *σ*_{u} = 400 MPa. Lấy số nào làm mức hỏng?', { doi: [{ khung: [0, 0, 350, 136], hinh: chonHong(1), t: 'Lấy 240 MPa. Với F.S. = 1.6 thì mức cho phép là 150 MPa, thanh không chảy.' }, { khung: [0, 0, 350, 136], hinh: chonHong(0), t: 'Lấy 400 MPa. Với F.S. = 1.6 thì mức cho phép là 250 MPa, cao hơn cả giới hạn chảy.' }] },
+  { h: 'Luyện tập' }, { cau: 'c2-b4' }
 ] };
 HK.so.push({ mon: 'tr2005', chuong: 'c2', ct: 'Độ giãn dài khi đứt = [[*L*_{f} − *L*_{0}|*L*_{0}]] · 100%', khi: ['*L*_{0}, *L*_{f}: khoảng cách giữa hai dấu trước khi kéo và sau khi đứt.', 'Từ 5% trở lên là vật liệu dẻo, dưới 5% là vật liệu giòn.'] },
   { mon: 'tr2005', chuong: 'c2', ct: '*σ*_{allow} = [[*σ*_{fail}|F.S.]]', khi: ['Vật liệu dẻo: *σ*_{fail} = *σ*_{Y}.', 'Vật liệu giòn: *σ*_{fail} = *σ*_{u}. Bị kéo thì lấy *σ*_{u} khi kéo, bị nén thì lấy *σ*_{u} khi nén.'] });
