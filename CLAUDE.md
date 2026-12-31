@@ -223,6 +223,8 @@ Mẫu đang dùng: Mẫu 4 (kết hợp).
 | Ứng suất pháp σ | #0B6B4B | #79DDB3 |
 | Ứng suất cắt τ | #0A6480 | #86D3EC |
 | Biến dạng ε, γ, δ | #9C2468 | #FF9FCE |
+| Trả lời đúng, nền | #0B6B4B, #CFEEDF | #79DDB3, #12382C |
+| Trả lời sai, nền | #BF2F1A, #FCE0DA | #FF8E78, #47211B |
 
 - Nền sáng mặc định, có nút đổi nền tối.
 - Dùng tốt trên laptop và điện thoại, công thức và bảng không tràn ngang.
