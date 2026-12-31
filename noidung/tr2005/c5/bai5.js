@@ -26,6 +26,6 @@ HK.bai['tr2005-c5-b5'] = { mon: 'tr2005', ten: 'Vẽ *M* từ biểu đồ *V*',
   { them: 'Vì sao độ dốc của *M* bằng *V*?', nd: ['Xét một đoạn dầm rất ngắn dài Δ*x*. Mặt trái của đoạn có *V* và *M*, mặt phải có *V* + Δ*V* và *M* + Δ*M*, với Δ*V* và Δ*M* là phần thay đổi khi đi qua đoạn đó. Tải phân bố ấn xuống đoạn này *w* · Δ*x*.', { hinh: ngan }, 'Đoạn này không chạy lên hay xuống: *V* − *w* · Δ*x* − (*V* + Δ*V*) = 0, nên Δ*V*/Δ*x* = −*w*.', 'Đoạn này không quay quanh mặt phải: *M* + *V* · Δ*x* − *w* · Δ*x* · Δ*x*/2 − (*M* + Δ*M*) = 0, nên Δ*M*/Δ*x* = *V* − *w* · Δ*x*/2.', 'Đoạn càng ngắn thì *w* · Δ*x*/2 càng gần 0, còn lại Δ*M*/Δ*x* = *V*. Cộng *V* · Δ*x* của mọi đoạn ngắn thì được diện tích biểu đồ *V*.'] },
   { h: 'Luyện tập' }, { cau: 'c5-b5' }
 ] };
-HK.so.push({ mon: 'tr2005', chuong: 'c5', ct: 'Độ dốc của {m:*M*} = {v:*V*}, độ dốc của {v:*V*} = −{p:*w*}', khi: ['Độ dốc: phần tăng thêm khi đi sang phải mỗi mét. *w*: tải phân bố ấn xuống (kN/m).', 'Dùng cho từng đoạn giữa các lực tập trung, để biết dạng biểu đồ và tìm chỗ *V* = 0.'] },
+HK.so.push({ mon: 'tr2005', chuong: 'c5', ct: 'Độ dốc của {m:*M*} = {v:*V*}, Độ dốc của {v:*V*} = −{p:*w*}', khi: ['Độ dốc: phần tăng thêm khi đi sang phải mỗi mét. *w*: tải phân bố ấn xuống (kN/m).', 'Dùng cho từng đoạn giữa các lực tập trung, để biết dạng biểu đồ và tìm chỗ *V* = 0.'] },
   { mon: 'tr2005', chuong: 'c5', ct: '*M*_{cuối} − *M*_{đầu} = diện tích biểu đồ {v:*V*}', khi: ['Diện tích dưới trục lấy dấu trừ.', 'Dùng khi giữa hai chỗ không có mô men tập trung.'] });
 })();

@@ -12,9 +12,9 @@ Mở `index.html` bằng trình duyệt là dùng được, không cần cài g�
 - Chương 4 của TR2005: 7 bài giảng, 20 câu trên trang luyện tập, sổ công thức.
 - Chương 5 của TR2005: 7 bài giảng, 18 câu trên trang luyện tập, sổ công thức.
 - Chương 6 của TR2005: 8 bài giảng, 19 câu trên trang luyện tập, sổ công thức.
+- Chương 7 của TR2005: 8 bài giảng, 19 câu trên trang luyện tập, sổ công thức.
 - Chương 8 của TR2005: 7 bài giảng, 16 câu trên trang luyện tập, sổ công thức.
 - Chương 9 của TR2005: 7 bài giảng, 17 câu trên trang luyện tập, sổ công thức.
-- Chương 7 của TR2005 chưa soạn.
 - Thời khóa biểu và tiến độ, lưu trong trình duyệt của người dùng. Chuyển sang máy khác bằng file hoặc mã.
 
 Nội dung các chương này soạn theo đề cương, chưa khớp với slide của lớp.
