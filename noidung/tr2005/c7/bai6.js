@@ -1,0 +1,39 @@
+(() => {
+const { cos, sin, truc, o, mat, haiO, van } = HK.c7, f = HK.f, TP = Math.atan2(30, 40) * 90 / Math.PI;
+/* 6.1: hai ô vuông kẻ trên viên phấn. q: phấn đã bị vặn mấy phần, r: hai nửa rời ra */
+const phan = { so: '6.1', chuThich: 'Hai ô vuông kẻ trên một viên phấn bị vặn.', khung: [0, 0, 600, 316], p0: { q: 0, r: 0, o1: 1, o2: 1, m: 0, g: 0, an: 1 }, ve(b, p) {
+  const y = 50; van(b, 116, 484, y, 30, 380, { q: p.q * (1 - p.r), v: 26 * p.q, g: p.r, xien: 1 }); haiO(b, { D: [[0, .16], [.16, 0]], S: [0, 0, 62], x: [220, 380], y }, p);
+  if (p.r > .02) b.duong(`M${f(442 - 25 * p.r)} ${f(206 - 25 * p.r)}L${f(442 + 25 * p.r)} ${f(206 + 25 * p.r)}`, { c: 'ink', w: 5 });
+}, canh: [
+  { ten: 'Ô đặt thẳng', chu: 'Vặn viên phấn thì bốn mặt của ô này chỉ có {t:*τ*}. Ô bị lệch thành hình thoi.', buoc: [[1700, { q: 1 }], [600, { g: 1, m: 1, o2: .25 }]] },
+  { ten: 'Ô đặt xoay 45°', chu: 'Ô này dài ra theo một phương, ngắn lại theo phương kia, còn bốn góc vẫn vuông. Vậy bốn mặt của ô chỉ có {s:*σ*}: hai mặt bị kéo, hai mặt bị nén.', buoc: [[800, { o1: .25, o2: 1 }]] },
+  { ten: 'Viên phấn gãy', chu: 'Phấn là vật liệu giòn, hỏng vì bị kéo. Vết gãy nằm vuông góc với phương bị kéo, nên xiên 45°.', buoc: [[500, { g: 0, an: 0 }], [1400, { r: 1 }]] }] };
+/* 6.2: xoay ô vuông, hai chấm chạy trên vòng tròn */
+const xoay = { so: '6.2', chuThich: 'Xoay ô vuông của điểm có *σ*_{x} = 80, *τ*_{xy} = 30 MPa.', khung: [0, 0, 600, 276], p0: { t: 0 }, ve(b, p) {
+  const [s, q] = mat(80, 0, 30, p.t), [r] = mat(80, 0, 30, p.t + 90), X0 = 376, Y0 = 138, k = 1.7, C = X0 + 40 * k; o(b, 158, 138, 40, p.t, s, r, -q, 1, { them: 9 });
+  truc(b, X0, Y0, { x1: X0 - 30, x2: 560, y1: 26, y2: 258 }); b.tron(C, Y0, 50 * k, { f: 'none', c: 'ink', w: 2.4 }); const A = [X0 + k * s, Y0 - k * q], B = [X0 + k * r, Y0 + k * q]; b.duong(`M${f(A[0])} ${f(A[1])}L${f(B[0])} ${f(B[1])}`, { c: 'mut', w: 2.4 }).tron(C, Y0, 4.5, { f: 'ink', c: 'none' }).tron(...A, 7, { f: 'ink', c: 'none' }).tron(...B, 7, { f: 'ink', c: 'none' });
+  if (p.t > 6) b.duong('M212 138H290', { c: 'mut', w: 1.6, da: '7 6' }).cung(158, 138, 112, 0, -p.t, 'e', 2.6, 0).chu(158 + 122 * cos(p.t / 2), 146 - 130 * sin(p.t / 2), `${f(p.t)}°`, { c: 'e', o: Math.min(1, (p.t - 6) / 6) }); const gan = Math.max(0, 1 - Math.abs(p.t - TP) / 3); b.chu(C + 50 * k + 8, Y0 + 28, '90', { c: 's', o: gan }).chu(C - 50 * k - 6, Y0 + 28, '−10', { a: 'phai', c: 's', o: gan });
+  const u = (P, t) => { const l = Math.hypot(P[0] - C, P[1] - Y0); const e = (P[1] - Y0) / l; b.chu(P[0] + (P[0] - C) / l * 17, P[1] + e * 19 + 7 - 19 * Math.max(0, 1 - 2.5 * Math.abs(e)), t, { a: 'giua' }); }; u(A, '*X*'); u(B, '*Y*');
+}, canh: [
+  { ten: 'Xoay tới khi hết ứng suất cắt', chu: 'Xoay tới 18.4° thì ô vuông chỉ còn {s:*σ*}: bị kéo 90 MPa theo phương này, bị nén 10 MPa theo phương kia. Cách tính các số này nằm ngay dưới hình.', buoc: [[2400, { t: TP }]] },
+  { ten: 'Xoay thêm 45°', chu: 'Chấm đi thêm 90° nên lên chỗ cao nhất, {t:*τ*} lớn nhất và bằng bán kính.', buoc: [[2400, { t: TP + 45 }]], keo: { ten: 'Kéo để xoay ô vuông', k: 't', min: 0, max: 90, buoc: 1, so: p => { const [s, q] = mat(80, 0, 30, p.t), [r] = mat(80, 0, 30, p.t + 90), z = v => (Math.round(v) < 0 ? '−' : '') + Math.abs(Math.round(v)); return `<span>*θ* = ${Math.round(p.t)}°</span><span>{s:*σ* = ${z(s)}, ${z(r)}}</span><span>{t:*τ* = ${Math.abs(Math.round(q))}}</span>`; } } }] };
+/* 6.3: chỉ bị xoắn */
+const xoan = { so: '6.3', chuThich: '(a) Điểm chỉ có ứng suất cắt, (b) vòng tròn Mohr của điểm đó.', khung: [0, 0, 600, 286], p0: {}, ve(b) {
+  o(b, 130, 126, 42, 0, 0, 0, 60, .8, { nh: ['', '', '*τ*'] }); b.chu(130, 274, '(a)', { a: 'giua' }); const X = 410, Y = 126, R = 86; truc(b, X, Y, { x1: X - 118, x2: X + 124, y1: 14, y2: 236 }); b.tron(X, Y, R, { f: 'none', c: 'ink', w: 2.4 }).duong(`M${X} ${Y + R}V${Y}H${X + R}`, { c: 'mut', w: 2 }).cung(X, Y, 34, 90, 0, 'e', 3.5, 12).chu(X + 50, Y + 44, '90°', { a: 'giua', c: 'e' }).tron(X, Y + R, 7, { f: 'ink', c: 'none' }).tron(X + R, Y, 7, { f: 'ink', c: 'none' }).chu(X + 12, Y + R + 24, '*X*').chu(X + R + 6, Y - 14, '*σ*_{1}', { c: 's' }).chu(410, 274, '(b)', { a: 'giua' }); } };
+const nham = sai => b => { const x0 = 78, y = 104, k = 1.5, C = x0 + 40 * k; truc(b, x0, y, { x1: x0 - 34, x2: 250, y1: 12, y2: 192 }); b.tron(C, y, 50 * k, { f: 'none', c: 'ink' }).duong(`M${x0} ${y - 30 * k}L${x0 + 80 * k} ${y + 30 * k}`, { c: 'mut', w: 1.8 }).tron(C, y, 4, { f: 'ink', c: 'none' }); const P = sai ? [x0 + 80 * k, y + 30 * k] : [x0 + 90 * k, y]; b.tron(...P, 7, { f: sai ? 'p' : 'dung', c: 'none' }).chu(P[0] + 10, P[1] + (sai ? 22 : -12), sai ? '80' : '90', { c: sai ? 'p' : 'dung' }); };
+HK.bai['tr2005-c7-b6'] = { mon: 'tr2005', ten: 'Ứng suất chính và ứng suất cắt lớn nhất', phut: 7, khoi: [
+  'Vặn một viên phấn cho tới khi gãy. Chỗ gãy là một đường xiên chứ không thẳng ngang.', { hinh: phan },
+  'Vậy có một hướng đặt ô vuông mà bốn mặt của ô chỉ có ứng suất pháp, không có ứng suất cắt. Ứng suất pháp trên bốn mặt đó gọi là **ứng suất chính**: số lớn hơn là {s:*σ*_{1}}, số nhỏ hơn là {s:*σ*_{2}}.',
+  { h: 'Tìm ứng suất chính bằng vòng tròn Mohr' }, 'Điểm trên mặt trục vừa bị kéo vừa bị xoắn có *σ*_{x} = 80 MPa, *σ*_{y} = 0, *τ*_{xy} = 30 MPa. Tải giữ nguyên, ta chỉ xoay ô vuông cho tới khi hết ứng suất cắt. *X* là chấm của mặt bên phải, *Y* là chấm của mặt bên trên.', { hinh: xoay },
+  'Hết ứng suất cắt thì chấm nằm đúng trên trục ngang. {s:*σ*_{1}} là chấm ngoài cùng bên phải, nên cũng là ứng suất pháp lớn nhất trong mọi hướng xoay của ô vuông. {s:*σ*_{2}} là chấm ngoài cùng bên trái.',
+  { ct: '{s:*σ*_{1}} = *σ*_{avg} + *R*, {s:*σ*_{2}} = *σ*_{avg} − *R*, {t:*τ*_{max}} = *R*', khi: ['*σ*_{avg}, *R*: tâm và bán kính vòng tròn Mohr (MPa).', '{t:*τ*_{max}} ở đây là số lớn nhất khi xoay ô vuông trong mặt phẳng của hình.'] },
+  { ct: 'tan 2*θ*_{p} = [[2*τ*_{xy}|*σ*_{x} − *σ*_{y}]]', khi: ['*θ*_{p}: góc xoay ô vuông tới ứng suất chính, dương khi ngược chiều kim đồng hồ.', 'Trên vòng tròn, 2*θ*_{p} là góc từ *X* tới trục ngang. Nếu *σ*_{x} nhỏ hơn *σ*_{y} thì góc này dẫn tới *σ*_{2}.'] }, { moc: 1 },
+  { h: 'Vì sao viên phấn gãy xiên đúng 45°' }, 'Viên phấn chỉ có ứng suất cắt, *σ*_{x} = *σ*_{y} = 0, nên tâm vòng tròn nằm ở gốc.', { hinh: xoan }, 'Từ *X* tới {s:*σ*_{1}} chấm đi 90°, nên ô vuông xoay 45°. Bán kính bằng {t:*τ*}, nên {s:*σ*_{1}} = {t:*τ*}.',
+  { h: 'Bài mẫu' }, 'Một điểm có *σ*_{x} = 80 MPa, *σ*_{y} = 0, *τ*_{xy} = 30 MPa. Tìm ứng suất chính, ứng suất cắt lớn nhất và góc xoay tới ứng suất chính.',
+  { mau: [['Tâm và bán kính', '*σ*_{avg} = 40 MPa, *R* = #{40² + 30²} = 50 MPa', 'Tâm nằm giữa 80 và 0. Bán kính là cạnh huyền của tam giác có hai cạnh 40 và 30.'], ['Ứng suất chính', '*σ*_{1} = 40 + 50 = 90 MPa, *σ*_{2} = 40 − 50 = −10 MPa', 'Từ tâm đi sang phải và sang trái một bán kính. Số âm là bị nén.'], ['Ứng suất cắt lớn nhất', '*τ*_{max} = 50 MPa', 'Bằng bán kính.'], ['Góc xoay', 'tan 2*θ*_{p} = [[2 · 30|80 − 0]] = 0.75, *θ*_{p} = [[36.9°|2]] = 18.4°', 'Chấm đi 36.9° thì ô vuông xoay một nửa.']] },
+  { h: 'Chỗ dễ nhầm' }, 'Điểm này bị kéo mạnh nhất bao nhiêu MPa?', { doi: [{ khung: [30, 0, 300, 196], hinh: nham(0), t: 'Lấy chấm ngoài cùng bên phải của vòng tròn, *σ*_{1} = 90 MPa.' }, { khung: [30, 0, 300, 196], hinh: nham(1), t: 'Lấy luôn *σ*_{x} = 80 MPa. Trên mặt này còn ứng suất cắt, nên chưa phải mặt bị kéo mạnh nhất.' }] },
+  { h: 'Luyện tập' }, { cau: 'c7-b6' }
+] };
+HK.so.push({ mon: 'tr2005', chuong: 'c7', ct: '{s:*σ*_{1}} = *σ*_{avg} + *R*, {s:*σ*_{2}} = *σ*_{avg} − *R*, {t:*τ*_{max}} = *R*', khi: ['Ứng suất chính nằm trên mặt cắt không có ứng suất cắt. *σ*_{avg}, *R*: tâm và bán kính vòng tròn Mohr.', 'Chỉ bị xoắn: *σ*_{1} = *τ*, trên mặt cắt xoay 45°.'] },
+  { mon: 'tr2005', chuong: 'c7', ct: 'tan 2*θ*_{p} = [[2*τ*_{xy}|*σ*_{x} − *σ*_{y}]]', khi: ['*θ*_{p}: góc xoay ô vuông tới ứng suất chính, dương khi ngược chiều kim đồng hồ.'] });
+})();

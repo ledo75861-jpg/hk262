@@ -4,7 +4,9 @@ window.HK = window.HK || { mon: [], bai: {}, cau: {}, so: [] };
 const f = v => Math.round(v * 10) / 10, R = Math.PI / 180, SERIF = "'STIX Two Text',Tinos,'Times New Roman',serif";
 const mau = k => k === 'none' || k[0] === 'u' ? k : `var(--${k})`;
 // chữ trong hình: *N* in nghiêng, _{AB} chỉ số dưới
-const chuSvg = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*(?:_\{([^}]+)\})?/g, (_, a, b) => `<tspan font-family="${SERIF}" font-style="italic" font-size="1.12em">${a}</tspan>` + (b ? `<tspan font-family="${SERIF}" font-style="italic" font-size=".8em" dy="5">${b}</tspan><tspan dy="-5">\u200b</tspan>` : ''));
+// θ của STIX tròn và nét đều, khác hẳn các chữ còn lại, nên lấy θ của Tinos. θ ở chỉ số dưới thu nhỏ hơn, vì cao gấp rưỡi chữ thường
+const KY = "Tinos,'Times New Roman',serif", nho = b => /θ/.test(b) ? .68 : .8, thSvg = a => a.replace(/θ/g, `<tspan font-family="${KY}">θ</tspan>`);
+const chuSvg = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*([^*]+)\*(?:_\{([^}]+)\})?/g, (_, a, b) => `<tspan font-family="${SERIF}" font-style="italic" font-size="1.12em">${thSvg(a)}</tspan>` + (b ? `<tspan font-family="${SERIF}" font-style="italic" font-size="${nho(b)}em" dy="5">${thSvg(b)}</tspan><tspan dy="-5">\u200b</tspan>` : ''));
 class But {
   constructor() { this.s = ''; }
   duong(d, o = {}) { const q = o.o ?? 1; if (q > .01) this.s += `<path d="${d}" fill="${mau(o.f || 'none')}" stroke="${mau(o.c || 'none')}" stroke-width="${o.w ?? 2}"${o.da ? ` stroke-dasharray="${o.da}"` : ''} stroke-linejoin="round" opacity="${f(q * 10) / 10}"/>`; return this; }
@@ -34,11 +36,16 @@ HK.But = But; HK.f = f;
 // chữ trong bài: *x* nghiêng, x_{..} chỉ số dưới, {n:..} tô màu đại lượng, [[tử|mẫu]] phân số, #{..} căn, **đậm**
 /* số mũ thành <sup> để mọi chữ số cùng một phông; đứng sau chỉ số dưới thì hai cái xếp thẳng cột */
 /* khoảng trắng không xuống dòng: số đi liền đơn vị, phép tính ngắn nằm trọn một dòng, phép tính dài chỉ xuống dòng trước dấu bằng */
-const NB = '\u00a0', dinh = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/(\d) (?=(?:mm²|mm|MPa|GPa|kN|N|m|rad|lần)(?![\p{L}\d]))/gu, '$1' + NB)
-  .replace(/(?:\[\[.+?\]\]|[^ ])+(?: [=·+−<>≈≥≤×:/] (?:\[\[.+?\]\]|[^ ])+)+/g, c => c.replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, a, b) => a.length > b.length ? a : b).replace(/_|\{[pvmnstec]:|[*{}#]/g, '').length <= 24 ? c.replace(/ /g, NB) : c.replace(/ (?![=<>≈≥≤] )/g, NB));
-HK.md = s => dinh(String(s))
+const NB = '\u00a0', DAU = '\ue000', CUOI = '\ue001', tran = c => c.replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, a, b) => a.length > b.length ? a : b).replace(/_|\{[pvmnstec]:|[*{}#\ue000\ue001]/g, '').length;
+/* sin, cos, tan cách hai bên bằng khoảng trắng hẹp, để F cos θ đều nhau */
+const ham = s => s.replace(/([*}\])\d²]) (?=(?:sin|cos|tan)²? [*\d(])/g, '$1\u202f').replace(/((?:sin|cos|tan)²?) (?=[*\d(])/g, `${DAU}$1${CUOI}\u202f`), th = a => a.replace(/θ/g, '<span class="th">θ</span>');
+/* phép tính dài hơn 24 chữ thì xuống dòng trước dấu bằng; đoạn nào vẫn còn quá dài thì xuống dòng thêm trước dấu cộng, trừ */
+const dai = c => { const d = c.replace(/ (?![=<>≈≥≤] )/g, NB).split(' '); if (d[1] && tran(d[0]) < 7 && tran(d[0] + d[1]) < 27) d.splice(0, 2, d[0] + NB + d[1]); return d.map(x => tran(x) > 28 ? x.replace(/\u00a0(?=[+−]\u00a0)/g, ' ') : x).join(' '); };
+const dinh = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/(\d) (?=(?:mm²|mm|MPa|GPa|kN|N|m|rad|lần)(?![\p{L}\d]))/gu, '$1' + NB)
+  .replace(/(?:\[\[.+?\]\]|[^ ])+(?: [=·+−<>≈≥≤×:/] (?:\[\[.+?\]\]|[^ ])+)+/g, c => tran(c) <= 24 ? c.replace(/ /g, NB) : dai(c));
+HK.md = s => dinh(ham(String(s))).replace(/\ue000/g, '<span class="fn">').replace(/\ue001/g, '</span>')
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-  .replace(/\*([^*]+)\*(?:_\{([^}]+)\}(?:(\}?)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+))?)?/g, (_, a, b, c = '', m) => `<i>${a}${m ? `<span class="mu"><sup>${m}</sup><sub>${b}</sub></span>` : b ? `<sub>${b}</sub>` : ''}</i>${c}`)
+  .replace(/\*([^*]+)\*(?:_\{([^}]+)\}(?:(\}?)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+))?)?/g, (_, a, b, c = '', m) => { const d = b ? `<sub${/θ/.test(b) ? ' class="cao"' : ''}>${th(b)}</sub>` : ''; return `<i>${th(a)}${m ? `<span class="mu"><sup>${m}</sup>${d}</span>` : d}</i>${c}`; })
   .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m, i, s) => { const t = m.replace(/./g, k => '0123456789−'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(k)]); return s.slice(0, i).endsWith('<sup>') ? t : `<sup>${t}</sup>`; })
   .replace(/\[\[(.+?)\|(.+?)\]\]/g, '<span class="ps"><span>$1</span><span>$2</span></span>')
   .replace(/#\{([^}]*)\}/g, '<span class="can"><span>$1</span></span>')

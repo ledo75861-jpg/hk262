@@ -211,6 +211,41 @@ def dam8(L, P=(), w=0, giu=(), them=()):
             if r != i and A[r][i]: t = A[r][i] / A[i][i]; A[r] = [u - t * v for u, v in zip(A[r], A[i])]
     u = [A[i][n] / A[i][i] for i in range(n)]; R = [sum(K[i][j] * u[j] for j in range(n)) - F[i] for i in range(n)]
     return (lambda x: u[2 * X.index(x)]), (lambda x: u[2 * X.index(x) + 1]), (lambda x, j=0: R[2 * X.index(x) + j])
+def nghieng7(sx, sy, txy, t):
+    # chương 7: nhân ma trận ứng suất với pháp tuyến của mặt cắt, rồi chiếu lên pháp tuyến và lên phương dọc mặt cắt. Trục y hướng lên, t ngược chiều kim đồng hồ
+    n = (math.cos(math.radians(t)), math.sin(math.radians(t))); T = (sx * n[0] + txy * n[1], txy * n[0] + sy * n[1]); return T[0] * n[0] + T[1] * n[1], T[0] * n[1] - T[1] * n[0]  # τ dương khi làm phần được giữ lại quay xuôi chiều kim đồng hồ
+def giai7(q, b):
+    P = math.pi
+    if q == 'c7-b1': S = b['F'] / b['A'] * 1e3; s, t = nghieng7(S, 0, 0, b['t']); assert t > 0; return [S, s, t]
+    if q == 'c7-b2':
+        # ứng suất cắt lớn nhất dò trên mọi mặt cắt, lực lớn nhất dò bằng chia đôi
+        lon = lambda F: max(nghieng7(F * 1e3 / b['A'], 0, 0, i / 10)[1] for i in range(0, 901)); a, c = 0, 1000
+        for _ in range(40): m = (a + c) / 2; a, c = (m, c) if lon(m) < b['g'] else (a, m)
+        assert lon(b['F']) < b['g']; return [b['F'] / b['A'] * 1e3, lon(b['F']), a]
+    if q == 'c7-b4': r = b['d'] / 2; n = 2000; tp = sum(2 * P * ((i + .5) * r / n) ** 3 for i in range(n)) * r / n; return [b['N'] * 1e3 / r2(b['d']), b['T'] * 1e3 * r / tp]  # J cộng từng vành
+    if 'x' in b and 't' in b:
+        # dò mọi mặt cắt của ô vuông: ứng suất chính là số lớn nhất và nhỏ nhất, góc là chỗ hết ứng suất cắt
+        D = [(i / 200, *nghieng7(b['x'], b['y'], b['t'], i / 200)) for i in range(-18000, 18000)]; c1 = max(D, key=lambda p: p[1]); s2 = min(p[1] for p in D); s1 = c1[1]; m, r = (s1 + s2) / 2, (s1 - s2) / 2
+        if q == 'c7-b5': return [m, abs(b['x'] - m), r]
+        if q == 'c7-b6': return [r, s1, s2, c1[0]]
+        if q == 'c7-do1': return [m, abs(b['x'] - m), r, s1, s2]
+        if q == 'c7-fs': assert s2 < 0 < s1; return [r, s1, s2, 2 * r, b['Y'] / (2 * r)]  # đường kính, vì hai ứng suất chính trái dấu
+        if q == 'c7-gang': return [r, s1, b['u'] / s1]
+    if q == 'c7-b7':
+        # von Mises từ công thức ba ứng suất chính, Tresca từ hiệu lớn nhất trong ba hiệu
+        S = [b['s1'], b['s2'], 0]; tr = max(S) - min(S); vm = math.sqrt(sum((S[i] - S[i - 1]) ** 2 for i in range(3)) / 2); return [tr, b['Y'] / tr, vm, b['Y'] / vm]
+    if q in ('c7-b8', 'c7-do2', 'c7-tai'):
+        # I chia dải, J chia vành, rồi dò vòng tròn Mohr của điểm ở mép trên
+        r = b['d'] / 2; n = 4000; I = sum(2 * math.sqrt(r * r - y * y) * y * y for y in [-r + (i + .5) * 2 * r / n for i in range(n)]) * 2 * r / n; Jz = sum(2 * P * ((i + .5) * r / n) ** 3 for i in range(n)) * r / n
+        M, T = b.get('M') or b['P'] * b['L'], b.get('T') or b['P'] * b['r']; sg, ta = M * 1e3 * r / I, T * 1e3 * r / Jz; D = [nghieng7(sg, 0, ta, i / 50)[0] for i in range(9000)]; tdg = max(D) - min(D)
+        if q == 'c7-do2': return [sg, ta, tdg]
+        return [M, T, sg, ta, tdg, b['Y'] / tdg] if q == 'c7-b8' else [M, T, tdg, b['Y'] / tdg, b['P'] * (b['Y'] / b['n']) / tdg]
+    if q == 'c7-tho': k = nghieng7(1, 0, 0, b['t'])[1]; return [b['g'] / k, b['g'] / k * b['A'] / 1e3]
+    if q == 'c7-nen': S = -b['F'] * 1e3 / b['a'] / b['a']; x = nghieng7(S, 0, 0, b['t']); return [S, x[0], abs(x[1])]
+    if q == 'c7-xoan': r = b['d'] / 2; n = 4000; ta = b['T'] * 1e3 * r / (sum(2 * P * ((i + .5) * r / n) ** 3 for i in range(n)) * r / n); s1 = max(nghieng7(0, 0, ta, i / 50)[0] for i in range(9000)); return [ta, s1, b['u'] / s1]
+    if q == 'c7-b3':
+        # tâm và bán kính dò từ rất nhiều mặt cắt, góc đo quanh tâm
+        P = [nghieng7(b['S'], 0, 0, i / 10) for i in range(1800)]; tam = (max(p[0] for p in P) + min(p[0] for p in P)) / 2; s, t = nghieng7(b['S'], 0, 0, b['t']); return [max(p[1] for p in P), math.degrees(math.atan2(t, s - tam)), s, t]
 def giai8(q, b):
     q = {'c8-do1': 'c8-b3', 'c8-do2': 'c8-b4'}.get(q, q); L = b.get('L'); goi = [(0, 0), (L, 0)]; ng = [(0, 0), (0, 1)]; EI = b.get('EI')
     if 'h' in b: n = 20000; dy = b['h'] / n; In = 2 * sum(b['b'] * dy * ((i + .5) * dy) ** 2 for i in range(n // 2)); EI = b['E'] * 1e9 * In * 1e-12 / 1e3  # I: cộng từng lớp mỏng
@@ -288,7 +323,7 @@ gan = lambda a, b, t=.012: abs(a - b) <= max(abs(b) * t, 1e-9)
 for q in D['cau']:
     if q['loai'] == 'buoc':
         for x in q['bo']:
-            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c4': giai4, 'c5': giai5, 'c6': giai6, 'c8': giai8, 'c9': giai9}[q['id'][:2]](q['id'], x['b'])
+            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c4': giai4, 'c5': giai5, 'c6': giai6, 'c7': giai7, 'c8': giai8, 'c9': giai9}[q['id'][:2]](q['id'], x['b'])
             if len(dung) != len(x['buoc']): loi.append((q['id'], 'số bước'))
             for i, (s, d) in enumerate(zip(x['buoc'], dung)):
                 dem += 1
@@ -337,6 +372,12 @@ for ten, a, b, ss in [('b1 vC', _a[0](2) / 8, -4, .001), ('b1 θC', _a[1](2) / 8
     ('b7 B', _b7[2](3), 9, .001), ('b7 A', _b7[2](0), 15, .001), ('b7 MA', _b7[2](0, 1), 9, .001), ('b7 M max', max(-9 + 15 * i / 1000 - 4 * (i / 1000) ** 2 for i in range(3000)), 5.06, .005), ('ts1', _t1[0](4) / 8, -16, .001), ('ts2 C1', _t2[1](0), -16, .001), ('ts3 v1', -_t3[0](2) / 1.152, 5.21, .005), ('ts3 v2', -_t4[0](2) / 1.152, 4.63, .005), ('ts3 tổng', -(_t3[0](2) + _t4[0](2)) / 1.152, 9.84, .005), ('ts3 sai', 2 * 8 / 48 / 1.152, .29, .005)]:
     dem += 1
     if abs(a - b) > ss: loi.append(('chương 8', ten, a, b))
+# chương 7: bài giảng
+_n7 = nghieng7(100, 0, 0, 30)
+for ten, a, b in [('σ30', _n7[0], 75), ('τ30', _n7[1], 43.3), ('N', 40 * math.cos(math.radians(30)), 34.6), ('A nghiêng', 400 / math.cos(math.radians(30)), 462), ('chia đúng', 40e3 * math.cos(math.radians(30)) / (400 / math.cos(math.radians(30))), 75), ('nhầm A', 40e3 * math.cos(math.radians(30)) / 400, 86.6), ('τ max', max(nghieng7(100, 0, 0, i / 10)[1] for i in range(1800)), 50), ('τ 45', nghieng7(100, 0, 0, 45)[1], 50), ('τ −45', nghieng7(100, 0, 0, -45)[1], -50), ('σ60', nghieng7(100, 0, 0, 60)[0], 25), ('τ60', nghieng7(100, 0, 0, 60)[1], 43.3), ('σ −90', nghieng7(100, 0, 0, -90)[0], 0), ('nhầm góc', nghieng7(100, 0, 0, 15)[0], 93.3), ('τ −60', nghieng7(100, 0, 0, -60)[1], -43.3), ('F lớn nhất', 2 * 60 * 400 / 1e3, 48), ('b4 σ', 1e5 / r2(40), 79.6), ('b4 A', r2(40), 1257), ('b4 J', tu4(40), 251327), ('b4 τ', vanh4(40, 0, 375e3), 29.8), ('σ1', max(nghieng7(80, 0, 30, i / 50)[0] for i in range(9000)), 90), ('σ2', min(nghieng7(80, 0, 30, i / 50)[0] for i in range(9000)), -10), ('θp hết τ', nghieng7(80, 0, 30, math.degrees(math.atan(.75)) / 2)[1], 0), ('θp', math.degrees(math.atan(.75)) / 2, 18.4), ('mặt phải', nghieng7(80, 0, 30, 0)[1], -30), ('mặt trên', nghieng7(80, 0, 30, 90)[1], 30), ('Mises', math.sqrt((100 ** 2 + 10 ** 2 + 90 ** 2) / 2), 95.4), ('FS Mises', 240 / math.sqrt(9100), 2.52), ('FS nhầm', 240 / 90, 2.67), ('chảy khi xoắn, Mises', next(i / 10 for i in range(3000) if math.sqrt(((2 * i / 10) ** 2 + 2 * (i / 10) ** 2) / 2) >= 240), 139), ('chảy khi xoắn, Tresca', next(i / 10 for i in range(3000) if 2 * i / 10 >= 240), 120), ('tải gấp', 240 / (90 + 10), 2.4), ('Mises xoắn', 1 / math.sqrt(3), .58), ('chấm ngoài cùng', 40 + math.hypot(40, 30), 90),
+    ('b8 I', math.pi * 40 ** 4 / 64, 125664), ('b8 σ', 5e5 * 20 / (math.pi * 40 ** 4 / 64), 79.6), ('b8 tđ', math.hypot(79.577, 2 * 29.842), 99.5), ('b8 FS', 240 / math.hypot(79.577, 2 * 29.842), 2.41), ('b8 nhầm', 79.6 + 29.8, 109), ('ts1', 40 + math.hypot(30, 40), 90), ('ts2', nghieng7(60, 0, 0, 30)[0], 45), ('ts3 I', math.pi * 50 ** 4 / 64, 306796), ('ts3 σ', 9e5 * 25 / (math.pi * 50 ** 4 / 64), 73.3), ('ts3 nhầm', 6e5 * 25 / (math.pi * 50 ** 4 / 64), 48.9), ('ts3 J', tu4(50), 613592), ('ts3 τ', vanh4(50, 0, 6e5), 24.4), ('ts3', math.hypot(73.339, 2 * 24.446), 88.1), ('ch1 nhầm', math.hypot(80, 30), 85.4)]:
+    dem += 1
+    if abs(a - b) > 10 ** -(len(str(b).split('.')[1]) if '.' in str(b) else 0) * .51: loi.append(('chương 7', ten, a, b))
 # chương 9: bài giảng
 _t = dict(s=4, h=3, l=5, P=60, A=1000); _n9, _d9 = tam9(_t); _n8, _d8 = tam9(_t, 30); _y, _ = vong9(_c[4], 6, 8000, (0, 6)); _q, _qt = vong9(lambda x: -4 * (3 - x), 3, 8000); _x, _ = vong9(lambda x: -4 * max(0, 2 - x), 3, 8000); _w, _ = vong9(lambda x: -1.5 * (4 - x) ** 2, 4, 8000); _s1 = tam9({**_t, 'P': 48, 'A': 500}); _s2 = tam9({**_t, 'P': 30}, 30)
 for ten, a, b in [('U AB', 50 * .1 / 2, 2.5), ('U BC', 30 * .15 / 2, 2.25), ('U', 20 * .1 / 2 + 30 * .25 / 2, 4.75), ('nhầm', 30 * .15, 4.5), ('N AC', _n9['AC'], -50), ('N AD', _n9['AD'], 40), ('N CD', _n9['CD'], 60), ('nhầm phần đứng', -30 * 5 / 4, -37.5), ('nhầm 22.5', 37.5 * .6, 22.5), ('U AC', 50 * 1.25 / 2, 31.25), ('U AD', 40 * .8 / 2, 16), ('U CD', 60 * .9 / 2, 27), ('U giàn', -60 * _d9['D'][1] / 2, 121.5), ('δD', -_d9['D'][1], 4.05), ('cộng độ giãn', 2 * _n9['AC'] / 40 + 2 * _n9['AD'] / 50 + _n9['CD'] / (200 / 3), 0), ('δB', _d9['B'][0], 1.6), ('δC', -_d9['C'][1], 3.15), ('hai tải AC', _n8['AC'], -75), ('hai tải AD', _n8['AD'], 60), ('hai tải δD', -_d8['D'][1], 5.625), ('dầm δC', _y(2) * 1e3, 5.33), ('dầm U', 12 * _y(2) * 500, 32.0), ('M²', 2 * 8000 * .032, 512), ('gấp 3', 256 * 6 / 512, 3), ('δ đầu', _q(3) * 1e3, 4.5), ('θ đầu', _qt(3), .00225), ('xa B', _x(3) * 1e3, 2.33), ('xa C', _x(2) * 1e3, 1.33), ('phân bố', _w(4) * 1e3, 12),

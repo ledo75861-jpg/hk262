@@ -53,7 +53,7 @@ Mỗi chương có một sổ công thức: công thức dạng chữ, nghĩa t�
 4. Xem từng bước của từng hình ở cỡ laptop và cỡ điện thoại.
 5. Nhờ một Claude khác chưa biết gì về bài đọc thử, rồi sửa.
 
-Kiểu bài giống chương trước thì làm luôn. Kiểu mới (ứng suất trên mặt cắt, vòng tròn Mohr, năng lượng) thì dừng hỏi trước khi làm.
+Kiểu bài giống chương trước thì làm luôn. Kiểu mới thì dừng hỏi trước khi làm.
 
 ## Cách mở bài
 
@@ -67,6 +67,8 @@ Bài nào cũng đi theo thứ tự này. Mẫu: bài "Biểu đồ lực cắt 
 6. Sau đó mới tới đề bài với số liệu và ký hiệu.
 
 Câu mở đầu nên tránh: "Mỗi chỗ trên dầm chịu một mức khác nhau", vì người đọc không biết "mức" gì và hình bên dưới chỉ có số liệu của đề.
+
+Công cụ tính như vòng tròn Mohr, đồ thị hay một phương pháp mới thì chỉ đưa ra sau khi bài đã nêu một câu hỏi mà cách cũ không trả lời được. Mẫu: bài 2 chương 7 mở bằng thanh gang đứt ngang và thanh thép chảy xiên, rồi mới cần xem hết mọi mặt cắt.
 
 Các chi tiết vẽ khác nhau trong hình (gối cố định, gối di động) thì chữ nói khác nhau ở đâu. Thứ nhìn vào là biết thì không ghi nhãn.
 
@@ -94,9 +96,12 @@ Nối chữ với hình, để hai phần không rời nhau:
 - Đoạn trước hình nêu mốc (đang xét chỗ nào, gồm những phần nào) và câu hỏi mà hình sẽ trả lời.
 - Có nhiều bước thì làm một hình chạy từng bước (xem mục "Hoạt họa"). Lời của bước nào chỉ hiện khi hình đang ở bước đó.
 - Bước đầu cho thấy chuyện xảy ra nếu không có đại lượng này. Bước sau là vật thật, và đại lượng này chống lại chuyện đó ra sao.
+- Vật được giữ bởi nhiều lực thì bỏ hết lực giữ rồi thêm từng lực, mỗi bước cho thấy còn chuyển động nào chưa giữ được. Các lực là thành phần của một lực thì bước cuối gộp lại. Mẫu: Hình 2.1 chương 5 và Hình 1.2 chương 7.
 - Chiều của lực giữ suy từ chiều sắp xảy ra: sắp trượt lên thì bị kéo xuống, sắp gập xuống thì bị quay ngược lại.
 - Chuyển từ cả vật sang nhìn gần thì khoanh chỗ đó và có mũi tên dẫn.
 - Chữ "nên", "vậy" nào trong lời giảng cũng phải nhìn thấy được trên hình. Thiếu chỗ nối ở giữa thì thêm một bước. Ví dụ: "giữ lấy nhau nên thành tác dụng quay" thiếu cặp lực đẩy ở mép trên, kéo ở mép dưới.
+- Đổi vật đang xét, như từ cả thanh sang một ô vuông nhỏ, thì có một hình chứa cả hai. Mẫu: Hình 4.1 chương 7.
+- Hình chỉ có trục số hay đường tròn thì vẽ vật thật bên cạnh và cho cả hai cùng đổi. Không để cả bài chỉ có trục số.
 - Không gọi mũi tên là "đen" hay "trắng", vì nền tối làm đổi màu. Gọi theo tên hoặc vị trí.
 
 Soát lại trước khi xong bài: liệt kê mọi thuật ngữ và ký hiệu mới, cái nào thiếu hình hoặc thiếu câu định nghĩa trước lần dùng đầu tiên thì sửa.
@@ -105,7 +110,8 @@ Soát lại trước khi xong bài: liệt kê mọi thuật ngữ và ký hiệ
 
 - Giải thích ngắn gọn, vừa đủ để hiểu hiện tượng. Không đi vào nguyên tử hay cấu tạo vật liệu.
 - Mỗi khái niệm chỉ định nghĩa một lần. Lời của hình đã nói thì đoạn chữ dưới hình không nói lại.
-- Mỗi bài dài cỡ các bài của chương 1 của TR2005. Câu nào bỏ đi mà vẫn hiểu thì bỏ.
+- Mỗi bài dài cỡ các bài của chương 1 của TR2005, khoảng 450 tới 800 từ kể cả lời của hình, không tính phần bấm mới mở. Câu nào bỏ đi mà vẫn hiểu thì bỏ. Dài hơn thì tách thành hai bài.
+- Hình đã cho thấy thì chữ chỉ nói một câu, không giảng lại bằng lời.
 - Rút gọn thì vẫn giữ điều kiện dùng của công thức.
 - Đọc từ trên xuống như đọc sách. Thứ gì chưa giải thích thì chưa nhắc tới, ký hiệu nào cũng nói nghĩa trước khi dùng.
 - Con số, phép nhân, khẳng định nào cũng kèm lý do. Lý do dừng ở mức đủ để chọn đúng công thức và thế đúng số.
@@ -118,6 +124,7 @@ Soát lại trước khi xong bài: liệt kê mọi thuật ngữ và ký hiệ
   - Dễ nhầm: "Gối đẩy phần bên trái lên, lực ấn đẩy phần bên phải xuống. Nếu không dính vào nhau, hai phần sẽ trượt lệch." Đọc nhanh thì tưởng gối và lực ấn dính vào nhau.
   - Rõ: "Gối đẩy phần bên trái lên, lực ấn đẩy phần bên phải xuống. Nếu hai phần của dầm không dính vào nhau thì chúng sẽ trượt lệch."
   - Cách soát: đọc riêng từng câu, che câu trước đi, vẫn biết ngay câu đó nói về vật nào.
+- Cả chương dùng một quy ước dấu, nói bằng điều nhìn thấy được (quay xuôi chiều kim đồng hồ thì chấm nằm phía trên). Số trong đề theo quy ước khác thì nói rõ và có hình so hai bên. Mẫu: Hình 5.2 chương 7.
 - Một chữ cái mang hai nghĩa ở hai chương (như *q*, *ρ*, *Q*) thì công thức dùng sau có một dòng nhắc trong phần nghĩa ký hiệu.
 - Nói về lực dọc và ứng suất thì dùng chữ "nén" như sách và đề thi, không dùng chữ "ép".
 - Tránh chữ dễ hiểu lầm về vị trí như "sát", và chữ "phải" theo nghĩa bắt buộc khi đang nói về trái, phải.
@@ -210,7 +217,10 @@ Mẫu đang dùng: Mẫu 4 (kết hợp).
 
 - **Bố cục:** một cột chữ rộng tối đa 750 px, nằm giữa màn hình, chữ rồi tới hình rồi tới lời đọc hình, đọc từ trên xuống không phải nhìn qua lại. Không đặt ghi chú ở lề. Trang chủ được phá cách, trang bài học giữ yên tĩnh.
 - **Kiểu chữ:** STIX Two Text cho bài giảng, tiêu đề và công thức (dự phòng: Tinos, Times New Roman). Source Sans 3 cho chữ trong hình, nút bấm và thanh đầu trang. Chữ bài giảng 23 px trên laptop, 20 px trên điện thoại, giãn dòng 1.62.
-- **Ký hiệu** in nghiêng ở mọi nơi: trong chữ, công thức, hình và phần báo lỗi.
+- **Ký hiệu** in nghiêng ở mọi nơi: trong chữ, công thức, hình, thanh kéo, nút bấm và phần báo lỗi. Mọi nơi dùng chung một kiểu chữ, không để chữ cái Hy Lạp rơi vào Source Sans 3, vì θ của Source Sans 3 nghiêng ra dạng ϑ, trông như một ký hiệu khác.
+  - Riêng θ lấy của Tinos, vì θ của STIX tròn và nét đều, lệch với các chữ còn lại. Trong chỉ số dưới thì θ nhỏ hơn các chữ khác, vì θ cao gấp rưỡi chữ thường.
+  - Trong công thức, mọi ký hiệu cùng một độ đậm, chỉ khác màu. Trong câu chữ thì ký hiệu có màu được in đậm.
+  - Khung có từ hai công thức trở lên thì mỗi công thức một dòng, các dấu bằng đầu tiên thẳng cột.
 - **Màu theo đại lượng**, giống nhau trong chữ, công thức và hình. TR2005: tải đỏ, lực cắt xanh, mô men uốn và mô men xoắn vàng nâu. Đại lượng mới thì thêm vào bảng màu chung, không tự chọn theo từng bài.
 
 | Vai trò | Nền sáng | Nền tối |

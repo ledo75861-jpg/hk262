@@ -14,11 +14,15 @@ a{color:var(--v);text-underline-offset:.18em}
 sub,sup{font-size:.72em;line-height:0}
 sup{font-style:normal;vertical-align:baseline;position:relative;top:-.5em}
 .mu{display:inline-grid;margin-right:.1em;line-height:0;align-items:baseline}.mu>*{grid-area:1/1;vertical-align:baseline;position:relative}.mu>sup{top:-.58em;left:.08em}.mu>sub{top:.3em}
-i{font-style:italic}
+sub.cao{font-size:.62em}.fn{margin:0 .05em}
+/* ký hiệu dùng một kiểu chữ ở mọi nơi, kể cả trong thanh kéo và nút bấm */
+i{font-style:italic;font-family:'STIX Two Text',Tinos,'Times New Roman',serif}.keo i,.nut i,.dau i{font-size:1.1em}.th{font-family:Tinos,'Times New Roman',serif;line-height:0}
 :focus-visible{outline:3px solid var(--v);outline-offset:2px}
 .k-p{color:var(--p)}.k-v{color:var(--v)}.k-m{color:var(--m)}.k-n{color:var(--n)}.k-s{color:var(--s)}.k-t{color:var(--t)}.k-e{color:var(--e)}.k-c{color:var(--c)}
 .k-p,.k-v,.k-m,.k-n,.k-s,.k-t,.k-e,.k-c{font-weight:700}
-.ps{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .14em}
+/* trong công thức thì mọi ký hiệu cùng một độ đậm, chỉ khác màu, như trong hình */
+.ct [class^=k-],.tinh [class^=k-]{font-weight:400}
+.ps{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .07em}
 .ps>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em .06em}.ps>span:last-child{padding:.06em .2em 0}
 .can{white-space:nowrap;display:inline-flex;align-items:stretch;vertical-align:middle}.can>span{border-top:1.5px solid currentColor;padding:.08em .15em 0}
 .can::before{content:'√';font-size:1.5em;line-height:1;align-self:center;margin-right:-.04em}
@@ -50,7 +54,8 @@ figcaption b::before{content:'';display:inline-block;width:11px;height:11px;marg
 .keo input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--ink)}
 ol.y{padding-left:1.3em;display:flex;flex-direction:column;gap:14px}
 .ct{border-block:2px solid var(--ink);padding:18px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 36px}
-.ct+.ct{border-top:0}.ct>div:first-child{font-size:30px;line-height:1.5;flex:0 1 auto}.ct ul{list-style:none;padding:0;flex:1 1 300px;font-size:20px;line-height:1.5}
+.ct.nh>div:first-child{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:baseline;gap:12px .3em}.ct.nh>div:first-child>:nth-child(odd){text-align:right}
+.ct+.ct{border-top:0}.ct>div:first-child{font-size:28px;line-height:1.5;flex:0 1 auto}.ct ul{list-style:none;padding:0;flex:1 1 300px;font-size:20px;line-height:1.5}
 .moc{border-block:1px solid var(--mut);padding:18px 0;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .moc p{flex:1 1 320px;font-size:20px;line-height:1.5}
 .mau{border-top:2px solid var(--ink)}.mau>div{border-bottom:1px solid var(--vat);padding:14px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px}
