@@ -1,0 +1,32 @@
+(() => {
+const van = { so: '4.1', chuThich: 'Hai khối cao su cùng đỡ một tấm ván.', khung: [0, 0, 600, 300], p0: { F: 0 },
+  ve(b, p) {
+    const d = p.F * .55, y = 100 + d, q = Math.min(1, p.F / 8), k = (x, l, t) => { const ph = 4 + d * .12; b.hcn(x - 42 - ph, y, 84 + 2 * ph, 240 - y).ten(x, y + 4 + l, x, y + 2, 'n', 4.5, 18, q).chu(x, 276, t, { a: 'giua' }); };
+    b.hcn(90, 240, 420, 12, { c: 'none' }).duong('M90 240h420', { c: 'ink' }); k(190, p.F * .42, 'Cao su mềm'); k(410, p.F * 1.26, 'Cao su cứng'); b.duong('M100 100h400', { c: 'mut', w: 1.4, da: '7 5' }).hcn(110, y - 14, 380, 14, { f: 'vat2' }).ten(355, y - 34 - p.F * .7, 355, y - 16, 'p', 4.5, 18, q).chu(370, y - 56, '*F*', { c: 'p', o: q });
+  },
+  canh: [{ ten: 'Ấn cho tấm ván đi xuống mà vẫn nằm ngang', chu: 'Hai khối ngắn lại bằng nhau. Mũi tên trong mỗi khối là lực mà khối đó đẩy lên tấm ván. Khối cứng khó ngắn lại hơn nên đẩy lên mạnh hơn. Vì vậy phải ấn lệch về phía khối cứng thì tấm ván mới nằm ngang.', buoc: [[2000, { F: 56 }]], keo: { ten: 'Kéo để tăng, giảm lực *F*', k: 'F', min: 0, max: 66, buoc: 1, so: p => `<span>{p:*F* = ${Math.round(p.F)} N}</span>` } }] };
+const cot = { so: '4.2', chuThich: '(a) Cột bê tông có cốt thép, (b) mặt cắt ngang của cột.', khung: [0, 0, 600, 326], p0: {}, ve(b) {
+  b.hcn(90, 266, 170, 12, { c: 'none' }).duong('M90 266h170', { c: 'ink' }).hcn(130, 80, 90, 186, { f: 'vat2' }).duong('M147 80V266M203 80V266', { c: 'ink', w: 5, da: '10 6' }).hcn(112, 66, 126, 14).ten(175, 6, 175, 64, 'p', 4.5, 18).chu(190, 32, '*P* = 800 kN', { c: 'p' }).ktd(80, 266, 62, '600 mm').chu(175, 312, '(a)', { a: 'giua' });
+  b.hcn(350, 106, 170, 136, { f: 'vat2' }); for (const [x, y] of [[376, 132], [494, 132], [376, 216], [494, 216]]) b.tron(x, y, 11, { f: 'mut' }); b.chi(536, 88, 500, 124, 'Thép', { a: 'giua', dx: 6, dy: -8 }).chu(435, 181, 'Bê tông', { a: 'giua' }).chu(435, 312, '(b)', { a: 'giua' }); } };
+const cat = { so: '4.3', chuThich: 'Phần cột bên trên mặt cắt và các lực giữ phần đó.', khung: [0, 0, 600, 280], p0: {}, ve(b) {
+  b.hcn(230, 80, 140, 90, { f: 'vat2' }).duong('M252 80V170M348 80V170', { c: 'ink', w: 6, da: '10 6' }).hcn(208, 66, 184, 14).ten(300, 4, 300, 64, 'p', 4.5, 18).chu(316, 32, '*P* = 800 kN', { c: 'p' }); for (const x of [252, 348]) b.ten(x, 232, x, 173, 'n', 5, 18); for (const x of [272, 286, 300, 314, 328]) b.ten(x, 214, x, 173, 'n', 1.8, 9);
+  b.chu(236, 216, 'Thép: *N*_{st}', { a: 'phai', c: 'n' }).chu(300, 262, 'Bê tông: *N*_{con}', { a: 'giua', c: 'n' }); } };
+const lun = ok => b => { const a = ok ? 26 : 5, c = ok ? 26 : 36; b.hcn(50, 118, 210, 8, { c: 'none' }).duong('M50 118h210', { c: 'ink' }).hcn(80, 24 + a, 50, 94 - a, { f: 'mut' }).hcn(160, 24 + c, 80, 94 - c, { f: 'vat2' }).duong('M56 24h200', { c: 'mut', w: 1.4, da: '7 5' }).chu(105, 148, 'Thép', { a: 'giua' }).chu(200, 148, 'Bê tông', { a: 'giua' }); };
+HK.bai['tr2005-c3-b4'] = { mon: 'tr2005', ten: 'Hai vật liệu cùng chịu lực', phut: 7, khoi: [
+  'Kê một tấm ván lên một khối cao su mềm và một khối cao su cứng to bằng nhau, rồi ấn tấm ván xuống sao cho tấm ván vẫn nằm ngang. Hai khối ngắn lại bằng nhau, nhưng khối cứng chịu nhiều lực hơn.', { hinh: van },
+  { h: 'Cột bê tông có cốt thép' },
+  'Cột bê tông trong nhà thường có các thanh thép nằm bên trong, gọi là cốt thép. Cột ở hình dưới cao 600 mm, chịu lực nén {p:*P* = 800 kN} qua một tấm thép dày đặt trên đầu cột. Tấm thép dày đó không cong.', { hinh: cot },
+  'Phần thép có tổng diện tích 2000 mm², *E* = 200 GPa. Phần bê tông có diện tích 48 000 mm², *E* = 25 GPa. Mỗi phần chịu bao nhiêu lực?',
+  'Cắt ngang cột rồi giữ phần cột bên trên. Trong bài này cả thép và bê tông đều bị nén, nên ta viết {n:*N*_{st}} và {n:*N*_{con}} là độ lớn của lực nén trong cả bốn thanh thép và trong bê tông. Chữ st là thép (steel), con là bê tông (concrete).', { hinh: cat },
+  'Phần cột bên trên đứng yên nên *N*_{st} + *N*_{con} = 800 kN. Có hai số chưa biết mà chỉ có một phương trình, vậy đây là bài toán siêu tĩnh như ở bài trước.',
+  { h: 'Thép và bê tông ngắn lại bằng nhau' },
+  'Tấm thép ở đầu cột không cong nên ép đều xuống cả hai vật liệu. Vì vậy cốt thép và bê tông ngắn lại cùng một đoạn: [[*N*_{st} · *L*|*A*_{st}*E*_{st}]] = [[*N*_{con} · *L*|*A*_{con}*E*_{con}]]. Chiều dài *L* ở hai vế như nhau nên bỏ đi được.',
+  'Tích *AE* gọi là **độ cứng dọc trục**. Mặt cắt càng to, vật liệu càng khó biến dạng thì *AE* càng lớn, và phần đó càng chịu nhiều lực.',
+  { ct: '[[{n:*N*_{st}}|{n:*N*_{con}}]] = [[*A*_{st}*E*_{st}|*A*_{con}*E*_{con}]]', khi: ['*A*_{st}, *E*_{st}: diện tích và mô đun đàn hồi của thép. *A*_{con}, *E*_{con}: của bê tông.', 'Giải cùng với phương trình cân bằng *N*_{st} + *N*_{con} = *P*.', 'Dùng khi hai phần dài bằng nhau, dài ra hoặc ngắn lại bằng nhau, và cả hai vật liệu còn đàn hồi.'] }, { moc: 1 },
+  { h: 'Bài mẫu' }, 'Tính lực và ứng suất trong thép và trong bê tông của cột ở trên.',
+  { mau: [['So độ cứng của hai phần', '[[*N*_{st}|*N*_{con}]] = [[2000 · 200|48 000 · 25]] = [[1|3]]', 'Hai *E* cùng tính bằng GPa nên không cần đổi đơn vị, vì chỉ lấy tỉ số.'], ['Thế vào phương trình cân bằng', '*N*_{st} + 3*N*_{st} = 800, *N*_{st} = 200 kN, *N*_{con} = 600 kN', 'Lực trong bê tông gấp 3 lần lực trong thép.'], ['Ứng suất trong thép', '*σ*_{st} = [[200 000|2000]] = 100 MPa', 'Đây là ứng suất nén.'], ['Ứng suất trong bê tông', '*σ*_{con} = [[600 000|48 000]] = 12.5 MPa', 'Ứng suất trong thép gấp 8 lần, đúng bằng 200/25. Hai phần có cùng *ε* mà *σ* = *Eε*, nên phần nào có *E* lớn thì ứng suất lớn.'], ['Cột ngắn lại bao nhiêu', '[[200 000 · 600|2000 · 200 000]] = 0.3 mm', 'Tính theo bê tông cũng ra 600 000 · 600/(48 000 · 25 000) = 0.3 mm.']] },
+  { h: 'Chỗ dễ nhầm' }, 'Chia lực 800 kN cho thép và bê tông theo cách nào?', { doi: [{ khung: [0, 0, 340, 158], hinh: lun(1), t: 'Chia theo *AE*: thép 200 kN, bê tông 600 kN. Hai phần cùng ngắn lại 0.3 mm.' }, { khung: [0, 0, 340, 158], hinh: lun(0), t: 'Chia theo diện tích: thép 32 kN, bê tông 768 kN. Khi đó thép chỉ ngắn lại 0.048 mm, còn bê tông ngắn lại 0.384 mm, trong khi tấm thép ở đầu cột ép cả hai xuống như nhau.' }] },
+  { h: 'Luyện tập' }, { cau: 'c3-b4' }
+] };
+HK.so.push({ mon: 'tr2005', chuong: 'c3', ct: '[[{n:*N*_{1}}|{n:*N*_{2}}]] = [[*A*_{1}*E*_{1}|*A*_{2}*E*_{2}]]', khi: ['*N*_{1}, *N*_{2}: độ lớn lực dọc trong hai phần. *AE*: độ cứng dọc trục của từng phần.', 'Giải cùng phương trình cân bằng *N*_{1} + *N*_{2} = *P*.', 'Dùng khi hai phần dài bằng nhau, dài ra hoặc ngắn lại bằng nhau, và còn đàn hồi.'] });
+})();
