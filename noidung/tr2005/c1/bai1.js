@@ -7,7 +7,7 @@ const X = x => 70 + x * .65, c1 = HK.c1 = { X, xB: X(400), xC: X(700),
   luc(b, y, F1 = '20 kN', F2 = '30 kN') { b.ten(c1.xB + 1, y - 21, c1.xB + 58, y - 21, 'p', 4.5, 18).chu(c1.xB + 64, y - 20, F1, { c: 'p' }).ten(c1.xC + 1, y, c1.xC + 62, y, 'p', 4.5, 18).chu(c1.xC + 14, y - 14, F2, { c: 'p' }); },
   ten(b, y) { b.chu(X(0) - 32, y + 7, '*A*', { a: 'giua' }).chu(c1.xB, y + 48, '*B*', { a: 'giua' }).chu(c1.xC, y + 48, '*C*', { a: 'giua' }); } };
 const hai = { // thanh thẳng bị kéo hai đầu, cắt ở giữa
-  so: '1.1', chuThich: 'Thanh bị kéo hai đầu (độ dài thêm và khe hở đã phóng to).', khung: [0, 0, 600, 170], p0: { q: 0, k: 0, n: 0, l: 0 },
+  so: '1.1', chuThich: 'Thanh bị kéo hai đầu.', khung: [0, 0, 600, 170], p0: { q: 0, k: 0, n: 0, l: 0 },
   ve(b, p) {
     const y = 96, g = 74 * p.k, a = 122 - 14 * p.q - 22 * p.k, d = 478 + 14 * p.q + 22 * p.k;
     b.hcn(122, y - 24, 356, 48, { f: 'none', c: 'mut', w: 1.4, da: '7 5', o: p.q });

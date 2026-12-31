@@ -1,5 +1,5 @@
 (() => {
-const keo = { so: '3.1', chuThich: 'Bu lông nối hai tấm thép (độ trượt và khe hở đã phóng to).', khung: [0, 0, 600, 250], p0: { q: 0, s: 0, z: 0, g: 0, v: 0 },
+const keo = { so: '3.1', chuThich: 'Bu lông nối hai tấm thép.', khung: [0, 0, 600, 250], p0: { q: 0, s: 0, z: 0, g: 0, v: 0 },
   ve(b, p) {
     const k = 1 + 1.7 * p.z, T = (x, y) => [300 + (x - 300) * k, 125 + (y - 125) * k], h = (x, y, w, c, o) => { const [a, d] = T(x, y); b.hcn(a, d, w * k, c * k, o); }, s = 20 * p.s, g = p.g * 13;
     // tấm trên sang trái, tấm dưới sang phải, thân bu lông tách ở mặt tiếp xúc y = 125

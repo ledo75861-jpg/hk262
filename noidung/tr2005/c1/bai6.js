@@ -1,6 +1,6 @@
 (() => {
 const khoiVe = (b, x, y, w, h, d, o = {}) => b.duong(`M${x} ${y}h${w}L${HK.f(x + w + d)} ${y - h}h${-w}Z`, { f: 'vat', c: 'ink', ...o });
-const xo = { so: '6.1', chuThich: 'Khối cao su bị xô nghiêng (độ lệch đã phóng to).', khung: [0, 0, 600, 250], p0: { d: 0, g: 0 },
+const xo = { so: '6.1', chuThich: 'Khối cao su bị xô nghiêng.', khung: [0, 0, 600, 250], p0: { d: 0, g: 0 },
   ve(b, p) {
     const x = 190, y = 206, w = 200, h = 130, a = Math.atan2(h, p.d) * 180 / Math.PI; b.hcn(150, y, 280, 12, { c: 'none' }).duong(`M150 ${y}h280`, { c: 'ink' }); khoiVe(b, x, y, w, h, p.d); b.duong(`M${x} ${y}v${-h}h${w}v${h}`, { c: 'mut', w: 1.4, da: '7 5' });
     const q = Math.min(1, p.d / 10); b.ten(x + p.d - 78, y - h, x + p.d - 6, y - h, 'p', 4.5, 18, q).chu(x + p.d - 46, y - h - 14, 'Lực đẩy', { a: 'giua', c: 'p', o: q });
