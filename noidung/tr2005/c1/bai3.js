@@ -13,7 +13,7 @@ const keo = { so: '3.1', chuThich: 'Bu lông nối hai tấm thép.', khung: [0,
   canh: [{ ten: 'Kéo hai tấm thép về hai phía', chu: 'Tấm thép trên bị kéo sang trái, tấm thép dưới bị kéo sang phải. Bu lông xuyên qua cả hai tấm, nên nửa trên của bu lông bị đẩy sang trái, nửa dưới bị đẩy sang phải.', buoc: [[1200, { q: 1 }]] },
     { ten: 'Nếu hai nửa của bu lông không dính vào nhau', chu: 'Hai nửa của bu lông sẽ trượt lệch nhau theo hai tấm thép.', buoc: [[1500, { s: 1 }]] },
     { ten: 'Bu lông thật, nhìn gần', chu: 'Bu lông thật là một khối liền. Nửa trên sắp trượt sang trái thì bị nửa dưới kéo lại sang phải. Nửa dưới sắp trượt sang phải thì bị nửa trên kéo lại sang trái. Lực kéo lại đó là {v:lực cắt *V*}.', buoc: [[1500, { z: 1, s: .3 }], [700, { g: 1 }], [700, { v: 1 }]] }] };
-const mat = { so: '3.2', chuThich: '(a) Ứng suất pháp vuông góc với mặt cắt. (b) Ứng suất cắt nằm dọc theo mặt cắt.', khung: [0, 0, 600, 220], p0: {}, ve(b) {
+const mat = { so: '3.2', chuThich: '(a) Ứng suất pháp, (b) ứng suất cắt.', khung: [0, 0, 600, 220], p0: {}, ve(b) {
   const tr = x => { b.hcn(x, 40, 110, 120).duong(`M${x + 110} 40v120`, { c: 'ink', w: 3 }); };
   tr(50); for (let i = 0; i < 6; i++) b.ten(160, 50 + i * 20, 216, 50 + i * 20, 's', 3, 13); b.chu(236, 108, '*σ*', { c: 's' }).chu(130, 200, '(a) Kéo thanh', { a: 'giua' });
   tr(350); for (let i = 0; i < 4; i++) b.ten(468, 44 + i * 30, 468, 68 + i * 30, 't', 3, 12); b.chu(486, 108, '*τ*', { c: 't' }).chu(420, 200, '(b) Cắt ngang thân bu lông', { a: 'giua' }); } };

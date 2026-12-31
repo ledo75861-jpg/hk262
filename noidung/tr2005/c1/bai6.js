@@ -9,7 +9,7 @@ const xo = { so: '6.1', chuThich: 'Khối cao su bị xô nghiêng.', khung: [0,
   },
   canh: [{ ten: 'Đẩy ngang mặt trên', chu: 'Mặt dưới của khối dính chặt vào bàn, mặt trên bị đẩy sang phải. Bốn cạnh của khối gần như không dài ra, nhưng khối không còn vuông vức nữa.', buoc: [[1800, { d: 46 }]] },
     { ten: 'Góc vuông ở chân khối hẹp lại', chu: 'Góc ở chân khối lúc đầu là góc vuông, giờ chỉ còn *θ*′. Phần góc vuông bị mất đi là {e:*γ*}.', buoc: [[800, { g: 1 }]], keo: { ten: 'Kéo để đẩy mặt trên', k: 'd', min: 0, max: 80, buoc: 1, so: p => `<span>{e:*γ* = ${(Math.atan2(p.d, 130)).toFixed(2)} rad}</span>` } }] };
-const hai = { so: '6.2', chuThich: '(a) Biến dạng dài: chiều dài thay đổi. (b) Biến dạng góc: góc vuông thay đổi.', khung: [0, 0, 600, 190], p0: {}, ve(b) {
+const hai = { so: '6.2', chuThich: '(a) Biến dạng dài, (b) biến dạng góc.', khung: [0, 0, 600, 190], p0: {}, ve(b) {
   b.hcn(60, 50, 176, 70).hcn(60, 50, 140, 70, { f: 'none', c: 'mut', w: 1.4, da: '7 5' }).ten(237, 85, 280, 85, 'p', 4, 16).ten(59, 85, 16, 85, 'p', 4, 16).chu(218, 40, '*δ*', { a: 'giua', c: 'e' }).duong('M200 50v-14M236 50v-14', { c: 'mut', w: 1.2 }).chu(148, 172, '(a) *ε*', { a: 'giua', c: 'e' });
   khoiVe(b, 370, 130, 130, 90, 34); b.duong('M370 130v-90h130v90', { c: 'mut', w: 1.4, da: '7 5' }).ten(340, 40, 398, 40, 'p', 4, 16).cung(370, 130, 56, -90, -69, 'e', 3, 10).chu(388, 62, '*γ*', { a: 'giua', c: 'e' }).chu(440, 172, '(b) *γ*', { a: 'giua', c: 'e' }); } };
 HK.bai['tr2005-c1-b6'] = { mon: 'tr2005', ten: 'Biến dạng góc', phut: 6, khoi: [
