@@ -118,11 +118,59 @@ def giai5(q, b):
     if q == 'c5-tuong': A, _, Ma, V, M = dam5(L, [(L, b['P'])], [(0, L, b['w'])]); return [A, Ma, V(L - e), M(e)]
     if q == 'c5-chia': A, B, _, V, M = dam5(b['l'] + b['e'], [(b['a'], b['P']), (b['l'] + b['e'], b['Q'])], goi=(0, b['l'])); return [A, B, M(b['a']), M(b['l'])]
     if q == 'c5-mo': A, _, _, V, M = dam5(L, mo=[(b['a'], b['M'])], goi=(0, L)); return [A, M(b['a'] - e), M(b['a'] + e)]
+def cung9(nut, thanh, giu, P, A):
+    """Giàn giải bằng ma trận độ cứng (web cân bằng nút rồi lấy đạo hàm). Trả về lực dọc kN và độ dời mm."""
+    N = list(nut); n = 2 * len(N); K = [[0] * n for _ in range(n)]; f = [0] * n
+    for t in thanh:
+        (x, y), (u, v) = nut[t[0]], nut[t[1]]; L = math.hypot(u - x, v - y); k = 200 * A / (L * 1e3); g = [(2 * N.index(t[0]), (x - u) / L), (2 * N.index(t[0]) + 1, (y - v) / L), (2 * N.index(t[1]), (u - x) / L), (2 * N.index(t[1]) + 1, (v - y) / L)]
+        for i, a in g:
+            for j, b in g: K[i][j] += k * a * b
+    for c, (a, b) in P.items(): f[2 * N.index(c)] += a; f[2 * N.index(c) + 1] += b
+    for c, tr in giu:
+        i = 2 * N.index(c) + tr; K[i] = [0] * n; K[i][i] = 1; f[i] = 0
+    for i in range(n):  # khử Gauss
+        m = max(range(i, n), key=lambda r: abs(K[r][i])); K[i], K[m], f[i], f[m] = K[m], K[i], f[m], f[i]
+        for r in range(n):
+            if r != i:
+                q = K[r][i] / K[i][i]; K[r] = [a - q * b for a, b in zip(K[r], K[i])]; f[r] -= q * f[i]
+    u = [f[i] / K[i][i] for i in range(n)]; d = {c: (u[2 * i], u[2 * i + 1]) for i, c in enumerate(N)}; luc = {}
+    for t in thanh:
+        (x, y), (p, q) = nut[t[0]], nut[t[1]]; L = math.hypot(p - x, q - y); luc[t] = 200 * A / (L * 1e3) * ((d[t[1]][0] - d[t[0]][0]) * (p - x) + (d[t[1]][1] - d[t[0]][1]) * (q - y)) / L
+    return luc, d
+def tam9(b, F=0, P=None): return cung9({'A': (0, 0), 'B': (2 * b['s'], 0), 'C': (b['s'], b['h']), 'D': (b['s'], 0)}, ['AC', 'CB', 'AD', 'DB', 'CD'], [('A', 0), ('A', 1), ('B', 1)], {'D': (0, -(b['P'] if P is None else P)), 'C': (0, -F)}, b.get('A', 1000))
+def tuong9(b): return cung9({'A': (0, b['h']), 'B': (0, 0), 'C': (b['s'], b['h']), 'D': (b['s'], 0)}, ['AC', 'BC', 'BD', 'CD'], [('A', 0), ('A', 1), ('B', 0), ('B', 1)], {'D': (0, -b['P'])}, b['A'])
+def vong9(M, L, EI, goi=None, n=4000):
+    """Độ hạ (m) và góc xoay của dầm, cộng dồn độ cong hai lần từ đầu trái. goi: vị trí hai gối, không có thì gắn tường ở x = 0."""
+    h = L / n; t = z = 0; Z = [0]; T = [0]
+    for i in range(n): k = M((i + .5) * h) / EI; z += t * h + k * h * h / 2; t += k * h; Z.append(z); T.append(t)
+    c = -(Z[round(goi[1] / h)] / goi[1]) if goi else 0
+    return (lambda x: -(Z[round(x / h)] + c * x)), (lambda x: -(T[round(x / h)] + c))
+def giai9(q, b):
+    # chương 9: giàn giải bằng ma trận độ cứng, dầm giải bằng cộng dồn độ cong; năng lượng lấy từ công của tải
+    if 'l' in b and 's' in b: assert abs(math.hypot(b['s'], b['h']) - b['l']) < 1e-9
+    if q == 'c9-b1':
+        k1, k2 = 200 * b['A1'] / b['L1'], 200 * b['A2'] / b['L2']; N = b['F1'] + b['F2']; e1, e2 = N / k1, b['F2'] / k2; assert max(N / b['A1'], b['F2'] / b['A2']) < .24; U = b['F1'] * e1 / 2 + b['F2'] * (e1 + e2) / 2; return [N, N * e1 / 2, b['F2'] * e2 / 2, U]
+    if q == 'c9-b2': n, _ = tam9(b); return [-n['AC'] * b['h'] / b['l'], n['AC'], n['AD'], n['CD']]
+    if q in ('c9-do1', 'c9-do2', 'c9-b3'):
+        n, d = tam9(b); assert max(map(abs, n.values())) / b['A'] < .24; return [n['AC'], n['AD'], n['AC'] ** 2 / (200 * b['A'] / (b['l'] * 1e3)) / 2, -b['P'] * d['D'][1] / 2, -d['D'][1]]
+    if q in ('c9-b4', 'c9-dinh'):
+        n, d = tam9(b, b['F']); m, _ = tam9(b, b['F'], b['P'] + 1) if q == 'c9-b4' else tam9(b, b['F'] + 1); k = 'D' if q == 'c9-b4' else 'C'; x = -d[k][1]; assert max(map(abs, n.values())) / b['A'] < .24
+        return [n['AC'], n['AD'], m['AC'] - n['AC'], *([] if q == 'c9-b4' else [round(m['CD'] - n['CD'], 9)]), x * b['A'] / 5, x]
+    if q == 'c9-b5': n, d = tam9(b); x = d['B'][0]; assert max(map(abs, n.values())) / b['A'] < .24; return [n['AC'], n['AD'], 1, x * b['A'] / 5, x]
+    if q in ('c9-tuong', 'c9-ao'):
+        n, d = tuong9(b); x = -d['D' if q == 'c9-tuong' else 'C'][1]; assert max(map(abs, n.values())) / b['A'] < .24; return [round(n['BD'], 9), n['BC'], n['AC'], x * b['A'] / 5, x] if q == 'c9-tuong' else [n['BC'], n['AC'], n['BC'] / b['P'], x * b['A'] / 5, x]
+    if q == 'c9-b6':
+        EI = b['I'] * 1e-6 * 200e6; A, _, _, _, M = dam5(b['L'], [(b['a'], b['P'])], goi=(0, b['L'])); y, _ = vong9(M, b['L'], EI, (0, b['L'])); x = y(b['a']); n = 2000; tp = lambda u, v: sum(M(u + (i + .5) * (v - u) / n) ** 2 for i in range(n)) * (v - u) / n; return [EI, A, tp(0, b['a']), tp(b['a'], b['L']), b['P'] * x * 500, x * 1e3]
+    if q == 'c9-chia':
+        EI = b['I'] * 200; L = b['l'] + b['e']; _, _, _, _, M = dam5(L, [(L, b['P'])], goi=(0, b['l'])); y, _ = vong9(M, L, EI, (0, b['l']), 6000); x = y(L); n = 2000; tp = lambda u, v: sum(M(u + (i + .5) * (v - u) / n) ** 2 for i in range(n)) * (v - u) / n; return [EI, -M(b['l']), tp(b['l'], L), tp(0, b['l']), b['P'] * x * 500, x * 1e3]
+    L, EI = b['L'], b['EI']; _, _, Ma, _, M = dam5(L, [(b.get('a', L), b['P'])] if 'P' in b else [], [(0, L, b['w'])] if 'w' in b else [])
+    if 'w' in b: M = lambda x: -b['w'] * (L - x) ** 2 / 2
+    y, t = vong9(M, L, EI); x, g = y(L), t(L); return [-Ma, -L, x * EI, x * 1e3] if q == 'c9-xa' else [x * EI, x * 1e3, g * EI, g]
 gan = lambda a, b, t=.012: abs(a - b) <= max(abs(b) * t, 1e-9)
 for q in D['cau']:
     if q['loai'] == 'buoc':
         for x in q['bo']:
-            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c5': giai5}[q['id'][:2]](q['id'], x['b'])
+            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c5': giai5, 'c9': giai9}[q['id'][:2]](q['id'], x['b'])
             if len(dung) != len(x['buoc']): loi.append((q['id'], 'số bước'))
             for i, (s, d) in enumerate(zip(x['buoc'], dung)):
                 dem += 1
@@ -148,6 +196,12 @@ _c = dam5(6, [(2, 12)], goi=(0, 6)); _r = dam5(6, w=[(0, 6, 2)], goi=(0, 6)); _g
 for ten, a, b in [('Ay', _c[0], 8), ('By', _c[1], 4), ('V3', _c[3](3), -4), ('M3', _c[4](3), 12), ('MC', _c[4](2), 16), ('V1', _c[3](1), 8), ('rải A', _r[0], 6), ('rải M4', _r[4](4), 8), ('rải M3', _r[4](3), 9), ('dồn M3', _d[4](3), 18), ('gộp A', _g[0], 16), ('gộp B', _g[1], 14), ('gộp V2-', _g[3](1.99999), 8), ('gộp V2+', _g[3](2.00001), 2), ('gộp MC', _g[4](2), 24), ('gộp MD', _g[4](2.5), 24.5), ('gộp VD', _g[3](2.5), 0), ('tường A', _n[0], 4), ('tường MA', _n[2], 12), ('tường M0', _n[4](1e-7), -12), ('chìa A', _h[0], 3.5), ('chìa M2', _h[4](2), 7), ('chìa MB', _h[4](4), -10), ('vặn A', _m[0], -2), ('vặn B', _m[1], 2), ('vặn trước', _m[4](1.999999), -4), ('vặn sau', _m[4](2.000001), 8), ('ts1 A', _s1[0], 10), ('ts1', _s1[4](5), 18), ('ts2', _s2[4](3), 18), ('ts3 A', _s3[0], 3), ('ts3 M', _s3[4](2), 6), ('ts3 MB', _s3[4](4), -8), ('bdv A', _v[0], 8), ('bdv CD', _v[3](3), -1), ('bdv DB', _v[3](5), -7), ('bdm A', _k[0], 9), ('bdm B', _k[1], 3), ('bdm 1.5', _k[4](1.5), 6.75), ('bdm C', _k[4](2), 6)]:
     dem += 1
     if abs(a - b) > .002: loi.append(('chương 5', ten, a, b))
+# chương 9: bài giảng
+_t = dict(s=4, h=3, l=5, P=60, A=1000); _n9, _d9 = tam9(_t); _n8, _d8 = tam9(_t, 30); _y, _ = vong9(_c[4], 6, 8000, (0, 6)); _q, _qt = vong9(lambda x: -4 * (3 - x), 3, 8000); _x, _ = vong9(lambda x: -4 * max(0, 2 - x), 3, 8000); _w, _ = vong9(lambda x: -1.5 * (4 - x) ** 2, 4, 8000); _s1 = tam9({**_t, 'P': 48, 'A': 500}); _s2 = tam9({**_t, 'P': 30}, 30)
+for ten, a, b in [('U AB', 50 * .1 / 2, 2.5), ('U BC', 30 * .15 / 2, 2.25), ('U', 20 * .1 / 2 + 30 * .25 / 2, 4.75), ('nhầm', 30 * .15, 4.5), ('N AC', _n9['AC'], -50), ('N AD', _n9['AD'], 40), ('N CD', _n9['CD'], 60), ('nhầm phần đứng', -30 * 5 / 4, -37.5), ('nhầm 22.5', 37.5 * .6, 22.5), ('U AC', 50 * 1.25 / 2, 31.25), ('U AD', 40 * .8 / 2, 16), ('U CD', 60 * .9 / 2, 27), ('U giàn', -60 * _d9['D'][1] / 2, 121.5), ('δD', -_d9['D'][1], 4.05), ('cộng độ giãn', 2 * _n9['AC'] / 40 + 2 * _n9['AD'] / 50 + _n9['CD'] / (200 / 3), 0), ('δB', _d9['B'][0], 1.6), ('δC', -_d9['C'][1], 3.15), ('hai tải AC', _n8['AC'], -75), ('hai tải AD', _n8['AD'], 60), ('hai tải δD', -_d8['D'][1], 5.625), ('dầm δC', _y(2) * 1e3, 5.33), ('dầm U', 12 * _y(2) * 500, 32.0), ('M²', 2 * 8000 * .032, 512), ('gấp 3', 256 * 6 / 512, 3), ('δ đầu', _q(3) * 1e3, 4.5), ('θ đầu', _qt(3), .00225), ('xa B', _x(3) * 1e3, 2.33), ('xa C', _x(2) * 1e3, 1.33), ('phân bố', _w(4) * 1e3, 12),
+    ('ts1 AC', _s1[0]['AC'], -40), ('ts1 AD', _s1[0]['AD'], 32), ('ts1 U AC', 40 ** 2 * 5e3 / (2 * 200 * 500), 40), ('ts1 U AD', 32 ** 2 * 4e3 / 2e5, 20.48), ('ts1 U CD', 48 ** 2 * 3e3 / 2e5, 34.56), ('ts1 U', 80 + 40.96 + 34.56, 155.52), ('ts1 sai', -80 + 40.96 + 34.56, -4.48), ('ts1 δ', -_s1[1]['D'][1], 6.48), ('ts2 AC', _s2[0]['AC'], -50), ('ts2 AD', _s2[0]['AD'], 40), ('ts2 δ', -_s2[1]['D'][1], 3.6), ('ts3', vong9(lambda x: -9 * (2 - x), 2, 6000)[1](2), .003)]:
+    dem += 1
+    if abs(a - b) > max(10 ** -(len(str(b).split('.')[1]) if '.' in str(b) else 3) * .51, 1e-6): loi.append(('chương 9', ten, a, b))
 for ten, a, b in [('σAB', 50000 / 1000, 50), ('σBC', 30000 / 300, 100), ('A20', r2(20), 314), ('4A20', P * 400, 1257), ('A16', r2(16), 201.1), ('τ1', 20000 / r2(16), 99.5), ('τ2', 10000 / r2(16), 49.7), ('σcp', 240 / 1.6, 150), ('A', 50000 / 150, 333.3), ('d', math.sqrt(4 * 50000 / 150 / P), 20.6), ('A22', r2(22), 380.1), ('σ22', 50000 / r2(22), 131.5), ('σ20', 50000 / r2(20), 159.2), ('δ', 6 * 2 / 3, 4), ('γ', 2 / 50, .04), ('θ', P / 2 - .04, 1.531), ('θ độ', math.degrees(P / 2 - .04), 87.7), ('γ độ', math.degrees(.04), 2.29), ('tan', math.tan(.04), .04002), ('ts1', 60000 / 800, 75), ('ts2 A', r2(18), 254.5), ('ts2', 20000 / r2(18), 78.6), ('ts3 A', 70000 / 150, 466.7), ('ts3 d', math.sqrt(4 * 70000 / 150 / P), 24.4), ('ts3 22', 70000 / r2(22), 184), ('đứt mảnh', 80000 / 200, 400),
     ('biểu đồ AB', 45 - 20, 25), ('nhầm dấu', 45 + 20, 65), ('ε nhầm', 4 / 1, 4), ('dài 5 lần', 1000 * (1 + 4), 5000), ('2.29 rad', math.degrees(2.29), 131),
     # chương 2
