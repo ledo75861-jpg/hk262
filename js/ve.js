@@ -34,13 +34,13 @@ HK.But = But; HK.f = f;
 // chữ trong bài: *x* nghiêng, x_{..} chỉ số dưới, {n:..} tô màu đại lượng, [[tử|mẫu]] phân số, #{..} căn, **đậm**
 /* khoảng trắng không xuống dòng: số đi liền đơn vị, phép tính ngắn nằm trọn một dòng, phép tính dài chỉ xuống dòng trước dấu bằng */
 const NB = '\u00a0', dinh = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/(\d) (?=(?:mm²|mm|MPa|GPa|kN|N|m|rad|lần)(?![\p{L}\d]))/gu, '$1' + NB)
-  .replace(/(?:\[\[.+?\]\]|[^ ])+(?: [=·+−<>≈≥≤×:/] (?:\[\[.+?\]\]|[^ ])+)+/g, c => c.replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, a, b) => a.length > b.length ? a : b).replace(/_|\{[pvmnste]:|[*{}#]/g, '').length <= 24 ? c.replace(/ /g, NB) : c.replace(/ (?![=<>≈≥≤] )/g, NB));
+  .replace(/(?:\[\[.+?\]\]|[^ ])+(?: [=·+−<>≈≥≤×:/] (?:\[\[.+?\]\]|[^ ])+)+/g, c => c.replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, a, b) => a.length > b.length ? a : b).replace(/_|\{[pvmnstec]:|[*{}#]/g, '').length <= 24 ? c.replace(/ /g, NB) : c.replace(/ (?![=<>≈≥≤] )/g, NB));
 HK.md = s => dinh(String(s))
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
   .replace(/\*([^*]+)\*(?:_\{([^}]+)\})?/g, (_, a, b) => `<i>${a}${b ? `<sub>${b}</sub>` : ''}</i>`)
   .replace(/\[\[(.+?)\|(.+?)\]\]/g, '<span class="ps"><span>$1</span><span>$2</span></span>')
   .replace(/#\{([^}]*)\}/g, '<span class="can"><span>$1</span></span>')
-  .replace(/\{([pvmnste]):([^}]*)\}/g, '<span class="k-$1">$2</span>');
+  .replace(/\{([pvmnstec]):([^}]*)\}/g, '<span class="k-$1">$2</span>');
 /* nhiều phép tính cách nhau bằng dấu phẩy: tách ra để trên điện thoại mỗi phép một dòng */
 HK.tach = s => s.split(/, (?=[^,]*? [=<>≈≥≤] )/);
 HK.phep = (s, cuoi = '') => HK.tach(s).map((x, i, a) => `<span class="pt">${HK.md(x)}${i < a.length - 1 ? '<span class="phay">,</span>' : cuoi}</span>`).join('');
