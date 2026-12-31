@@ -1,5 +1,5 @@
 (() => {
-const thang = { so: '4.1', chuThich: 'Mức làm thép hỏng, mức cho phép và mặt cắt thanh cần có khi lực dọc là 50 kN.', khung: [0, 0, 600, 300], p0: { fs: 1, a: 0, c: 0 },
+const thang = { so: '4.1', chuThich: 'Mức cho phép và đường kính cần có khi lực dọc là 50 kN.', khung: [0, 0, 600, 300], p0: { fs: 1, a: 0, c: 0 },
   ve(b, p) {
     const y0 = 262, k = .9, yh = y0 - 240 * k, al = 240 / p.fs, ya = y0 - al * k, A = 50000 / al, r = Math.sqrt(A / Math.PI) * 4.1;
     b.hcn(96, yh, 60, 240 * k, { f: 'mt', c: 'none', o: p.a }).hcn(96, ya, 60, al * k, { f: 'st', c: 'none', o: p.a }).hcn(96, yh, 60, 240 * k, { f: 'none' });

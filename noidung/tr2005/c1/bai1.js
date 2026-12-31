@@ -22,7 +22,7 @@ const hai = { // thanh thẳng bị kéo hai đầu, cắt ở giữa
     { ten: 'Nếu cắt rời thanh ở giữa', chu: 'Mỗi phần của thanh chỉ còn một lực {p:*F*} kéo ra ngoài, nên hai phần của thanh rời xa nhau.', buoc: [[1500, { k: 1.25, l: 1 }]] },
     { ten: 'Thanh thật giữ hai phần lại', chu: 'Thanh thật là một khối liền. Tại chỗ cắt, mỗi phần của thanh bị phần kia kéo lại, ngược với chiều nó sắp rời đi. Lực kéo lại đó là {n:lực dọc *N*}.', buoc: [[900, { k: 1 }], [800, { n: 1 }]] }]
 };
-const de = { so: '1.2', chuThich: 'Thanh bậc *ABC*. Lực ở *B* vẽ lệch lên cho dễ thấy, thật ra nằm đúng trục thanh.', khung: [0, 0, 600, 200], p0: {}, ve(b) { b.tuong(70, 30, 122); c1.thanh(b, 76); c1.luc(b, 76); c1.ten(b, 76); b.kt(X(0), c1.xB, 166, '400 mm', { g: 46 }).kt(c1.xB, c1.xC, 166, '300 mm', { g: 46 }); } };
+const de = { so: '1.2', chuThich: 'Thanh bậc *ABC* và hai lực kéo.', khung: [0, 0, 600, 200], p0: {}, ve(b) { b.tuong(70, 30, 122); c1.thanh(b, 76); c1.luc(b, 76); c1.ten(b, 76); b.kt(X(0), c1.xB, 166, '400 mm', { g: 46 }).kt(c1.xB, c1.xC, 166, '300 mm', { g: 46 }); } };
 const N = x => x < 400 ? 50 : 30;
 const quet = { so: '1.3', chuThich: 'Phần thanh được giữ lại và biểu đồ lực dọc *N*.', khung: [0, 0, 600, 300], p0: { x: 690 },
   ve(b, p) {
