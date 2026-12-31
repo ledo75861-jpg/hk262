@@ -40,9 +40,20 @@ Tải trọng kết hợp (8) và ổn định cột (13) chờ slide mới quy�
 4. **Công thức dạng chữ:** giống slide, kèm điều kiện để dùng được.
 5. **Một bài mẫu** giải trọn tới đáp số.
 6. **Chỗ dễ nhầm:** cách đúng và cách nhầm thành hai hình cùng kích thước, cạnh nhau, đánh dấu chỗ lệch.
-7. **Chứng minh dài:** để cuối bài, bấm mới mở.
+7. **Chứng minh dài:** để gần cuối bài, bấm mới mở.
+8. **Một câu luyện tập** của đúng bài đó ở cuối bài, dùng bộ số khác với trang luyện tập.
 
 Mỗi chương có một sổ công thức: công thức dạng chữ, nghĩa từng ký hiệu, dùng khi nào. Không có phần thẻ.
+
+## Cách làm một chương
+
+1. Lập dàn ý.
+2. Soạn bài giảng và luyện tập.
+3. Giải lại mọi đáp số bằng cách khác.
+4. Xem từng bước của từng hình ở cỡ laptop và cỡ điện thoại.
+5. Nhờ một Claude khác chưa biết gì về bài đọc thử, rồi sửa.
+
+Kiểu bài giống chương trước thì làm luôn. Kiểu mới (ứng suất trên mặt cắt, vòng tròn Mohr, năng lượng) thì dừng hỏi trước khi làm.
 
 ## Cách mở bài
 
@@ -67,6 +78,8 @@ Các chi tiết vẽ khác nhau trong hình (gối cố định, gối di độn
 2. **Hình riêng** cho hiện tượng đó, không dùng chung hình của đại lượng trước.
 3. **Định nghĩa:** một câu nói nó là gì ("lực kéo ngược chiều trượt gọi là lực cắt"). Câu "cho biết... mạnh tới đâu" chỉ nói công dụng, chưa phải định nghĩa. Đại lượng vẽ được thì có hình vẽ chính nó. Hai đại lượng đi thành cặp thì vẽ hai hình cùng kiểu, chỉ khác đúng đại lượng đang nói.
 4. **Khi nào nó lớn, khi nào nó nhỏ:** một câu.
+
+Định nghĩa nằm ở phần chữ hiện sẵn trên trang, không chỉ nằm trong lời của bước. Lời của bước chỉ tả hiện tượng.
 
 Có từ hai đại lượng trở lên thì:
 
@@ -93,6 +106,7 @@ Soát lại trước khi xong bài: liệt kê mọi thuật ngữ và ký hiệ
 - Giải thích ngắn gọn, vừa đủ để hiểu hiện tượng. Không đi vào nguyên tử hay cấu tạo vật liệu.
 - Mỗi khái niệm chỉ định nghĩa một lần. Lời của hình đã nói thì đoạn chữ dưới hình không nói lại.
 - Mỗi bài dài cỡ các bài của chương 1 của TR2005. Câu nào bỏ đi mà vẫn hiểu thì bỏ.
+- Rút gọn thì vẫn giữ điều kiện dùng của công thức.
 - Đọc từ trên xuống như đọc sách. Thứ gì chưa giải thích thì chưa nhắc tới, ký hiệu nào cũng nói nghĩa trước khi dùng.
 - Con số, phép nhân, khẳng định nào cũng kèm lý do. Lý do dừng ở mức đủ để chọn đúng công thức và thế đúng số.
 - Đừng liệt kê số đã tính rồi rút ra quy luật. Nói đại lượng nào tỉ lệ với đại lượng nào và vì sao, rồi mới tới phép nhân.
@@ -178,6 +192,7 @@ Thứ tự luyện trong một chương:
 
 Quy tắc soạn câu:
 
+- Chương nào cũng có câu cần tự tìm lực trước (cân bằng nút, lấy mô men, cắt vật), rồi mới tính ứng suất hay biến dạng.
 - Đáp số tính bằng script, rồi được giải lại độc lập khi chưa xem đáp án. Loại câu có đáp án không chắc chắn.
 - Bộ số khác được tạo sẵn và kiểm từng bộ, lời giải dùng đúng số của bộ đó.
 - Chọn số sao cho mỗi cách làm sai hay gặp ra một đáp số riêng, không trùng nhau và không trùng đáp số đúng. Nhờ vậy nhìn con số là biết nhầm ở đâu.

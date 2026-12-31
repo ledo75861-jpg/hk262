@@ -16,7 +16,7 @@ HK.viSao = (b, s, v) => {
 };
 const dau = (q, loai) => `<div class="loai">${LOAI[loai || q.loai]}</div>${q.ten ? `<h3>${md(q.ten)}</h3>` : ''}`;
 /* phép thế số rồi tới kết quả; phép thế số chỉ có đúng con số kết quả thì ghi một lần */
-const kq = (s, b) => { const t = s.the(b), r = HK.soViet(s.dap(b)), i = t.lastIndexOf(' = '), d = `<strong>${r}${s.dv ? '\u00a0' + s.dv : ''}</strong>`; return i > 0 && t.slice(i + 3) === r ? md(t.slice(0, i)) + ' = ' + d : md(t) + ' = ' + d; };
+const kq = (s, b) => { const t = s.the(b), r = HK.soViet(s.dap(b)), i = t.lastIndexOf(' = '), d = `<strong>${r}${s.dv ? '\u00a0' + s.dv : ''}</strong>`; return HK.phep(i > 0 && t.slice(i + 3) === r ? t.slice(0, i) : t, ' =\u00a0' + d); };
 function tungBuoc(q, el, bo, san) {
   let i = Math.min(san, q.buoc.length - 1), lan = 0, saiLan = false; const b = q.bo[bo], xong = [];
   const ve = (bao = '', nhap = '') => {
@@ -32,14 +32,16 @@ function tungBuoc(q, el, bo, san) {
     if (Number.isNaN(v)) return ve('<div class="bao">Bạn nhập một con số nhé, ví dụ 12.5</div>', raw.replace(/"/g, ''));
     if (gan(v, s.dap(b))) { if (!lan) HK.dung(q.id, i); i++; lan = 0; ve(); if (i >= q.buoc.length) HK.ghiCau(q.id, !saiLan); else el.querySelector('input').focus(); return; }
     lan++; saiLan = true; HK.sai(q.id, i);
-    ve(`<div class="bao x" role="alert"><div class="dau2">Dừng ở bước ${i + 1}</div><div>${md(HK.viSao(b, s, v))}</div><div class="tinh">${md(s.ct)}</div>${lan > 1 ? `<div>Thế số: ${md(s.the(b))}</div>` : ''}<div>Bạn sửa rồi làm tiếp từ bước này.</div></div>`, raw); el.querySelector('input').select(); el.querySelector('.bao')?.scrollIntoView({ block: 'nearest' });
+    ve(`<div class="bao x" role="alert"><div class="dau2">Dừng ở bước ${i + 1}</div><div>${md(HK.viSao(b, s, v))}</div><div class="tinh">${HK.phep(s.ct)}</div>${lan > 1 ? `<div>Thế số: ${md(s.the(b))}</div>` : ''}<div>Bạn sửa rồi làm tiếp từ bước này.</div></div>`, raw); el.querySelector('input').select(); el.querySelector('.bao')?.scrollIntoView({ block: 'nearest' });
   };
   el.onclick = e => { if (e.target.closest('[data-moi]')) tungBuoc(q, el, (bo + 1) % q.bo.length, 0); };
   ve();
 }
+/* phương án là hình: { t: tên ngắn, moTa: lời tả cho trình đọc màn hình, khung, ve(but) } */
+const svgPa = a => { const b = new HK.But(); a.ve(b); return `<svg class="hinh" aria-hidden="true" viewBox="${a.khung.join(' ')}">${b.s}</svg>`; };
 function chon(q, el) {
   let c = -1; const ve = () => {
-    el.innerHTML = dau(q) + `<p>${md(q.hoi)}</p><div data-h></div><div class="pa">${q.pa.map((a, j) => `<button type="button" data-j="${j}" class="${c === j ? (a.dung ? 'd' : 'x') : ''}" aria-pressed="${c === j}">${md(a.t)}</button>`).join('')}</div>` + (c < 0 ? '' : `<div class="bao ${q.pa[c].dung ? 'd' : 'x'}" role="status"><div class="dau2">${q.pa[c].dung ? 'Đúng rồi' : 'Chưa đúng, bạn chọn lại nhé'}</div><div>${md(q.pa[c].vi)}</div></div>`);
+    el.innerHTML = dau(q) + `<p>${md(q.hoi)}</p><div data-h></div><div class="pa${q.pa[0].ve ? ' bd' : ''}">${q.pa.map((a, j) => `<button type="button" data-j="${j}" class="${c === j ? (a.dung ? 'd' : 'x') : ''}" aria-pressed="${c === j}"${a.ve ? ` aria-label="${a.t}: ${a.moTa}"` : ''}>${md(a.t)}${a.ve ? svgPa(a) : ''}</button>`).join('')}</div>` + (c < 0 ? '' : `<div class="bao ${q.pa[c].dung ? 'd' : 'x'}" role="status"><div class="dau2">${q.pa[c].dung ? 'Đúng rồi' : 'Chưa đúng, bạn chọn lại nhé'}</div><div>${md(q.pa[c].vi)}</div></div>`);
     if (q.hinh) el.querySelector('[data-h]').replaceWith(HK.hinh(q.hinh()));
   }; let dau1 = true;
   el.onclick = e => { const b = e.target.closest('[data-j]'); if (!b) return; c = +b.dataset.j; const d = !!q.pa[c].dung; if (d) { HK.ghiCau(q.id, dau1); if (dau1) HK.dung(q.id, 0); } else { dau1 = false; HK.sai(q.id, 0); } ve(); };

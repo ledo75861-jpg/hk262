@@ -3,7 +3,19 @@ import json, math, re, subprocess, sys
 D = json.loads(subprocess.check_output(['node', 'kiem/xuat.mjs'])); loi = []; dem = 0
 CO = [16, 18, 20, 22, 25, 28, 32]
 def r2(d): return math.pi * (d / 2) ** 2
+GOC = {'c1-b3': 'c1-doi', 'c1-b4': 'c1-dk', 'c1-b5': 'c1-day', 'c1-b6': 'c1-goc', 'c2-b3': 'c2-du', 'c2-b4': 'c2-cp', 'c2-b5': 'c2-poat', 'c2-b6': 'c2-dem'}  # câu cuối bài cùng dạng, khác bộ số
 def giai(q, b):
+    q = GOC.get(q, q)
+    if q == 'c1-b1': R = b['F1'] + b['F2']; return [R - b['F1'], R]  # đi từ tường ra
+    if q == 'c1-b2': return [b['F'], r2(b['d']), b['F'] / (math.pi * (b['d'] / 2e3) ** 2) / 1e3]
+    if q == 'c1-den':
+        # tam giác lực đóng kín, dùng định lý sin: mỗi lực tỉ lệ với sin của góc giữa hai lực kia
+        a, c = math.radians(b['a']), math.radians(b['c']); ab = b['W'] * math.sin(math.pi / 2 + c) / math.sin(math.pi - a - c); bc = b['W'] * math.sin(math.pi / 2 + a) / math.sin(math.pi - a - c)
+        assert abs(ab * math.cos(a) - bc * math.cos(c)) < 1e-9 * ab and abs(ab * math.sin(a) + bc * math.sin(c) - b['W']) < 1e-9 * ab
+        return [bc / ab, ab, bc, ab / r2(b['d1']), bc / r2(b['d2'])]
+    if q == 'c1-chot':
+        # tìm phản lực ở khớp A bằng mô men quanh C, rồi cộng lực theo phương đứng
+        A = b['P'] * (b['L'] - b['c']) / b['c']; T = A + b['P']; return [T, T * 1e3 / r2(b['D']), T / 2, T * 1e3 / (2 * r2(b['d']))]
     if q in ('c1-do1', 'c1-do2', 'c1-thanh'):
         # cân bằng cả thanh trước: tường kéo lại R; đi từ tường ra, qua B thì bớt lực F1
         R = b['F1'] + b['F2']; nab = R; nbc = R - b['F1']; return [nbc, nab, nab / (b['A1'] * 1e-6) * 1e3 / 1e6, nbc / (b['A2'] * 1e-6) * 1e3 / 1e6]
@@ -16,6 +28,9 @@ def giai(q, b):
         g = b['h'] / (b['L'] * 1000); dl = g * b['c'] * 1000; return [dl, dl / (b['l'] * 1000)]
     if q == 'c1-goc': g = math.atan(b['s'] / b['h']); return [g, math.pi / 2 - g]
 def giai2(q, b):
+    q = GOC.get(q, q)
+    if q == 'c2-b1': s = b['F'] * 1e3 / b['A']; return [s, b['F'] * b['Y'] / s, b['F'] * b['U'] / s]  # lực và ứng suất tăng cùng số lần
+    if q == 'c2-b2': k = b['E'] * 1e3 * b['A'] / b['L']; d = b['F'] * 1e3 / k; assert b['F'] * 1e3 / b['A'] < b['Y']; return [k * d / b['A'], d / b['L'], d]
     # chương 2: giải bằng đường khác với web (năng lượng, độ cứng lò xo, đơn vị SI, dò dần)
     if q in ('c2-do1', 'c2-do2', 'c2-thanh'):
         # mỗi đoạn như một lò xo k = EA/L; độ giãn cả thanh kiểm bằng công của hai lực ngoài
@@ -62,11 +77,15 @@ for q in D['cau']:
         if sum(a['d'] for a in q['pa']) != 1: loi.append((q['id'], 'số phương án đúng khác 1'))
 ch = [q for q in D['cau'] if q['loai'] == 'chon']; dai = [q['id'] for q in ch if max(q['pa'], key=lambda a: len(a['t']))['d']]
 if len(dai) > len(ch) / 2: loi.append(('phương án đúng dài nhất ở', dai))
+# câu cuối bài không trùng bộ số với câu khác cùng dạng
+bo = {q['id']: [json.dumps(x['b'], sort_keys=True) for x in q['bo']] for q in D['cau'] if q['loai'] == 'buoc'}; tat = [x for v in bo.values() for x in v]; dem += len(tat); loi += [('trùng bộ số', x) for x in set(tat) if tat.count(x) > 1]
+if D['thieuCuoi']: loi.append(('bài chưa có câu luyện tập ở cuối', D['thieuCuoi']))
 if D['hinhLoi']: loi.append(('hình lỗi', D['hinhLoi']))
 if D['thieu']: loi.append(('thiếu', D['thieu']))
 # số trong bài mẫu và phần dễ nhầm
 P = math.pi
 for ten, a, b in [('σAB', 50000 / 1000, 50), ('σBC', 30000 / 300, 100), ('A20', r2(20), 314), ('4A20', P * 400, 1257), ('A16', r2(16), 201.1), ('τ1', 20000 / r2(16), 99.5), ('τ2', 10000 / r2(16), 49.7), ('σcp', 240 / 1.6, 150), ('A', 50000 / 150, 333.3), ('d', math.sqrt(4 * 50000 / 150 / P), 20.6), ('A22', r2(22), 380.1), ('σ22', 50000 / r2(22), 131.5), ('σ20', 50000 / r2(20), 159.2), ('δ', 6 * 2 / 3, 4), ('γ', 2 / 50, .04), ('θ', P / 2 - .04, 1.531), ('θ độ', math.degrees(P / 2 - .04), 87.7), ('γ độ', math.degrees(.04), 2.29), ('tan', math.tan(.04), .04002), ('ts1', 60000 / 800, 75), ('ts2 A', r2(18), 254.5), ('ts2', 20000 / r2(18), 78.6), ('ts3 A', 70000 / 150, 466.7), ('ts3 d', math.sqrt(4 * 70000 / 150 / P), 24.4), ('ts3 22', 70000 / r2(22), 184), ('đứt mảnh', 80000 / 200, 400),
+    ('biểu đồ AB', 45 - 20, 25), ('nhầm dấu', 45 + 20, 65), ('ε nhầm', 4 / 1, 4), ('dài 5 lần', 1000 * (1 + 4), 5000), ('2.29 rad', math.degrees(2.29), 131),
     # chương 2
     ('chảy lần', 240 / (30000 / 300), 2.4), ('chảy B', 240 * 300 / 30000 * 20, 48), ('chảy C', 240 * 300 / 1000, 72), ('chảy AB', (48000 + 72000) / 1000, 120), ('δAB', 50e3 * 400 / (200e3 * 1000), .10), ('δBC', 30e3 * 300 / (200e3 * 300), .15), ('δ', 50e3 * 400 / 2e8 + 30e3 * 300 / 6e7, .25), ('nhầm GPa', 300 * 1.5, 450), ('εe', 240 / 2e5, .0012), ('εp', .01 - 240 / 2e5, .0088), ('dư', 300 * .01 - 240 * 300 / 2e5, 2.64),
     ('thép cp', 240 / 2, 120), ('gang cp', 180 / 2, 90), ('240/1.6', 240 / 1.6, 150), ('400/1.6', 400 / 1.6, 250), ('lat', .3 * 100 / 2e5, .00015), ('Δd', .3 * 100 / 2e5 * 20, .003), ('Δd nhầm', .3 * 100 / 2e5 * 300, .045), ('đệm τ', .6 * 2 / 50, .024), ('đệm F', .6e6 * .02 * .002 / .05, 480), ('G', 200 / 2.6, 76.9), ('γ', 100 / 76900, .0013), ('γ nhầm', 100 / 2e5, .0005), ('E/G', 2 * 1.3, 2.6),

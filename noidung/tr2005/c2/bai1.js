@@ -18,7 +18,7 @@ const c2 = HK.c2 = { noi,
 const tha = { so: '1.1', chuThich: 'Kéo rồi thả một thanh thép.', khung: [0, 0, 600, 180], p0: { q: 0, d: 0, h: 0 },
   ve(b, p) {
     const y = 76, a = 130 - p.d / 2, z = 470 + p.d / 2; c2.than(b, a, z, y, 48); b.duong(`M130 34v84M470 34v84`, { c: 'mut', w: 1.4, da: '6 5' }); c2.keo2(b, a, z, y, 62 * p.q, Math.min(1, p.q * 3));
-    b.chu(300, 25, 'Vạch đứt: chiều dài lúc đầu', { a: 'giua', c: 'mut' }); if (p.h > .01) { b.hcn(a, y - 24, 130 - a, 48, { f: 'et', o: p.h }).hcn(470, y - 24, z - 470, 48, { f: 'et', o: p.h }); b.chu(300, 158, 'Hai đoạn dài thêm này không mất đi', { a: 'giua', c: 'e', o: p.h }).ten(138, 134, 122, 105, 'mut', 1.4, 9, p.h).ten(462, 134, 478, 105, 'mut', 1.4, 9, p.h); }
+    b.chu(300, 25, 'Nét đứt: chiều dài lúc đầu', { a: 'giua', c: 'mut' }); if (p.h > .01) { b.hcn(a, y - 24, 130 - a, 48, { f: 'et', o: p.h }).hcn(470, y - 24, z - 470, 48, { f: 'et', o: p.h }); b.chu(300, 158, 'Hai đoạn dài thêm này không mất đi', { a: 'giua', c: 'e', o: p.h }).ten(138, 134, 122, 105, 'mut', 1.4, 9, p.h).ten(462, 134, 478, 105, 'mut', 1.4, 9, p.h); }
   },
   canh: [{ ten: 'Kéo nhẹ', chu: 'Hai lực {p:*F*} nhỏ kéo hai đầu thanh, thanh dài ra một chút.', buoc: [[1300, { q: .5, d: 18 }]] }, { ten: 'Thả ra', chu: 'Hai đầu thanh lùi về đúng vạch cũ.', buoc: [[1100, { q: 0, d: 0 }]] },
     { ten: 'Kéo mạnh', chu: 'Hai lực {p:*F*} lớn hơn nhiều, thanh dài ra nhiều hơn.', buoc: [[1900, { q: 1, d: 76 }]] }, { ten: 'Thả ra lần nữa', chu: 'Thanh co lại một chút rồi dừng, hai đầu thanh vẫn nằm ngoài vạch cũ.', buoc: [[1100, { q: 0, d: 58 }], [600, { h: 1 }]] }] };
@@ -27,14 +27,14 @@ const keoDut = { so: '1.2', chuThich: 'Thanh mẫu bị kéo tới đứt và bi
     const x0 = 78, y0 = 318, k = .5, s = p.s, r = Math.min(4, s), hi = (a, z) => Math.min(1, Math.max(0, (s - a) / (z - a))), dai = c2.noi([0, 8, 24, 60, 82], r), a = 190 - dai / 2, z = 410 + dai / 2, th = Math.max(0, r - 3) * .5, ho = 40 * hi(4, 4.3);
     c2.than(b, a, z, 34, 38, th, ho); c2.keo2(b, a - ho / 2, z + ho / 2, 34, (c2.sig(r) * .11 + (s > 0 ? 10 : 0)) * (1 - hi(4, 4.3)), Math.min(1, s * 4)); if (r > 3.3) b.chi(330, 82, 306, 48, 'Chỗ thắt', { o: hi(3.3, 3.7) * (1 - hi(4, 4.2)), dx: 4, dy: 9 });
     c2.truc(b, x0, y0, 556, 92);
-    if (r > 1) b.duong(`M${x0} ${y0 - 120}H520`, { c: 'mut', w: 1.4, da: '7 5', o: hi(1, 1.4) }).chu(400, y0 - 94, '*σ*_{Y} = 240 MPa', { a: 'giua', c: 's', o: hi(1, 1.4) });
-    if (r > 2.7) b.duong(`M${x0} ${y0 - 200}H520`, { c: 'mut', w: 1.4, da: '7 5', o: hi(2.7, 3) }).chu(200, y0 - 208, '*σ*_{u} = 400 MPa', { a: 'giua', c: 's', o: hi(2.7, 3) });
+    if (r > 1) b.duong(`M${x0} ${y0 - 120}H520`, { c: 'mut', w: 1.4, da: '7 5', o: hi(1, 1.4) }).chu(400, y0 - 94, '240 MPa', { a: 'giua', c: 's', o: hi(1, 1.4) });
+    if (r > 2.7) b.duong(`M${x0} ${y0 - 200}H520`, { c: 'mut', w: 1.4, da: '7 5', o: hi(2.7, 3) }).chu(200, y0 - 208, '400 MPa', { a: 'giua', c: 's', o: hi(2.7, 3) });
     if (s > 0) b.duong(c2.thep(x0, y0, k, r), { c: 'ink', w: 3.5 }).tron(x0 + c2.px(r), y0 - c2.sig(r) * k, 6, { f: 'ink' });
     if (s > 4) b.chu(x0 + 424, y0 - 138, 'Đứt', { a: 'phai', o: hi(4, 4.3) });
   },
   canh: [{ ten: 'Đoạn đầu là đường thẳng', chu: 'Ứng suất tăng gấp mấy lần thì biến dạng dài tăng gấp bấy nhiêu lần. Thả ra lúc này thì thanh về như cũ.', buoc: [[1700, { s: 1 }]] },
-    { ten: 'Thép chảy', chu: 'Biểu đồ nằm ngang: ứng suất đứng yên ở 240 MPa mà thanh vẫn dài ra. Mức ứng suất làm thép bắt đầu chảy gọi là {s:giới hạn chảy *σ*_{Y}}.', buoc: [[2000, { s: 2 }]] },
-    { ten: 'Biểu đồ lên tới đỉnh', chu: 'Muốn thanh dài thêm nữa thì cần kéo mạnh hơn. Ứng suất lớn nhất mà thép chịu được, ở đỉnh biểu đồ, gọi là {s:giới hạn bền *σ*_{u}}.', buoc: [[2400, { s: 3 }]] },
+    { ten: 'Thép chảy', chu: 'Biểu đồ nằm ngang: ứng suất đứng yên ở 240 MPa mà thanh vẫn dài ra.', buoc: [[2000, { s: 2 }]] },
+    { ten: 'Biểu đồ lên tới đỉnh', chu: 'Muốn thanh dài thêm nữa thì cần kéo mạnh hơn. Biểu đồ lên cao nhất ở 400 MPa.', buoc: [[2400, { s: 3 }]] },
     { ten: 'Thanh thắt lại rồi đứt', chu: 'Một chỗ trên thanh thắt nhỏ lại nên cần ít lực hơn để kéo tiếp. Lực giảm nên *σ* giảm, biểu đồ đi xuống.', buoc: [[2200, { s: 4 }], [600, { s: 4.3 }]], keo: { ten: 'Kéo để đi dọc biểu đồ', k: 's', min: 0, max: 4.3, buoc: .1, so: p => `<span>{s:*σ* = ${Math.round(c2.sig(Math.min(4, p.s)))} MPa}</span><span>{e:*ε* = ${c2.eps(p.s).toFixed(4)}}</span>` } }] };
 const abc = { so: '1.3', chuThich: 'Thanh bậc *ABC* và ứng suất pháp đã tính ở chương 1.', khung: [0, 0, 600, 200], p0: {}, ve(b) { c2.abc(b); } };
 const oDay = dut => b => { b.duong('M70 20v70M270 20v70', { c: 'mut', w: 1.4, da: '6 5' }); c2.than(b, dut ? 64 : 58, dut ? 276 : 282, 55, 36, 0, dut ? 26 : 0); const e = dut ? 13 : 0; if (!dut) c2.keo2(b, 58, 282, 55, 30, 1, ''); else b.ten(48, 55, 20, 55, 'p', 4.5, 18).ten(292, 55, 320, 55, 'p', 4.5, 18); b.chu(170, 116, dut ? 'Đứt ngay' : 'Dài ra, vẫn liền', { a: 'giua', c: dut ? 'p' : 'ink' }); };
@@ -45,10 +45,13 @@ HK.bai['tr2005-c2-b1'] = { mon: 'tr2005', ten: 'Kéo thanh thép tới đứt', 
   { h: 'Kéo một thanh mẫu cho tới khi đứt' },
   'Muốn biết thép chảy và đứt ở mức ứng suất nào, người ta kẹp một thanh mẫu vào máy rồi kéo chậm cho tới khi đứt. Máy ghi lại {s:ứng suất pháp *σ*} và {e:biến dạng dài *ε*} đã học ở chương 1, trong đó *σ* tính theo diện tích lúc chưa kéo.',
   'Mỗi cặp số *ε* và *σ* vẽ thành một điểm, các điểm nối lại thành **biểu đồ ứng suất - biến dạng**. Hình dưới là của loại thép dùng trong các bài mẫu.', { hinh: keoDut },
+  'Mức ứng suất làm vật liệu bắt đầu chảy gọi là {s:giới hạn chảy *σ*_{Y}}. Loại thép này có *σ*_{Y} = 240 MPa.',
+  'Ứng suất lớn nhất mà vật liệu chịu được, ở đỉnh biểu đồ, gọi là {s:giới hạn bền *σ*_{u}}. Loại thép này có *σ*_{u} = 400 MPa.',
   { ct: '{s:*σ*} < {s:*σ*_{Y}}', khi: ['Khi đó thanh chỉ biến dạng đàn hồi.', '*σ*_{Y} và *σ*_{u} tra trong bảng vật liệu, tính bằng MPa.'] }, { moc: 1 },
   { h: 'Bài mẫu' }, 'Thanh bậc *ABC* của chương 1 làm bằng loại thép ở trên. Hai lực {p:20 kN} và {p:30 kN} được tăng dần lên cùng một số lần. Đoạn nào chảy trước, và lúc đó hai lực bằng bao nhiêu?', { hinh: abc },
   { mau: [['Tìm đoạn chảy trước', '*σ*_{BC} = 100 MPa > *σ*_{AB} = 50 MPa', 'Hai lực tăng cùng số lần thì ứng suất ở hai đoạn cũng tăng cùng số lần đó. Đoạn *BC* đang có ứng suất lớn hơn nên tới giới hạn chảy trước.'], ['Tính số lần cần tăng', '[[*σ*_{Y}|*σ*_{BC}]] = [[240|100]] = 2.4 lần', 'Ứng suất trong đoạn *BC* cần đi từ 100 MPa lên 240 MPa.'], ['Hai lực lúc đoạn *BC* bắt đầu chảy', '2.4 · 20 = 48 kN, 2.4 · 30 = 72 kN', 'Lực ở *B* là 48 kN, lực ở *C* là 72 kN.'], ['Xem lại đoạn *AB*', '*σ*_{AB} = 2.4 · 50 = 120 MPa', 'Nhỏ hơn 240 MPa, nên đoạn *AB* vẫn chỉ biến dạng đàn hồi.']] },
-  { h: 'Chỗ dễ nhầm' }, 'Ứng suất vừa tới giới hạn chảy 240 MPa thì thanh thép ra sao?', { doi: [{ khung: [0, 0, 340, 126], hinh: oDay(0), t: 'Thanh dài hẳn ra nhưng chưa đứt. Ứng suất tới 400 MPa thì thanh mới thắt lại rồi đứt.' }, { khung: [0, 0, 340, 126], hinh: oDay(1), t: 'Tưởng chảy là đứt. Người thiết kế tránh để thép chảy vì thanh dài hẳn ra thì máy móc bị lệch, không phải vì thanh đứt.' }] }
+  { h: 'Chỗ dễ nhầm' }, 'Ứng suất vừa tới giới hạn chảy 240 MPa thì thanh thép ra sao?', { doi: [{ khung: [0, 0, 340, 126], hinh: oDay(0), t: 'Thanh dài hẳn ra nhưng chưa đứt. Ứng suất tới 400 MPa thì thanh mới thắt lại rồi đứt.' }, { khung: [0, 0, 340, 126], hinh: oDay(1), t: 'Tưởng chảy là đứt. Người thiết kế tránh để thép chảy vì thanh dài hẳn ra thì máy móc bị lệch, không phải vì thanh đứt.' }] },
+  { h: 'Luyện tập' }, { cau: 'c2-b1' }
 ] };
 HK.so.push({ mon: 'tr2005', chuong: 'c2', ct: '*σ* < *σ*_{Y}', khi: ['*σ*_{Y}: giới hạn chảy, mức ứng suất làm vật liệu bắt đầu dài hẳn ra (MPa).', '*σ*_{u}: giới hạn bền, ứng suất lớn nhất vật liệu chịu được trước khi đứt (MPa).', 'Dùng để kiểm xem thanh còn đàn hồi không, trước khi dùng định luật Hooke.'] });
 })();

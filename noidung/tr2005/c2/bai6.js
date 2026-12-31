@@ -20,11 +20,12 @@ HK.bai['tr2005-c2-b6'] = { mon: 'tr2005', ten: 'Định luật Hooke khi bị c�
   'Khi vật liệu còn đàn hồi, *τ* chia cho *γ* luôn ra cùng một số. Số đó gọi là **mô đun trượt** *G* của vật liệu. Vật liệu càng khó bị xô nghiêng thì *G* càng lớn.', { hinh: doc },
   '*E* dùng khi vật dài ra hay ngắn lại, *G* dùng khi vật bị xô nghiêng.',
   { ct: '{t:*τ*} = *G*{e:*γ*}', khi: ['{e:*γ*} tính bằng radian.', 'Chỉ dùng khi vật liệu còn đàn hồi.'] },
-  { ct: '*G* = [[*E*|2(1 + *ν*)]]', khi: ['Dùng khi đề cho *E* và *ν* mà cần *G*.'] }, { moc: 1 },
+  { ct: '*G* = [[*E*|2(1 + *ν*)]]', khi: ['Dùng khi đề cho *E* và *ν* mà cần *G*.', 'Dùng cho vật liệu có tính chất như nhau theo mọi hướng như thép, nhôm. Không dùng cho gỗ.'] }, { moc: 1 },
   { h: 'Bài mẫu' }, 'Miếng đệm cao su cao 50 mm, dán giữa hai tấm thép, diện tích mặt dán 20 000 mm². Cao su có *G* = 0.6 MPa. Cần kéo tấm thép trên bằng lực *F* bao nhiêu để tấm này lệch 2 mm?', { hinh: dem },
   { mau: [['Biến dạng góc của miếng đệm', '*γ* = [[2|50]] = 0.04 rad', 'Góc nhỏ nên lấy đoạn lệch chia cho chiều cao, như ở chương 1.'], ['Ứng suất cắt', '*τ* = 0.6 · 0.04 = 0.024 MPa', 'Định luật Hooke khi bị cắt, *τ* = *Gγ*.'], ['Lực kéo tấm thép', '*F* = *V* = 0.024 · 20 000 = 480 N', 'Cắt ngang miếng đệm thì lực cắt *V* lớn đúng bằng *F*, và mặt cắt có diện tích bằng mặt dán. Từ *τ* = *V*/*A* suy ra *V* = *τA*.']] },
-  { h: 'Chỗ dễ nhầm' }, 'Bu lông thép có *E* = 200 GPa, *ν* = 0.3, chịu ứng suất cắt 100 MPa. Biến dạng góc là bao nhiêu?', { doi: [{ khung: [0, 16, 340, 130], hinh: ng(1), t: '*G* = 200/(2 · 1.3) = 76.9 GPa, nên *γ* = 100/76 900 = 0.0013 rad.' }, { khung: [0, 16, 340, 130], hinh: ng(0), t: 'Lấy *E* thay cho *G*: 100/200 000 = 0.0005 rad. Kết quả nhỏ đi 2.6 lần.' }] }
+  { h: 'Chỗ dễ nhầm' }, 'Bu lông thép có *E* = 200 GPa, *ν* = 0.3, chịu ứng suất cắt 100 MPa. Biến dạng góc là bao nhiêu?', { doi: [{ khung: [0, 16, 340, 130], hinh: ng(1), t: '*G* = 200/(2 · 1.3) = 76.9 GPa, nên *γ* = 100/76 900 = 0.0013 rad.' }, { khung: [0, 16, 340, 130], hinh: ng(0), t: 'Lấy *E* thay cho *G*: 100/200 000 = 0.0005 rad. Kết quả nhỏ đi 2.6 lần.' }] },
+  { h: 'Luyện tập' }, { cau: 'c2-b6' }
 ] };
 HK.so.push({ mon: 'tr2005', chuong: 'c2', ct: '{t:*τ*} = *G*{e:*γ*}', khi: ['*τ*: ứng suất cắt (MPa). *G*: mô đun trượt (MPa). *γ*: biến dạng góc (rad).', 'Dùng khi vật liệu còn đàn hồi.'] },
-  { mon: 'tr2005', chuong: 'c2', ct: '*G* = [[*E*|2(1 + *ν*)]]', khi: ['*E*: mô đun đàn hồi. *ν*: hệ số Poisson.', 'Dùng khi đề cho *E* và *ν* mà cần *G*.'] });
+  { mon: 'tr2005', chuong: 'c2', ct: '*G* = [[*E*|2(1 + *ν*)]]', khi: ['*E*: mô đun đàn hồi. *ν*: hệ số Poisson.', 'Dùng khi đề cho *E* và *ν* mà cần *G*.', 'Dùng cho vật liệu có tính chất như nhau theo mọi hướng như thép, nhôm. Không dùng cho gỗ.'] });
 })();

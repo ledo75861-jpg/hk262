@@ -38,16 +38,17 @@ HK.bai['tr2005-c1-b1'] = { mon: 'tr2005', ten: 'Lực bên trong vật', phut: 6
   'Kéo hai đầu một thanh thép, thanh dài ra một chút nhưng không đứt.', { hinh: hai },
   '{n:Lực dọc *N*} nằm bên trong thanh, do phần này của thanh kéo phần kia, nên thuộc loại **nội lực**. Hai lực {p:*F*} do bên ngoài kéo vào thanh, nên gọi là **ngoại lực**. Kéo thanh càng mạnh thì lực dọc càng lớn.',
   { h: 'Muốn biết lực dọc thì cắt thanh' },
-  'Khi thanh còn nguyên thì không thấy được lực dọc, vì lực đó nằm bên trong. Vì vậy ta tưởng tượng cắt thanh tại chỗ cần tính, rồi chỉ giữ lại một phần.',
-  'Phần thanh được giữ lại vẫn đứng yên, nên các lực tác dụng lên phần đó cộng lại bằng 0. Biết các lực bên ngoài là tính ra được {n:*N*}.',
+  'Khi thanh còn nguyên thì không thấy được lực dọc, vì lực đó nằm bên trong. Vì vậy ta tưởng tượng cắt thanh tại chỗ cần tính, rồi chỉ giữ lại một phần. Chỗ cắt đó gọi là **mặt cắt**.',
+  'Phần thanh được giữ lại vẫn đứng yên, nên các lực kéo phần đó sang trái và sang phải bằng nhau. Biết các lực bên ngoài là tính ra được {n:*N*}.',
   { h: 'Thanh dùng trong cả chương' },
   'Thanh bậc *ABC* gắn chặt vào tường ở đầu *A*, đoạn *AB* to, đoạn *BC* nhỏ. Hai lực cùng kéo thanh sang phải: {p:20 kN} đặt ở *B* và {p:30 kN} đặt ở *C*.', { hinh: de }, { moc: 1 },
   { h: 'Lực dọc ở từng chỗ trên thanh' },
-  'Ta giữ lại phần thanh bên phải mặt cắt, vì mọi lực bên ngoài lên phần này đều đã biết. Phần bên trái còn dính với tường, mà lực của tường thì chưa biết.', { hinh: quet },
+  'Ta giữ lại phần thanh bên phải mặt cắt, vì mọi lực bên ngoài lên phần này đều đã biết. Phần bên trái còn dính với tường, mà lực của tường thì chưa biết. **Biểu đồ lực dọc** ở dưới thanh cho biết *N* tại từng chỗ: trục ngang là vị trí mặt cắt, chiều cao là {n:*N*}.', { hinh: quet },
   { ct: '{n:*N*} = tổng lực kéo phần giữ lại ra xa mặt cắt', khi: ['Lực bên ngoài kéo phần giữ lại ra xa mặt cắt thì lấy dấu cộng, đẩy phần đó về phía mặt cắt thì lấy dấu trừ.', '*N* dương: thanh bị kéo tại chỗ đó. *N* âm: thanh bị nén tại chỗ đó.'] },
   { h: 'Bài mẫu' }, 'Tính lực dọc trong đoạn *BC* và trong đoạn *AB* của thanh ở trên.',
   { mau: [['Cắt trong đoạn *BC*, giữ phần thanh bên phải mặt cắt', '{n:*N*_{BC}} = 30 kN'.replace('*N*_{BC}', '*N*_{BC}'), 'Phần này chỉ có một lực bên ngoài là 30 kN ở *C*, kéo nó ra xa mặt cắt.'], ['Cắt trong đoạn *AB*, giữ phần thanh bên phải mặt cắt', '*N*_{AB} = 20 + 30 = 50 kN', 'Phần này có cả lực ở *B* và lực ở *C*. Hai lực cùng kéo nó ra xa mặt cắt nên cộng lại.']] },
-  { h: 'Chỗ dễ nhầm' }, { doi: [{ khung: [-34, 0, 380, 116], hinh: nho(1), t: 'Cắt trong đoạn *AB* thì phần bên phải có cả hai lực, nên *N*_{AB} = 50 kN.' }, { khung: [-34, 0, 380, 116], hinh: nho(0), t: 'Thấy lực 20 kN đặt ở *B* thì lấy *N*_{AB} = 20 kN. Sai vì lực 30 kN ở *C* cũng truyền qua đoạn *AB* để về tới tường.' }] }
+  { h: 'Chỗ dễ nhầm' }, { doi: [{ khung: [-34, 0, 380, 116], hinh: nho(1), t: 'Cắt trong đoạn *AB* thì phần bên phải có cả hai lực, nên *N*_{AB} = 50 kN.' }, { khung: [-34, 0, 380, 116], hinh: nho(0), t: 'Thấy lực 20 kN đặt ở *B* thì lấy *N*_{AB} = 20 kN. Sai vì lực 30 kN ở *C* cũng truyền qua đoạn *AB* để về tới tường.' }] },
+  { h: 'Luyện tập' }, { cau: 'c1-b1' }
 ] };
 HK.so.push({ mon: 'tr2005', chuong: 'c1', ct: '{n:*N*} = tổng lực kéo phần giữ lại ra xa mặt cắt', khi: ['*N*: lực dọc tại mặt cắt, dương khi thanh bị kéo, âm khi thanh bị nén.', 'Dùng khi mọi lực nằm dọc theo trục thanh.'] });
 })();
