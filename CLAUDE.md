@@ -162,7 +162,7 @@ Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt c
 - Hình mở thẳng ở đầu bước 1, chỉ có một hình trên trang. Không xếp các bước thành nhiều hình tĩnh từ trên xuống, vì vừa khó hình dung vừa rối mắt. Bấm nút mới chạy, không tự chạy khi cuộn tới.
 - Cả bài dùng một vật duy nhất, đi qua từng cảnh. Vật không đổi hình dạng, vị trí hay màu một cách đột ngột giữa hai cảnh.
 - Chia thành bước. Mỗi bước chạy xong thì dừng để người đọc đọc lời, bấm mới sang bước sau. Chỉ hiện lời của bước đang xem.
-- Hàng điều khiển giống trình phát video: thanh tiến độ chia đoạn theo bước, có số và bấm được, rồi bốn nút icon: đặt lại, lùi một bước, chạy hoặc tạm dừng, tới một bước. Nút icon có tên khi rê chuột và cho trình đọc màn hình. Hình chỉ có một bước thì bỏ số và hai nút lùi, tới.
+- Hàng điều khiển giống trình phát video: thanh tiến độ chia đoạn theo bước, có số và bấm được, rồi bốn nút icon: đặt lại, lùi một bước, chạy hoặc tạm dừng, tới một bước. Nút icon chỉ để bấm: không hiện chữ khi rê chuột (không dùng `title`), tên nút để trong `aria-label` cho trình đọc màn hình. Hình chỉ có một bước thì bỏ số và hai nút lùi, tới.
 - Hàng điều khiển đứng yên một chỗ khi đổi bước, dù lời của các bước dài ngắn khác nhau.
 - Thứ tự từ trên xuống: hình, tên tình huống, lời giải thích, thanh kéo, hàng điều khiển. Tên tình huống không đặt trên hình, vì người đọc nhìn hình trước rồi mới đọc.
 - Màu của vật đi theo đại lượng đang nói (dầm đậm dần theo độ cong), tắt màu ở cảnh không nói tới nó.
