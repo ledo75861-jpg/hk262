@@ -118,11 +118,43 @@ def giai5(q, b):
     if q == 'c5-tuong': A, _, Ma, V, M = dam5(L, [(L, b['P'])], [(0, L, b['w'])]); return [A, Ma, V(L - e), M(e)]
     if q == 'c5-chia': A, B, _, V, M = dam5(b['l'] + b['e'], [(b['a'], b['P']), (b['l'] + b['e'], b['Q'])], goi=(0, b['l'])); return [A, B, M(b['a']), M(b['l'])]
     if q == 'c5-mo': A, _, _, V, M = dam5(L, mo=[(b['a'], b['M'])], goi=(0, L)); return [A, M(b['a'] - e), M(b['a'] + e)]
+def cat6(mieng, M=0, n=6000):
+    """Chia mặt cắt thành n lát mỏng rồi cộng dồn: trọng tâm, I, ứng suất hai mép. mieng: hàm bề rộng theo chiều cao, H"""
+    be, H = mieng; h = H / n; ys = [(i + .5) * h for i in range(n)]; dA = [be(y) * h for y in ys]; g = sum(y * a for y, a in zip(ys, dA)) / sum(dA); I = sum((y - g) ** 2 * a for y, a in zip(ys, dA))
+    return g, I, M * 1e6 * g / I, M * 1e6 * (H - g) / I, ys, dA
+def truot6(mieng, V, y0):
+    """Lực trượt trên mỗi mm tại mức y0: lấy hai mặt cắt cách nhau 1 mm, cộng lực pháp chênh nhau trên phần nằm phía dưới y0"""
+    g, I, _, _, ys, dA = cat6(mieng); dM = V * 1e3 * 1; return abs(sum(dM * (y - g) / I * a for y, a in zip(ys, dA) if y < y0))
+def cn6(b, h): return (lambda y: b), h
+def T6(b): return (lambda y: b['w'] if y < b['h'] else b['B']), b['h'] + b['t']
+def giai6(q, b):
+    e = 1e-6; L = b.get('L'); dd = lambda M: max(abs(M(L * i / 2000 + 1e-7)) for i in range(2000))
+    def dam():
+        if q in ('c6-tuong', 'c6-b8'): return dam5(L, [(L, b['P'])])
+        if q in ('c6-rai', 'c6-chon'): return dam5(L, w=[(0, L, b['w'])], goi=(0, L))
+        return dam5(L, [(b.get('a', (L or 0) / 2), b['P'])], goi=(0, L))
+    if q == 'c6-b1': y = abs(b['a'] - b['h'] / 2); return [y, b['s'] - (b['a'] / (b['h'] / 2)) * b['s']]  # giảm đều từ mép vào trục trung hòa
+    if q == 'c6-b2': d, n = cat6(cn6(b['b'], b['h']))[1], cat6(cn6(b['h'], b['b']))[1]; return [d / 1e6, n / 1e6, d / n]
+    if q in ('c6-do1', 'c6-b3', 'c6-tuong', 'c6-rai', 'c6-b5'):
+        A, B, _, V, M = dam(); m = dd(M); Vm = max(abs(V(e)), abs(V(L - e))); s = cn6(b['b'], b['h']); g, I, du, tr, _, _ = cat6(s, m); t = truot6(s, Vm, b['h'] / 2) / b['b']
+        return {'c6-do1': [A, m, I / 1e6, du], 'c6-b3': [A, m, I / 1e6, du], 'c6-tuong': [m, I / 1e6, tr, t], 'c6-rai': [m, I / 1e6, du, t], 'c6-b5': [Vm, t]}[q]
+    if q in ('c6-do2', 'c6-b4'): g, I, du, tr, _, _ = cat6(T6(b), b['M']); return [g, I / 1e6, du, tr]
+    if q == 'c6-chuT': A, _, _, _, M = dam(); m = dd(M); g, I, du, _, _, _ = cat6(T6(b), m); return [A, m, g, I / 1e6, du]
+    if q == 'c6-hop': _, _, _, _, M = dam(); m = dd(M); _, I, du, _, _, _ = cat6(((lambda y: b['B'] if y < b['t'] or y > b['H'] - b['t'] else 2 * b['t']), b['H']), m); return [m, I / 1e6, du]
+    if q == 'c6-b6': s = T6(b); g, I, *_ = cat6(s); qq = truot6(s, b['V'], b['h']); return [qq * I / b['V'] / 1e6, qq / b['w'], max(truot6(s, b['V'], b['h'] * i / 40) for i in range(20, 41)) / b['w']]  # dò τ lớn nhất trong bụng
+    if q in ('c6-b7', 'c6-dinh'):
+        V = b.get('V') or max(dam()[:2]); s = T6(b); qq = truot6(s, V, b['h']); I = cat6(s)[1]; Q = qq * I / (V * 1e3); sd = next(x / 50 for x in range(1, 10 ** 6) if qq * x / 50 >= b['F'] * 1e3)  # nới dần khoảng cách đinh
+        return [Q / 1e3, qq, sd] if q == 'c6-b7' else [V, Q / 1e3, qq, sd]
+    if q in ('c6-b8', 'c6-chon'):
+        _, _, _, V, M = dam(); m = dd(M); us = lambda x: m * 1e6 * (b['k'] * x / 2) / (x * (b['k'] * x) ** 3 / 12); x = next(i / 100 for i in range(100, 10 ** 6) if us(i / 100) <= b['s'])  # tăng dần bề rộng tới khi đủ bền
+        c = next(i for i in range(10, 5000, 10) if us(i) <= b['s']); t = truot6(cn6(c, b['k'] * c), abs(V(e)), b['k'] * c / 2) / c; assert t <= b['ta'], (q, b, t); return [m, m * 1e3 / b['s'], x, t]
+    if q == 'c6-tai':
+        P = 1000.; g, I, du, _, _, _ = cat6(cn6(b['b'], b['h']), dam5(L, [(L / 2, P)], goi=(0, L))[4](L / 2)); P *= b['s'] / du; return [I / g / 1e3, P / 2 * L / 2, P]  # thử một tải rồi nhân theo tỉ lệ
 gan = lambda a, b, t=.012: abs(a - b) <= max(abs(b) * t, 1e-9)
 for q in D['cau']:
     if q['loai'] == 'buoc':
         for x in q['bo']:
-            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c5': giai5}[q['id'][:2]](q['id'], x['b'])
+            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c5': giai5, 'c6': giai6}[q['id'][:2]](q['id'], x['b'])
             if len(dung) != len(x['buoc']): loi.append((q['id'], 'số bước'))
             for i, (s, d) in enumerate(zip(x['buoc'], dung)):
                 dem += 1
@@ -148,6 +180,13 @@ _c = dam5(6, [(2, 12)], goi=(0, 6)); _r = dam5(6, w=[(0, 6, 2)], goi=(0, 6)); _g
 for ten, a, b in [('Ay', _c[0], 8), ('By', _c[1], 4), ('V3', _c[3](3), -4), ('M3', _c[4](3), 12), ('MC', _c[4](2), 16), ('V1', _c[3](1), 8), ('rải A', _r[0], 6), ('rải M4', _r[4](4), 8), ('rải M3', _r[4](3), 9), ('dồn M3', _d[4](3), 18), ('gộp A', _g[0], 16), ('gộp B', _g[1], 14), ('gộp V2-', _g[3](1.99999), 8), ('gộp V2+', _g[3](2.00001), 2), ('gộp MC', _g[4](2), 24), ('gộp MD', _g[4](2.5), 24.5), ('gộp VD', _g[3](2.5), 0), ('tường A', _n[0], 4), ('tường MA', _n[2], 12), ('tường M0', _n[4](1e-7), -12), ('chìa A', _h[0], 3.5), ('chìa M2', _h[4](2), 7), ('chìa MB', _h[4](4), -10), ('vặn A', _m[0], -2), ('vặn B', _m[1], 2), ('vặn trước', _m[4](1.999999), -4), ('vặn sau', _m[4](2.000001), 8), ('ts1 A', _s1[0], 10), ('ts1', _s1[4](5), 18), ('ts2', _s2[4](3), 18), ('ts3 A', _s3[0], 3), ('ts3 M', _s3[4](2), 6), ('ts3 MB', _s3[4](4), -8), ('bdv A', _v[0], 8), ('bdv CD', _v[3](3), -1), ('bdv DB', _v[3](5), -7), ('bdm A', _k[0], 9), ('bdm B', _k[1], 3), ('bdm 1.5', _k[4](1.5), 6.75), ('bdm C', _k[4](2), 6)]:
     dem += 1
     if abs(a - b) > .002: loi.append(('chương 5', ten, a, b))
+# chương 6: bài giảng, cộng từng lát mỏng
+_T = {'B': 150, 't': 30, 'w': 30, 'h': 150}; _a = cat6(cn6(60, 200), 16); _b = cat6(T6(_T), 16); _x = cat6(cn6(200, 60)); _t = {'B': 100, 't': 20, 'w': 20, 'h': 100}; _y = cat6(T6(_t)); _z = cat6(cn6(40, 120), 8)
+for ten, a, b in [('I đứng', _a[1] / 1e6, 40), ('I nằm', _x[1] / 1e6, 3.6), ('lần', _a[1] / _x[1], 11.1), ('σ C', _a[2], 40), ('K', _a[2] * 70 / 100, 28), ('K nhầm', 40 * 30 / 100, 12), ('ȳ', _b[0], 120), ('I T', _b[1] / 1e6, 27), ('cánh', (150 * 30 ** 3 / 12 + 4500 * 45 ** 2) / 1e6, 9.45), ('bụng', (30 * 150 ** 3 / 12 + 4500 * 45 ** 2) / 1e6, 17.55), ('σ dưới', _b[2], 71.1), ('σ trên', _b[3], 35.6), ('nhầm 90', 16e6 * 90 / _b[1], 53.3),
+    ('τ cn', truot6(cn6(60, 200), 8, 100) / 60, 1), ('V/A', 8000 / 12000, .67), ('q', truot6(T6(_T), 8, 150), 60), ('τ nối', truot6(T6(_T), 8, 150) / 30, 2), ('τ cánh', truot6(T6(_T), 8, 150) / 150, .4), ('τ tth', truot6(T6(_T), 8, 120) / 30, 2.13), ('s', 3000 / truot6(T6(_T), 8, 150), 50), ('S 60x200', _a[1] / 100 / 1e3, 400), ('S 100x120', cat6(cn6(100, 120))[1] / 60 / 1e3, 240), ('S nằm', _x[1] / 30 / 1e3, 120),
+    ('b', next(i / 100 for i in range(1, 99999) if 16e6 * (i / 100) / (i / 100 * (i / 50) ** 3 / 12) <= 10), 133.9), ('140', cat6(cn6(140, 280), 16)[2], 8.75), ('130', cat6(cn6(130, 260), 16)[2], 10.9), ('τ 140', truot6(cn6(140, 280), 8, 140) / 140, .31), ('ts1', _z[2], 83.3), ('ts1 I', _z[1] / 1e6, 5.76), ('ts2 y', _y[0], 80), ('ts2', _y[1] / 1e6, 5.33), ('ts2 thiếu', (100 * 20 ** 3 + 20 * 100 ** 3) / 12e6, 1.73), ('ts3', truot6(T6(_t), 4, 100) / 20, 2.25)]:
+    dem += 1
+    if abs(a - b) > 10 ** -(len(str(b).split('.')[1]) if '.' in str(b) else 0) * .51: loi.append(('chương 6', ten, a, b))
 for ten, a, b in [('σAB', 50000 / 1000, 50), ('σBC', 30000 / 300, 100), ('A20', r2(20), 314), ('4A20', P * 400, 1257), ('A16', r2(16), 201.1), ('τ1', 20000 / r2(16), 99.5), ('τ2', 10000 / r2(16), 49.7), ('σcp', 240 / 1.6, 150), ('A', 50000 / 150, 333.3), ('d', math.sqrt(4 * 50000 / 150 / P), 20.6), ('A22', r2(22), 380.1), ('σ22', 50000 / r2(22), 131.5), ('σ20', 50000 / r2(20), 159.2), ('δ', 6 * 2 / 3, 4), ('γ', 2 / 50, .04), ('θ', P / 2 - .04, 1.531), ('θ độ', math.degrees(P / 2 - .04), 87.7), ('γ độ', math.degrees(.04), 2.29), ('tan', math.tan(.04), .04002), ('ts1', 60000 / 800, 75), ('ts2 A', r2(18), 254.5), ('ts2', 20000 / r2(18), 78.6), ('ts3 A', 70000 / 150, 466.7), ('ts3 d', math.sqrt(4 * 70000 / 150 / P), 24.4), ('ts3 22', 70000 / r2(22), 184), ('đứt mảnh', 80000 / 200, 400),
     ('biểu đồ AB', 45 - 20, 25), ('nhầm dấu', 45 + 20, 65), ('ε nhầm', 4 / 1, 4), ('dài 5 lần', 1000 * (1 + 4), 5000), ('2.29 rad', math.degrees(2.29), 131),
     # chương 2
