@@ -70,7 +70,7 @@ HK.hinh = h => {
   const tai = (n, t) => { let q = { ...(n ? cuoi[n - 1] : h.p0) }; for (const [d, dich, deu] of canh[n].buoc) { const u = Math.min(1, t / d), e = deu ? u : em(u), r = { ...q }; for (const k in dich) r[k] = q[k] + (dich[k] - q[k]) * e; if (u < 1) return r; q = r; t -= d; } return q; };
   /* giá trị dài nhất của thanh kéo, giữ sẵn chỗ cho nó để thanh kéo không co giãn khi con số đổi độ dài */
   const dai1 = (k, p0) => { let m = ''; const tran = x => md(x).replace(/<[^>]+>/g, '').length; cuoi.forEach(c => { for (let a = 0; a <= 60; a++) { const x = k.so({ ...p0, ...c, [k.k]: k.min + (k.max - k.min) * a / 60 }); if (tran(x) > tran(m)) m = x; } }); return m; };
-  const nut = (viec, ten, them = '') => `<button type="button" class="nut icon${them}" data-v="${viec}" aria-label="${ten}" title="${ten}">${BT[viec]}</button>`;
+  const nut = (viec, ten, them = '') => `<button type="button" class="nut icon${them}" data-v="${viec}" aria-label="${ten}">${BT[viec]}</button>`;
   el.innerHTML = svg(h, p) + chuThich
     + `<div class="loi" aria-live="polite">${canh.map(s => `<div><h3>${md(s.ten)}</h3><p>${md(s.chu)}</p>${s.keo ? `<div class="keo"><label><span>${md(s.keo.ten)}</span><input type="range" min="${s.keo.min}" max="${s.keo.max}" step="any"></label><output aria-live="off"><span class="cho" aria-hidden="true">${md(dai1(s.keo, h.p0))}</span><span class="gt"></span></output></div>` : ''}</div>`).join('')}</div>`
     + `<div class="may"><div class="doan">${canh.map((s, j) => `<button type="button" data-b="${j}" aria-label="${nhieu ? `Bước ${j + 1}: ` : 'Chạy lại: '}${s.ten.replace(/[*{}]/g, '')}">${nhieu ? j + 1 : ''}<span><i></i></span></button>`).join('')}</div><div class="phim">${nut('lai', 'Đặt lại từ đầu')}${nhieu ? nut('lui', 'Quay lại bước trước') : ''}${nut('chay', 'Chạy', ' chinh')}${nhieu ? nut('toi', 'Chuyển tới bước sau') : ''}</div></div>`;
@@ -80,7 +80,7 @@ HK.hinh = h => {
     loi.forEach((x, j) => { x.inert = j !== i; x.className = j === i ? 'hien' : ''; });
     doan.forEach((x, j) => { x.setAttribute('aria-current', j === i ? 'step' : 'false'); x.style.setProperty('--t', j < i ? 1 : j > i ? 0 : t / dai[i]); });
     const ten = chay ? 'Tạm dừng' : t < dai[i] ? 'Chạy' : i < N - 1 ? `Chạy tiếp bước ${i + 2}` : 'Chạy lại từ đầu';
-    if (nChay.title !== ten) { nChay.title = ten; nChay.setAttribute('aria-label', ten); nChay.innerHTML = BT[chay ? 'dung' : 'chay']; }
+    if (nChay.getAttribute('aria-label') !== ten) { nChay.setAttribute('aria-label', ten); nChay.innerHTML = BT[chay ? 'dung' : 'chay']; }
     if (nhieu) { phim('lui').disabled = i === 0; phim('toi').disabled = i === N - 1; } phim('lai').disabled = i === 0 && t === 0 && !chay;
   };
   const ngung = () => { cancelAnimationFrame(raf); chay = false; };
