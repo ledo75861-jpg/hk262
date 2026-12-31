@@ -1,0 +1,25 @@
+(() => {
+const { truc, dam, rai } = HK.c5, { hinhDang, than, nghieng, goi2 } = HK.c8, f = HK.f, X = truc(6);
+const D = { L: 6, w: [[0, 6, 4]] }, s = hinhDang(D), TEN = { 0: '*A*', 6: '*B*' };
+const gap = { so: '4.1', chuThich: 'Dầm đặt trên hai gối chịu tải rải đều.', khung: [0, 0, 600, 232], p0: { q: 0, c: 0 }, ve(b, p) {
+  const y = 96, k = 54 / 67.5 * p.q, Y = than(b, s.v, 6, { X, y, k }); goi2(b, X, 6, y + 8); if (p.q > .05) rai(b, 60, 540, 62, 36 * p.q); const d = -s.th(0) * k * 6 / 480;
+  if (p.c > .01) { nghieng(b, 60, y, d, { l: 120, lui: .35, o: p.c }); b.duong(`M540 ${y}H424`, { c: 'mut', w: 1.6, da: '7 5', o: p.c }).duong(`M${f(540 + 40)} ${f(y - 40 * d)}L424 ${f(y + 116 * d)}`, { c: 'e', w: 3, o: p.c }).duong(`M244 ${f(Y(3))}H356`, { c: 'e', w: 3, o: p.c }).chu(300, Y(3) + 40, 'Nằm ngang', { a: 'giua', c: 'e', o: p.c }).chu(130, 186, 'Nghiêng', { a: 'giua', c: 'e', o: p.c }).chu(470, 186, 'Nghiêng', { a: 'giua', c: 'e', o: p.c }); }
+}, canh: [{ ten: 'Tải tăng dần', chu: 'Hai đầu dầm nằm yên trên gối. Phần giữa dầm hạ xuống nhiều nhất.', buoc: [[2200, { q: 1 }]], keo: { ten: 'Kéo để tăng, giảm tải', k: 'q', min: 0, max: 1, buoc: .05, so: p => `<span>{p:${Math.round(p.q * 100)}%}</span>` } },
+  { ten: 'Hướng của dầm ở ba chỗ', chu: 'Tại hai gối, dầm vẫn quay được nên bị nghiêng. Ở chính giữa, dầm nằm ngang, vì nửa trái và nửa phải giống hệt nhau.', buoc: [[700, { c: 1 }]] }] };
+const bien = { so: '4.2', chuThich: '(a) Đầu dầm ở ngàm, (b) đầu dầm trên gối.', khung: [0, 0, 600, 216], p0: {}, ve(b) {
+  const Xa = truc(1, 190, 50), va = x => -(x * x) * 1.5 * (1 - x / 3), Xb = truc(1, 190, 360), vb = x => -(1.5 * x - .5 * x ** 3); b.tuong(50, 24, 112); than(b, va, 1, { X: Xa, y: 68, k: 56 }); than(b, vb, 1, { X: Xb, y: 68, k: 56 }); HK.c5.goi(b, 360, 76, 'co'); nghieng(b, 360, 68, 56 * 1.5 / 190, { l: 120, lui: .3 });
+  b.chu(145, 162, '*v* = 0, *θ* = 0', { a: 'giua', c: 'e' }).chu(455, 162, '*v* = 0, *θ* ≠ 0', { a: 'giua', c: 'e' }).chu(145, 204, '(a)', { a: 'giua' }).chu(455, 204, '(b)', { a: 'giua' }); } };
+const de = { so: '4.3', chuThich: 'Dầm *AB* chịu tải phân bố đều.', khung: [0, 0, 600, 206], p0: {}, ve(b) { dam(b, D, { y: 90, ten: TEN, yk: 184 }); } };
+const nham = sai => b => { const T = truc(6, 240, 40), y = sai ? 96 : 60, k = sai ? .32 : .7; HK.c5.goi(b, 40, y + 6, 'co'); HK.c5.goi(b, 280, y + 6, 'lan'); const Y = than(b, sai ? x => 2 * x ** 3 - x ** 4 / 6 : s.v, 6, { X: T, y, k, h: 6 }); if (sai) b.ten(300, y, 300, Y(6), 'p', 3.5, 14).chu(262, Y(6) - 2, '+27 mm', { a: 'phai', c: 'p' }); else b.ten(160, y, 160, Y(3), 'e', 3.5, 14).chu(160, Y(3) + 34, '−8.44 mm', { a: 'giua', c: 'e' }); };
+HK.bai['tr2005-c8-b4'] = { mon: 'tr2005', ten: 'Dầm đặt trên hai gối', phut: 8, khoi: [
+  'Gối giữ cho đầu dầm không hạ xuống, nhưng đầu dầm vẫn nghiêng đi trên gối.', { hinh: gap },
+  { h: 'Điều kiện biên ở gối' }, 'Vẫn tích phân *M* hai lần như bài trước. Chỗ khác là *C*_{1} và *C*_{2} tìm từ hai gối. So đầu dầm trên gối với đầu dầm ở ngàm:', { hinh: bien },
+  { ct: 'Tại gối: {e:*v*} = 0', khi: ['Gối không cho biết *θ*. Dầm đặt trên hai gối có hai điều kiện biên là *v* = 0 ở gối thứ nhất và *v* = 0 ở gối thứ hai.', 'Dầm và tải đối xứng thì có thêm *θ* = 0 ở chính giữa, dùng để kiểm lại.'] }, { moc: 1 },
+  { h: 'Bài mẫu' }, 'Dầm *AB* dài 6 m đặt trên hai gối, chịu {p:*w* = 4 kN/m} trên cả dầm. Độ cứng uốn *EI* = 8000 kN·m². Tính độ võng ở giữa dầm và góc xoay tại *A*.', { hinh: de },
+  { mau: [['Phản lực ở *A*', '*A*_{y} = [[4 · 6|2]] = 12 kN', 'Tải đối xứng nên mỗi gối đỡ một nửa.'], ['Mô men uốn tại mặt cắt *x*', '*M* = 12*x* − 4 · *x* · [[*x*|2]] = 12*x* − 2*x*²', 'Tải trên đoạn dài *x* gom thành 4*x*, cách mặt cắt *x*/2.'], ['Tích phân lần một', '*EIθ* = 6*x*² − [[2*x*³|3]] + *C*_{1}', 'Gối không cho biết *θ* tại *A* và *B*, nên chưa tìm được *C*_{1}.'], ['Tích phân lần hai', '*EIv* = 2*x*³ − [[*x*⁴|6]] + *C*_{1}*x* + *C*_{2}', '*C*_{1} là hằng số nên tích phân ra *C*_{1}*x*.'], ['*v* = 0 tại *A*, *x* = 0', '*C*_{2} = 0', 'Các số hạng khác đều bằng 0.'], ['*v* = 0 tại *B*, *x* = 6', '432 − 216 + 6*C*_{1} = 0, *C*_{1} = −36', '2 · 6³ = 432 và 6⁴/6 = 216.'], ['Độ võng ở giữa dầm, *x* = 3', '*EIv* = 54 − 13.5 − 108 = −67.5, *v* = [[−67.5|8000]] = −0.00844 m', 'Giữa dầm hạ xuống 8.44 mm.'], ['Góc xoay tại *A*, *x* = 0', '*θ*_{A} = [[*C*_{1}|*EI*]] = [[−36|8000]] = −0.0045 rad', 'Tại *x* = 0 chỉ còn *C*_{1}.']] },
+  'Kiểm lại: ở giữa dầm *EIθ* = 6 · 3² − 2 · 3³/3 − 36 = 0, đúng là dầm nằm ngang.',
+  { h: 'Chỗ dễ nhầm' }, 'Hằng số *C*_{1} của dầm đặt trên hai gối tìm từ đâu?', { doi: [{ khung: [0, 0, 340, 166], hinh: nham(0), t: 'Từ *v* = 0 tại gối *B*, ra *C*_{1} = −36. Hai đầu dầm đều nằm trên gối.' }, { khung: [0, 0, 340, 166], hinh: nham(1), t: 'Cho *θ* = 0 tại *A* như ở ngàm, ra *C*_{1} = 0. Khi đó *v*_{B} = +27 mm, tức là đầu *B* bay lên khỏi gối.' }] },
+  { h: 'Luyện tập' }, { cau: 'c8-b4' }
+] };
+HK.so.push({ mon: 'tr2005', chuong: 'c8', ct: 'Tại gối: {e:*v*} = 0. Tại ngàm: {e:*v*} = 0 và {e:*θ*} = 0', khi: ['Dùng để tìm *C*_{1}, *C*_{2} sau khi tích phân.', 'Dầm và tải đối xứng: *θ* = 0 ở giữa dầm.'] });
+})();

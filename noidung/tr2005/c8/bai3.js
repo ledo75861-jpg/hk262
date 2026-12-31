@@ -1,0 +1,30 @@
+(() => {
+const { truc, dam } = HK.c5, { hinhDang, than, doThi, EI } = HK.c8, f = HK.f, X = truc(3, 400, 90);
+const D = { L: 3, ngam: 1, P: [[3, 4]] }, s = hinhDang(D), TEN = { 0: '*A*', 3: '*B*' };
+/* chỉ đoạn từ tường tới x bị cong, phần còn lại thẳng và nghiêng theo */
+const don = { so: '3.1', chuThich: 'Dầm cong thêm từng đoạn, bắt đầu từ tường.', khung: [0, 0, 600, 200], p0: { x: 0 }, ve(b, p) {
+  const y = 44, k = 110 / 36, a = p.x, va = s.v(a), ta = a > .03 ? s.th(a) : 0, v = x => x <= a ? s.v(x) : va + ta * (x - a); b.tuong(90, 8, 84); const Y = than(b, v, 3, { X, y, k }); if (a > .02) than(b, v, 3, { X, y, k, den: a, f: 'mt', cu: 0 });
+  if (a > .3) b.chu(X(a / 2) - 6, Y(a / 2) + 40, 'Đã cong', { a: 'giua', c: 'm' }); if (a < 2.1 && a > .1) b.chu(X((a + 3) / 2) + 20, y - 12, 'Còn thẳng', { a: 'giua' });
+}, canh: [{ ten: 'Chỉ đoạn gần tường bị cong', chu: 'Đoạn này chỉ cong một chút, nhưng cả phần dầm phía ngoài bị nghiêng theo, nên đầu ngoài đã hạ xuống.', buoc: [[1800, { x: .8 }]] },
+  { ten: 'Các đoạn sau cong tiếp', chu: 'Mỗi đoạn cong thêm lại làm phần phía ngoài nghiêng thêm. Độ nghiêng cộng dồn lại, rồi độ nghiêng làm dầm hạ xuống, cũng cộng dồn lại.', buoc: [[3200, { x: 3 }, 1]], keo: { ten: 'Kéo để dài thêm đoạn bị cong', k: 'x', min: 0, max: 3, buoc: .1, so: p => `<span>Đã cong ${p.x.toFixed(1)} m</span>` } }] };
+const de = { so: '3.2', chuThich: 'Dầm *AB* gắn vào tường, chịu tải ở *B*.', khung: [0, 0, 600, 210], p0: {}, ve(b) { dam(b, D, { X, ten: TEN, y: 106, yk: 188 }); } };
+const kq = { so: '3.3', chuThich: 'Mô men uốn, góc xoay và độ võng dọc theo dầm.', khung: [0, 0, 600, 420], p0: {}, ve(b) { const M = x => -12 + 4 * x; doThi(b, M, 3, { X, y0: 26, k: 6.4, c: 'm' }); doThi(b, x => s.th(x), 3, { X, y0: 162, k: 4.3, c: 'e' }); doThi(b, x => s.v(x), 3, { X, y0: 298, k: 2.5, c: 'e' });
+  b.chu(74, 80, '*M*', { a: 'phai', c: 'm' }).chu(74, 214, '*θ*', { a: 'phai', c: 'e' }).chu(74, 350, '*v*', { a: 'phai', c: 'e' }).chu(90, 126, '−12 kN·m', { c: 'm' }).chu(484, 262, '−0.00225 rad', { a: 'phai', c: 'e' }).chu(484, 412, '−4.5 mm', { a: 'phai', c: 'e' }); } };
+const nham = sai => b => { const T = truc(3, 220, 50), k = sai ? 2.2 : 1.7, y = sai ? 74 : 44; b.tuong(50, y - 30, y + 30); const Y = than(b, sai ? x => 2 * x ** 3 / 3 : s.v, 3, { X: T, y, k, h: 6 }), t = Y(3) - 7; b.ten(268, t - 30, 268, t, 'p', 4, 14).ten(290, y, 290, Y(3), sai ? 'p' : 'e', 3.5, 14).chu(sai ? 200 : 180, sai ? 120 : 140, sai ? '+2.25 mm' : '−4.5 mm', { a: 'giua', c: sai ? 'p' : 'e' }); };
+HK.bai['tr2005-c8-b3'] = { mon: 'tr2005', ten: 'Tính độ võng từ mô men uốn', phut: 9, khoi: [
+  'Một đoạn dầm ngắn ở gần tường chỉ cần cong một chút là cả phần dầm phía ngoài hạ xuống.', { hinh: don },
+  'Bài trước đã có 1/*ρ* = *M*/(*EI*). Một đoạn dầm dài *dx* cong theo bán kính *ρ* thì quay thêm một góc *dx*/*ρ*, vì chiều dài cung bằng bán kính nhân góc. Vậy đi sang phải mỗi mét, góc xoay đổi một lượng *M*/(*EI*). Dầm nghiêng góc *θ* thì đi sang phải mỗi mét, độ võng đổi một lượng *θ*.',
+  'Cộng dồn liên tục dọc theo dầm chính là phép tích phân. Từ *M* tích phân một lần thì ra *θ*, thêm một lần nữa thì ra *v*:',
+  { ct: '*EI* · {e:*θ*} = ∫ {m:*M*} *dx* + *C*_{1}', khi: ['{m:*M*}: mô men uốn viết theo *x*, với *x* là khoảng cách từ đầu trái dầm (m).', '*EI* không đổi dọc theo dầm. Góc xoay nhỏ, ứng suất chưa vượt giới hạn chảy.'] },
+  { ct: '*EI* · {e:*v*} = ∫ (*EI* · {e:*θ*}) *dx* + *C*_{2}', khi: ['*M* dùng kN·m, *EI* dùng kN·m² thì *v* ra mét, *θ* ra radian.'] }, { moc: 1 },
+  { h: 'Tìm hai hằng số' }, 'Tích phân chỉ cho biết *θ* và *v* thay đổi bao nhiêu, chưa cho biết lúc bắt đầu là bao nhiêu. Hai con số còn thiếu đó là *C*_{1} và *C*_{2}, gọi là **hằng số tích phân**. *C*_{1} tính bằng kN·m², *C*_{2} tính bằng kN·m³.',
+  'Muốn tìm *C*_{1} và *C*_{2} thì dùng chỗ đã biết trước *θ* hoặc *v*. Điều đã biết trước đó gọi là **điều kiện biên**. Tường giữ chặt đầu dầm, nên tại tường có hai điều kiện biên:',
+  { ct: 'Tại ngàm: {e:*v*} = 0 và {e:*θ*} = 0', khi: ['Ngàm là chỗ dầm gắn chặt vào tường. Ở đó dầm không hạ xuống và không nghiêng.', 'Ngàm nằm ở *x* = 0 thì thường được *C*_{1} = 0 và *C*_{2} = 0. Vẫn cần thế *x* = 0 vào để kiểm.'] },
+  { h: 'Bài mẫu' }, 'Dầm *AB* dài 3 m gắn vào tường ở *A*, chịu {p:4 kN} ở đầu *B*. Độ cứng uốn *EI* = 8000 kN·m². Tính góc xoay và độ võng tại *B*.', { hinh: de },
+  { mau: [['Phản lực của tường', '*A*_{y} = 4 kN, *M*_{A} = 4 · 3 = 12 kN·m', 'Mô men ngàm bằng tải nhân khoảng cách tới tường.'], ['Mô men uốn tại mặt cắt *x*', '*M* = −12 + 4*x*', 'Phần bên trái mặt cắt có mô men ngàm cho −12, và *A*_{y} = 4 kN cách mặt cắt *x* mét cho +4*x*.'], ['Tích phân lần một', '*EIθ* = −12*x* + 2*x*² + *C*_{1}', 'Tại tường *x* = 0 thì *θ* = 0, nên *C*_{1} = 0.'], ['Tích phân lần hai', '*EIv* = −6*x*² + [[2*x*³|3]] + *C*_{2}', 'Tại tường *x* = 0 thì *v* = 0, nên *C*_{2} = 0.'], ['Góc xoay tại *B*, *x* = 3', '*EIθ*_{B} = −36 + 18 = −18, *θ*_{B} = [[−18|8000]] = −0.00225 rad', 'Âm nghĩa là quay xuôi chiều kim đồng hồ.'], ['Độ võng tại *B*, *x* = 3', '*EIv*_{B} = −54 + 18 = −36, *v*_{B} = [[−36|8000]] = −0.0045 m', 'Đầu *B* hạ xuống 4.5 mm.']] }, { hinh: kq },
+  { ds: ['*M* có độ lớn lớn nhất tại tường, nên *θ* đổi nhanh nhất ở gần tường.', 'Tại *B*, *M* = 0 nên *θ* không đổi thêm nữa, đồ thị *θ* nằm ngang.', '*θ* có độ lớn lớn nhất tại *B*, nên đồ thị *v* dốc nhất ở đó.'] },
+  { h: 'Chỗ dễ nhầm' }, 'Mô men uốn của dầm này viết theo *x* thế nào?', { doi: [{ khung: [10, 0, 330, 150], hinh: nham(0), t: 'Có cả mô men ngàm: *M* = −12 + 4*x*. Đầu *B* hạ xuống 4.5 mm.' }, { khung: [10, 0, 330, 150], hinh: nham(1), t: 'Quên mô men ngàm, chỉ viết *M* = 4*x*. Tính ra *v*_{B} = +2.25 mm, tức là ấn xuống mà đầu dầm lại cong lên.' }] },
+  { h: 'Luyện tập' }, { cau: 'c8-b3' }
+] };
+HK.so.push({ mon: 'tr2005', chuong: 'c8', ct: '*EIθ* = ∫ {m:*M*} *dx* + *C*_{1}, *EIv* = ∫ *EIθ* *dx* + *C*_{2}', khi: ['*M* viết theo *x*, *x* đo từ đầu trái. *M* (kN·m), *EI* (kN·m²) thì *v* ra m, *θ* ra rad.', 'Dùng khi *EI* không đổi, góc xoay nhỏ, ứng suất chưa vượt giới hạn chảy.', 'Tìm *C*_{1}, *C*_{2} từ điều kiện biên. Tại ngàm: *v* = 0 và *θ* = 0.'] });
+})();
