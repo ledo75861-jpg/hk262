@@ -6,7 +6,7 @@ const thun = { so: '5.1', chuThich: 'Hai sợi thun dài 100 mm và 200 mm, cùn
   },
   canh: [{ ten: 'Hai sợi thun cùng dài thêm 20 mm', chu: 'Mỗi ô trên sợi thun lúc đầu dài 20 mm. Kéo tay cùng một đoạn 20 mm, nhưng các ô của sợi ngắn giãn nhiều hơn.', buoc: [[2000, { d: 20 }]], keo: { ten: 'Kéo để thay đổi độ giãn', k: 'd', min: 0, max: 40, buoc: 1, so: p => `<span>{e:Dài thêm ${Math.round(p.d)} mm}</span>` } },
     { ten: 'So từng ô 20 mm', chu: 'Sợi ngắn chia 20 mm dài thêm cho 5 ô, nên mỗi ô dài thêm 4 mm. Sợi dài chia 20 mm dài thêm cho 10 ô, nên mỗi ô chỉ dài thêm 2 mm.', buoc: [[700, { m: 1 }]], keo: { ten: 'Kéo để thay đổi độ giãn', k: 'd', min: 0, max: 40, buoc: 1, so: p => `<span>Sợi ngắn {e:${HK.soViet(Math.round(p.d) / 100)}}</span><span>Sợi dài {e:${HK.soViet(Math.round(p.d) / 200)}}</span>` } }] };
-const day = { so: '5.2', chuThich: 'Thanh cứng *AB* quay quanh *A*, kéo dài dây *CD* (góc quay đã phóng to).', khung: [0, 0, 600, 290], p0: { h: 0, t: 0 },
+const day = { so: '5.2', chuThich: 'Thanh cứng *AB* quay quanh *A*, kéo dài dây *CD*.', khung: [0, 0, 600, 290], p0: { h: 0, t: 0 },
   ve(b, p) {
     const x = m => 80 + m * 137, y0 = 190, s = 60 * p.h, yy = m => y0 + s * m / 3; b.tuong(80, 150, 230); b.duong(`M${x(1.5)} 40h${x(2.5) - x(1.5)}`, { c: 'ink' }).hcn(x(1.5), 28, x(2.5) - x(1.5), 12, { c: 'none' });
     b.duong(`M80 ${y0}L${x(3)} ${y0}L${x(3)} ${HK.f(yy(3))}Z`, { f: 'et', o: p.t }).duong(`M80 ${y0}H${x(3)}`, { c: 'mut', w: 1.4, da: '7 5' });

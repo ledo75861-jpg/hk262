@@ -49,7 +49,7 @@ Mỗi chương có một sổ công thức: công thức dạng chữ, nghĩa t�
 Bài nào cũng đi theo thứ tự này. Mẫu: bài "Biểu đồ lực cắt và mô men uốn" (Mẫu 4).
 
 1. Một câu tả điều nhìn thấy được, chưa có thuật ngữ và ký hiệu: "Ấn xuống một cây dầm thì nó cong đi, nhưng không phải chỗ nào cũng cong như nhau."
-2. Hình đầu tiên chứng minh đúng câu đó. Hình vẽ hiện tượng, không vẽ đề bài, không ghi số liệu. Có phóng đại thì ghi rõ trong chú thích.
+2. Hình đầu tiên chứng minh đúng câu đó. Hình vẽ hiện tượng, không vẽ đề bài, không ghi số liệu.
 3. Lời đọc hình: chỉ vào chỗ đáng chú ý nhất và nói nó dẫn tới hậu quả gì ("dễ gãy nhất ở đó").
 4. Hình có hai thứ dễ bị gộp làm một thì tách ra ngay: ghi tên cả hai lên hình, rồi nói mỗi thứ là gì ("chỗ cong gắt nhất" và "chỗ võng thấp nhất").
 5. Giới thiệu các đại lượng của bài, từng cái một, theo mục "Giới thiệu đại lượng mới".
@@ -90,6 +90,9 @@ Soát lại trước khi xong bài: liệt kê mọi thuật ngữ và ký hiệ
 
 ## Cách viết bài giảng
 
+- Giải thích ngắn gọn, vừa đủ để hiểu hiện tượng. Không đi vào nguyên tử hay cấu tạo vật liệu.
+- Mỗi khái niệm chỉ định nghĩa một lần. Lời của hình đã nói thì đoạn chữ dưới hình không nói lại.
+- Mỗi bài dài cỡ các bài của chương 1 của TR2005. Câu nào bỏ đi mà vẫn hiểu thì bỏ.
 - Đọc từ trên xuống như đọc sách. Thứ gì chưa giải thích thì chưa nhắc tới, ký hiệu nào cũng nói nghĩa trước khi dùng.
 - Con số, phép nhân, khẳng định nào cũng kèm lý do. Lý do dừng ở mức đủ để chọn đúng công thức và thế đúng số.
 - Đừng liệt kê số đã tính rồi rút ra quy luật. Nói đại lượng nào tỉ lệ với đại lượng nào và vì sao, rồi mới tới phép nhân.
@@ -110,7 +113,7 @@ Nội dung:
 - Mỗi khái niệm mới có ít nhất một hình. Tên, số và ký hiệu trong hình giống hệt trong chữ.
 - Hình chỉ ghi thứ đã cho hoặc đã nói ở phần chữ phía trên.
 - Hình đứng yên có nhiều phần thì lời đọc hình theo số 1, 2, 3, mỗi dòng chỉ vào một phần của hình, nói vì sao ra như vậy.
-- Mỗi khung hay mỗi bước một nguyên nhân. Có phóng đại hay đơn giản hóa thì ghi rõ.
+- Mỗi khung hay mỗi bước một nguyên nhân.
 - Quá trình thay đổi theo thời gian hay theo tải thì dùng hình chạy từng bước, xem mục "Hoạt họa".
 
 Cách vẽ (theo lối vẽ của sách Munson 7E, chỉ học lối vẽ, không chép hình trong sách):
@@ -121,7 +124,7 @@ Cách vẽ (theo lối vẽ của sách Munson 7E, chỉ học lối vẽ, khôn
 - Kích thước: đường mảnh, mũi tên hai đầu, số nằm giữa đường.
 - Tên bộ phận đặt ngoài vật, có đường chỉ mảnh dẫn tới đúng chỗ.
 - Hình nhiều khung đánh (a), (b), các khung thẳng hàng theo cùng trục x.
-- Chú thích nằm dưới hình, thẳng lề trái với chữ: "Hình 5.1" rồi tới một câu tả ngắn. Số hình theo chương.
+- Chú thích nằm dưới hình, thẳng lề trái với chữ: "Hình 5.1" rồi tới một câu tả ngắn. Không ghi chú trong ngoặc như "đã phóng to", "không theo tỉ lệ". Ký hiệu khung (a), (b) thì giữ. Số hình theo chương.
 - Mũi tên: đầu nằm đúng theo hướng của thân tại điểm cuối. Với cung cong thì tính theo tiếp tuyến của cung, không đặt đầu bằng mắt.
 - Mũi tên trong biểu đồ chạm đúng đường biểu đồ, và luôn có một mũi tên ở chỗ giá trị lớn nhất. Viền biểu đồ không vẽ chồng lên trục.
 - Phóng to 3 lần để soát từng hình trước khi đưa lên.
@@ -142,7 +145,7 @@ Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt c
 - Màu của vật đi theo đại lượng đang nói (dầm đậm dần theo độ cong), tắt màu ở cảnh không nói tới nó.
 - Nhìn gần thì phóng máy quay vào đúng chỗ đó, không nhảy sang hình khác.
 - Đại lượng nào người đọc tự thay đổi được thì có thanh kéo: lực ấn, vị trí mặt cắt. Thanh kéo kèm giá trị đang có, chạy liền không nhảy nấc. Con số được làm tròn, còn hình thì không. Chỗ ghi con số rộng cố định để thanh kéo không co giãn khi đang kéo.
-- Hình dạng tính từ công thức thật (đường võng, *V*, *M*), chỉ phóng đại độ lớn và có ghi rõ.
+- Hình dạng tính từ công thức thật (đường võng, *V*, *M*), chỉ phóng đại độ lớn.
 - Mỗi bước 1–4 giây. Máy bật "giảm chuyển động" thì hiện luôn trạng thái cuối.
 - Hình, lời và hàng điều khiển nằm gọn trong một màn hình laptop.
 - Viết một khung vẽ dùng chung cho cả môn (dầm, thanh, trục, mũi tên, máy quay, các bước), mỗi bài chỉ khai báo cảnh.
