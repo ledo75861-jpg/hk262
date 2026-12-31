@@ -223,6 +223,7 @@ Mẫu đang dùng: Mẫu 4 (kết hợp).
 | Ứng suất pháp σ | #0B6B4B | #79DDB3 |
 | Ứng suất cắt τ | #0A6480 | #86D3EC |
 | Biến dạng ε, γ, δ | #9C2468 | #FF9FCE |
+| Công và năng lượng *U*, vùng tô | #566000, #DFE6A0 | #C6D65C, #3E4712 |
 | Trả lời đúng, nền | #0B6B4B, #CFEEDF | #79DDB3, #12382C |
 | Trả lời sai, nền | #BF2F1A, #FCE0DA | #FF8E78, #47211B |
 
