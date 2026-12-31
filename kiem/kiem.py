@@ -95,6 +95,50 @@ def giai3(q, b):
         assert abs(b['K'] - 2 - (1 - b['d'] / b['w']) ** 3) < .006; A = b['w'] * b['t'] - b['d'] * b['t']; F = 0; gh = b['Y'] / b['fs']
         while b['K'] * (F + .01) * 1e3 / A <= gh: F += .01  # tăng lực dần tới khi mép lỗ chạm mức cho phép
         return [gh, F * 1e3 / A, F]
+def vanh4(do, di, T, n=20000):
+    """Trục tròn: chia mặt cắt thành các vành mỏng, ứng suất tỉ lệ với khoảng cách tới tâm, chỉnh cho tổng mô men bằng T (N·mm). Trả về ứng suất ở mặt ngoài (MPa)."""
+    h = (do - di) / 2 / n; M = 0
+    for i in range(n): r = di / 2 + (i + .5) * h; M += (r / (do / 2)) * 2 * math.pi * r * h * r
+    return T / M
+def tu4(do, di=0):
+    # J theo bán kính, trừ phần lỗ, để không lặp lại công thức đường kính của web
+    return math.pi / 2 * ((do / 2) ** 4 - (di / 2) ** 4)
+def dai4(f, a, b):
+    # tìm nghiệm bằng cách chia đôi khoảng, f tăng
+    for _ in range(80):
+        m = (a + b) / 2
+        if f(m) > 0: b = m
+        else: a = m
+    return a
+def giai4(q, b):
+    # chương 4: giải bằng đường khác với web (đi từ tường ra, cộng từng vành, ma trận độ cứng, công mỗi vòng quay, dò dần)
+    q = {'c4-do1': 'c4-truc', 'c4-do2': 'c4-truc', 'c4-b6': 'c4-goc'}.get(q, q)
+    if q == 'c4-truc':
+        w = b['B'] - b['C']; t1 = -w; t2 = t1 + b['B']  # tường giữ w, qua B thì cộng mô men ở B
+        r = [t2, t1, vanh4(b['d2'], 0, t2 * 1e3), vanh4(b['d1'], 0, -t1 * 1e3)]; assert max(r[2:]) < 140 and max(r[2:]) > 1.05 * min(r[2:]), (q, b, r); return r
+    if q == 'c4-b1': w = -(b['B'] + b['C'] + b['D']); t = [-w]; t.append(t[0] - b['B']); t.append(t[1] - b['C']); assert abs(t[2] - b['D']) < 1e-9; return t[::-1]
+    if q in ('c4-b2', 'c4-ban'):
+        m = b['M']; ra = [x for i, x in enumerate(m) if i != b['i'] and x is not None]; D = m[b['i']] - sum(ra); v = [(-x if i == b['i'] else x) if x is not None else D for i, x in enumerate(m)]; assert abs(sum(v)) < 1e-9 and D > 0
+        T = [-sum(v[k:]) for k in (1, 2, 3)]  # giữ phần bên phải
+        return [D, *T] if q == 'c4-b2' else [D, max(map(abs, T)), vanh4(b['d'], 0, max(map(abs, T)) * 1e3)]
+    if q == 'c4-b3': t = vanh4(b['d'], 0, b['T'] * 1e3); assert t < 140; return [tu4(b['d']), t, t * b['r'] / (b['d'] / 2)]
+    if q == 'c4-b4': t = vanh4(b['o'], b['t'], b['T'] * 1e3); assert t < b['k']; return [tu4(b['o'], b['t']), t, dai4(lambda d: b['k'] - b['T'] * 1e3 * (d / 2) / tu4(d), 1, 500)]
+    if q == 'c4-ong': T = dai4(lambda T: vanh4(b['o'], b['t'], T, 2000) - b['k'], 1, 1e8); return [tu4(b['o'], b['t']), T / 1e3, T * b['t'] / 2 / tu4(b['o'], b['t'])]
+    if q in ('c4-b5', 'c4-cs'):
+        # mỗi vòng quay, mô men T sinh công 2πT; mỗi giây quay n/60 vòng
+        T = b['P'] * 1e3 / (b['n'] / 60) / (2 * math.pi); w = math.radians(360 * b['n'] / 60)
+        return [w, T, vanh4(b['d'], 0, T * 1e3)] if q == 'c4-b5' else [w, T, dai4(lambda d: b['k'] - T * 1e3 * (d / 2) / tu4(d), 1, 900)]
+    if q == 'c4-goc':
+        # hai nút B, C, hệ độ cứng xoắn; góc tính bằng rad
+        G = b['G'] * 1e3; k1 = G * tu4(b['d1']) / b['L1']; k2 = G * tu4(b['d2']) / b['L2']; mB, mC = -b['B'] * 1e3, b['C'] * 1e3; D = (k1 + k2) * k2 - k2 * k2; B = (mB * k2 + k2 * mC) / D; C = ((k1 + k2) * mC + k2 * mB) / D
+        assert max(vanh4(b['d1'], 0, abs(k1 * B)), vanh4(b['d2'], 0, abs(k2 * (C - B)))) < (140 if b['G'] == 80 else 90), (q, b); return [k1 * B / 1e3, B, C - B, C, math.degrees(C)]
+    if q in ('c4-hai', 'c4-b7'):
+        k1 = 8e4 * tu4(b['d1']) / b['L1']; k2 = 8e4 * tu4(b['d2']) / b['L2']; g = b['M'] * 1e3 / (k1 + k2); a, c = k1 * g, k2 * g; s = [vanh4(b['d1'], 0, a), vanh4(b['d2'], 0, c)]; assert max(s) < 140 and (q == 'c4-b7' or max(s) > 1.05 * min(s)), (q, b, s)  # hai đoạn chênh nhau rõ thì mới kết luận được đoạn nào nguy hiểm
+        return [a / c, c / 1e3, a / 1e3, *(s if q == 'c4-hai' else [g])]
+    if q == 'c4-dai': T = b['F1'] * b['r'] - b['F2'] * b['r']; return [T / 1e3, tu4(b['d']), vanh4(b['d'], 0, T)]
+    if q == 'c4-rang':
+        # hai trục cùng công suất, tốc độ quay tỉ lệ nghịch với bán kính bánh răng
+        t2 = b['T'] / (b['r1'] / b['r2']); s = vanh4(b['d'], 0, t2 * 1e3); assert s < 140; return [t2 * 1e3 / b['r2'], t2, s]
 def dam5(L, P=(), w=(), mo=(), goi=None):
     """Giải dầm bằng cách chia nhỏ: tải phân bố thành nhiều lực nhỏ, phản lực lấy từ phần bên PHẢI hoặc quanh A, V và M tính từ bên phải mặt cắt (web tính từ bên trái)."""
     n = 6000; h = L / n; F = [(x, p) for x, p in P] + [((i + .5) * h, q * h) for a, c, q in w for i in range(n) if a < (i + .5) * h < c]
@@ -244,7 +288,7 @@ gan = lambda a, b, t=.012: abs(a - b) <= max(abs(b) * t, 1e-9)
 for q in D['cau']:
     if q['loai'] == 'buoc':
         for x in q['bo']:
-            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c5': giai5, 'c6': giai6, 'c8': giai8, 'c9': giai9}[q['id'][:2]](q['id'], x['b'])
+            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c4': giai4, 'c5': giai5, 'c6': giai6, 'c8': giai8, 'c9': giai9}[q['id'][:2]](q['id'], x['b'])
             if len(dung) != len(x['buoc']): loi.append((q['id'], 'số bước'))
             for i, (s, d) in enumerate(zip(x['buoc'], dung)):
                 dem += 1
@@ -270,6 +314,13 @@ _c = dam5(6, [(2, 12)], goi=(0, 6)); _r = dam5(6, w=[(0, 6, 2)], goi=(0, 6)); _g
 for ten, a, b in [('Ay', _c[0], 8), ('By', _c[1], 4), ('V3', _c[3](3), -4), ('M3', _c[4](3), 12), ('MC', _c[4](2), 16), ('V1', _c[3](1), 8), ('rải A', _r[0], 6), ('rải M4', _r[4](4), 8), ('rải M3', _r[4](3), 9), ('dồn M3', _d[4](3), 18), ('gộp A', _g[0], 16), ('gộp B', _g[1], 14), ('gộp V2-', _g[3](1.99999), 8), ('gộp V2+', _g[3](2.00001), 2), ('gộp MC', _g[4](2), 24), ('gộp MD', _g[4](2.5), 24.5), ('gộp VD', _g[3](2.5), 0), ('tường A', _n[0], 4), ('tường MA', _n[2], 12), ('tường M0', _n[4](1e-7), -12), ('chìa A', _h[0], 3.5), ('chìa M2', _h[4](2), 7), ('chìa MB', _h[4](4), -10), ('vặn A', _m[0], -2), ('vặn B', _m[1], 2), ('vặn trước', _m[4](1.999999), -4), ('vặn sau', _m[4](2.000001), 8), ('ts1 A', _s1[0], 10), ('ts1', _s1[4](5), 18), ('ts2', _s2[4](3), 18), ('ts3 A', _s3[0], 3), ('ts3 M', _s3[4](2), 6), ('ts3 MB', _s3[4](4), -8), ('bdv A', _v[0], 8), ('bdv CD', _v[3](3), -1), ('bdv DB', _v[3](5), -7), ('bdm A', _k[0], 9), ('bdm B', _k[1], 3), ('bdm 1.5', _k[4](1.5), 6.75), ('bdm C', _k[4](2), 6)]:
     dem += 1
     if abs(a - b) > .002: loi.append(('chương 5', ten, a, b))
+# chương 4: bài giảng
+for ten, a, b in [('J40', tu4(40), 251327), ('τ40', vanh4(40, 0, 6e5), 47.7), ('τ giữa', vanh4(40, 0, 6e5) / 2, 23.9), ('nhầm c', 6e5 * 40 / tu4(40), 95.5), ('J rỗng', tu4(50, 30), 534071), ('τ rỗng', vanh4(50, 30, 6e5), 28.1), ('d³', 16 * 6e5 / math.pi / 60, 50930), ('d', dai4(lambda d: 60 - vanh4(d, 0, 6e5, 500), 1, 99), 37.1), ('J nhầm', tu4(20), 15708), ('nhẹ hơn', vanh4(40, 0, 6e5) / vanh4(50, 30, 6e5), 1.7), ('góc rỗng', tu4(40) / tu4(50, 30), .47),
+    ('ω', 1450 / 60 * 2 * math.pi, 151.8), ('T1', 15000 / (1450 / 60) / 2 / math.pi, 98.8), ('J25', tu4(25), 38350), ('τ25', vanh4(25, 0, 98800), 32.2), ('T2', 15000 / (290 / 60) / 2 / math.pi, 494), ('nhầm rpm', 15000 / 1450, 10.3), ('gấp rưỡi', 1 / 1.5 ** 4, .2),
+    ('J30', tu4(30), 79522), ('φAB', -2e5 * 400 / 8e4 / tu4(30), -.0126), ('φBC', 3e5 * 500 / 8e4 / tu4(30), .0236), ('φC', (3e5 * 900 - 5e5 * 400) / 8e4 / tu4(30), .0110), ('độ', math.degrees(.0110), .63), ('τ30', vanh4(30, 0, 3e5), 56.6), ('TC', 900 * 400 / 1200, 300), ('TA', 900 * 800 / 1200, 600),
+    ('ts1 J', tu4(60, 40), 1021018), ('ts1', vanh4(60, 40, 1.2e6), 35.3), ('ts2 ω', 50 * math.pi, 157.1), ('ts2 T', 7500 / 50 / math.pi, 47.7), ('ts2 J', tu4(20), 15708), ('ts2', vanh4(20, 0, 7.5e6 / 50 / math.pi), 30.4), ('ts3 J', tu4(35), 147324), ('ts3 AB', -4e5 * 600 / 8e4 / tu4(35), -.0204), ('ts3 BC', 2.5e5 * 500 / 8e4 / tu4(35), .0106), ('ts3', (2.5e5 * 500 - 4e5 * 600) / 8e4 / tu4(35), -.0098)]:
+    dem += 1
+    if abs(a - b) > max(10 ** -(len(str(b).split('.')[1]) if '.' in str(b) else 0) * .51, abs(b) * 2e-6): loi.append(('chương 4', ten, a, b))
 # chương 6: bài giảng, cộng từng lát mỏng
 _T = {'B': 150, 't': 30, 'w': 30, 'h': 150}; _a = cat6(cn6(60, 200), 16); _b = cat6(T6(_T), 16); _x = cat6(cn6(200, 60)); _t = {'B': 100, 't': 20, 'w': 20, 'h': 100}; _y = cat6(T6(_t)); _z = cat6(cn6(40, 120), 8)
 for ten, a, b in [('I đứng', _a[1] / 1e6, 40), ('I nằm', _x[1] / 1e6, 3.6), ('lần', _a[1] / _x[1], 11.1), ('σ C', _a[2], 40), ('K', _a[2] * 70 / 100, 28), ('K nhầm', 40 * 30 / 100, 12), ('ȳ', _b[0], 120), ('I T', _b[1] / 1e6, 27), ('cánh', (150 * 30 ** 3 / 12 + 4500 * 45 ** 2) / 1e6, 9.45), ('bụng', (30 * 150 ** 3 / 12 + 4500 * 45 ** 2) / 1e6, 17.55), ('σ dưới', _b[2], 71.1), ('σ trên', _b[3], 35.6), ('nhầm 90', 16e6 * 90 / _b[1], 53.3),
