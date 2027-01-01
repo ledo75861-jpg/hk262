@@ -154,6 +154,7 @@ Cách vẽ (theo lối vẽ của sách Munson 7E, chỉ học lối vẽ, khôn
 - Hình 3D vẽ theo phép chiếu xiên, dùng chung các khối trong `noidung/tr2005/c1/hinh.js` (`P3`, `hop`, `tru`, `ktsau`). Lúc giải từng bước thì có hình 3D kèm hình phẳng, lúc chỉ có ô đáp số cuối (`gon`) thì chỉ còn hình 3D. Mẫu: `c1-d3-3`.
 - Hình của câu luyện tập vẽ từ số của đề, nên xem ở mọi bộ số.
 - Vẽ bằng SVG, rộng tối đa 700 px. Trên laptop, mỗi hình kèm chú thích nằm trọn trong một màn hình cao 830 px. Chữ trong hình to hơn khi ở điện thoại, dùng biến màu để đổi theo nền sáng và nền tối.
+- Ở điện thoại rộng 390 px, chữ trong hình từ 13 px trở lên. Hình của câu luyện tập rộng hơn 650 thì khai báo `to` để cỡ chữ tăng theo bề rộng khung (mẫu: hàm `hinh` trong `c1/cau-moi.js`), rồi soát lại chữ có chạm nét vẽ hay tràn khung không.
 
 ## Hoạt họa
 
@@ -219,28 +220,55 @@ Bước nào cũng có nút "Mình chưa biết làm": bấm lần đầu hiện
 
 Mỗi chương chia bài tính thành các dạng, khai báo trong `noidung/<môn>/dang.js`. Dạng lấy từ ngân hàng đề của người dùng. Ngân hàng đề chỉ để đọc, không đưa lên repo, chỉ lấy chương có trạng thái "đưa lên web được".
 
-- Lần đầu gặp một dạng: giải từng bước một câu.
-- Các lần sau, cách 2, 10, 25 ngày: mỗi lần một câu khác của dạng đó, chỉ có ô đáp số cuối. Hết câu thì quay lại từ đầu với bộ số khác.
-- Câu cỡ đề thi xếp sau cùng trong `cau`.
-- Mở từng bước, hoặc sửa một lần mới đúng, thì quay về 2 ngày.
-- Mỗi dạng mỗi ngày một câu. Câu có bước hẹn làm lại đi trước, câu khác cùng dạng lùi một ngày. Làm lại đúng câu vừa làm không tính là một lần ôn dạng.
-- Tự làm thêm trước ngày hẹn mà đúng thì lịch giữ nguyên.
-- Vững dạng: qua mốc 25 ngày, đã gặp hết các câu của dạng, và dạng có `kieu` thì kiểu nào cũng tự giải đúng ít nhất một câu. Chưa đủ thì cứ 25 ngày lại gặp một câu. Vững rồi thì không hẹn nữa.
-- Câu luyện một bước (c1-b1, c1-b2) và bài làm dở không thuộc dạng nào, không tính là một lần gặp dạng. Câu cuối bài giảng có `chung` thì tính như câu gốc.
-- Lúc đang làm không hiện tên dạng. Làm xong thì hiện dòng "Nhận ra khi" (`nhan`).
-- Trang luyện tập chỉ hiện sẵn một câu của mỗi dạng và các câu phụ. Câu còn lại nằm trong danh sách "Các bài để dành cho ngày ôn", không ghi dạng, mở sớm được.
+Câu từ ngân hàng và câu có sẵn trên web nằm chung một kho. Phần chọn câu viết chung cho mọi môn trong `js/khung.js`, mỗi môn chỉ khai báo `dang.js`.
+
+**Ba mức độ khó**, khai báo ở `muc`, trong một mức thì câu đứng trước gặp trước:
+
+- Mức 1: áp dụng thẳng cách giải của dạng, gần giống bài mẫu. Môn lý thuyết: nhớ đúng khái niệm.
+- Mức 2: thêm một điều mới, như hỏi ngược, thêm đoạn, thêm vật liệu, hoặc có một bước tìm lực ngắn. Môn lý thuyết: phân biệt hai khái niệm dễ lẫn.
+- Mức 3: cỡ đề thi, tự tìm lực trước hoặc xét nhiều điều kiện cùng lúc. Môn lý thuyết: áp vào tình huống, hoặc câu cỡ đề thi.
+- Dạng không có mức 3 thì mức 2 là cao nhất. Dạng nào cũng cần ít nhất một câu mức 1, thiếu thì báo người dùng, không lấy câu khó thay vào. Mức của 229 câu TR2005 lấy theo bảng người dùng đã giao, câu chưa có mức thì xếp theo mục này.
+
+**Lần đầu gặp một dạng:** câu mức 1 đầu tiên, giải từng bước. Câu cuối bài giảng có `chung` thì tính như câu gốc. Câu cần bài giảng chưa đánh dấu học xong (`ve-bai.js`) thì web không tự đưa ra, lấy câu kế tiếp. Người học vẫn mở được mọi câu từ danh sách.
+
+**Kết quả quyết định mức và ngày của lần sau:**
+
+| Kết quả | Mức lần sau | Ngày gặp lại |
+| --- | --- | --- |
+| Lần đầu, giải từng bước xong | Mức 2. Quá nửa số bước sai hoặc chưa biết làm thì ở lại mức 1 | 2 ngày |
+| Tự giải đúng ngay lần nhập đầu | Mức ngay trên mức của câu vừa làm, không thấp hơn mức đang có | 10 ngày, rồi 25 ngày |
+| Đúng sau một lần sửa, hoặc phải mở từng bước | Giữ nguyên | 2 ngày |
+| Hai lần liền phải mở từng bước | Xuống một mức, kèm link bài giảng. Xuống rồi thì đếm lại từ đầu | 2 ngày |
+
+**Chọn câu trong mức đó:**
+
+1. Câu chưa làm lần nào, theo thứ tự trong `muc`.
+2. Mức đó hết câu mới: lần trước tự giải đúng ngay thì lấy câu mới ở mức cao hơn, không có thì ở mức thấp hơn. Lần trước chưa tự giải đúng ngay thì chỉ lấy câu mới ở mức thấp hơn.
+3. Hết câu mới thì lấy câu đã làm lâu nhất ở đúng mức, rồi tới mức thấp hơn, với bộ số khác.
+4. Không lấy lại ngay câu vừa làm nếu còn câu khác được phép lấy.
+
+Mẫu để đối chiếu: c1-d2 lần nào cũng đúng thì gặp c1-d2-3, c1-chot, c1-d2-4, c1-den. c1-d4 lần hai phải sửa mới đúng, sau đó đúng hết thì gặp c1-dk, c1-d4-2, c1-dk với số khác, c1-d4-4.
+
+**Lịch và cách trộn:**
+
+- Mỗi dạng mỗi ngày một câu, hai câu liền nhau thuộc hai dạng khác nhau. Câu có bước hẹn làm lại đi trước, câu khác cùng dạng lùi một ngày. Câu đã xếp vào việc hôm nay thì giữ nguyên tới hết ngày.
+- Làm sớm trước ngày hẹn: mức vẫn đổi theo kết quả. Đúng thì lịch giữ nguyên, sai thì về 2 ngày.
+- Vững dạng: qua mốc 25 ngày, đã tự giải đúng ít nhất một câu ở mức cao nhất, và dạng có `kieu` thì kiểu nào cũng tự giải đúng một câu. Chưa đủ thì cứ 25 ngày lại gặp một câu. Vững rồi thì không hẹn nữa.
+- Câu luyện một bước (c1-b1, c1-b2), bài làm dở, tìm bước sai và trắc nghiệm phụ không thuộc dạng nào, không tính là một lần gặp dạng.
+- Lúc đang làm không hiện tên dạng, không ghi câu lấy từ nguồn nào. Làm xong thì hiện dòng "Nhận ra khi" (`nhan`).
+- Trang luyện tập có nút "Lấy câu kế tiếp", mỗi lần một câu: câu tới hạn hôm nay, dạng chưa gặp, câu phụ chưa làm, rồi ôn sớm dạng lâu chưa gặp nhất. Bên dưới là mức của từng dạng (`ten`) và danh sách đủ câu, bấm mới mở.
 - Trang chủ chỉ nhắc luyện tập khi còn dạng chưa gặp hoặc câu phụ chưa làm.
-- Tiến độ lưu ở mục `dg`. Lịch ôn từng câu đã lưu từ trước được đổi sang lịch của dạng khi mở web, số lần làm giữ nguyên. Bật dạng cho chương sau thì việc đổi này tự chạy.
+- Tiến độ lưu ở mục `dg`. Tiến độ cũ chưa có mức thì suy ra từ các câu đã làm: đã tự giải đúng câu mức nào thì lấy mức kế tiếp, mới giải từng bước thì lấy mức 2. Lịch ôn từng câu đã lưu từ trước được đổi sang lịch của dạng khi mở web. Bật dạng cho chương sau thì việc đổi này tự chạy.
 
 ### Hẹn gặp lại
 
 Ở trang "Ôn lại". Hai dòng nói về cả bài (giải từng bước xong, tự giải đúng ở lần sửa) chỉ áp dụng cho chương chưa chia dạng:
 
-- Bước làm sai hoặc chưa biết làm: sau 2 ngày, 10 ngày, 25 ngày. Đúng thì giãn sang mốc sau, sai thì quay về mốc đầu.
+- Bước làm sai hoặc chưa biết làm: sau 2 ngày, 10 ngày, 25 ngày. Đúng thì giãn sang mốc sau, sai thì quay về mốc đầu. Lịch của bước chạy riêng, không thay cho lịch của dạng.
 - Bài có ô đáp số cuối, vừa giải từng bước xong: tự giải lại cả bài sau 2 ngày. Tự giải đúng thì mới giãn ra 10 ngày, rồi 25 ngày.
 - Tự giải đúng ở lần sửa: gặp lại sau 2 ngày.
 - Đúng đáp số cuối ngay lần nhập đầu thì mọi bước tới hạn của bài đó coi như đúng.
-- Mỗi ngày nhắc tối đa 5 bài. Trang này liệt kê cả những bước chưa tới hạn, kèm ngày gặp lại.
+- Mỗi ngày nhắc tối đa 5 bài, chung cho bước làm lại và câu ôn theo dạng. Trang này liệt kê cả những bước chưa tới hạn, kèm ngày gặp lại.
 
 Câu nào ở trang luyện tập cũng có link về bài giảng, khai báo trong `noidung/<môn>/ve-bai.js`. Học xong các bài của một chương mà trang luyện tập còn câu chưa làm lần nào thì trang chủ nhắc làm luyện tập trước, không khóa chương sau.
 

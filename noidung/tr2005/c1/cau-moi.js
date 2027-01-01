@@ -5,7 +5,7 @@ const P = Math.PI, R = P / 180, so = HK.soViet, f = HK.f, H = HK.h1, tron = d =>
 const them = (id, q) => { HK.cau[id] = { id, loai: 'buoc', ...q }; };
 /* một bước: câu hỏi, lý do, công thức, đơn vị, đáp số, phép thế số, các cách nhầm và lời nhắc của từng cách */
 const B = ([hoi, viSao], ct, dv, dap, the, gt, vi) => ({ hoi, viSao, ct, dv, dap, the, nham: gt.map((g, i) => ({ gt: g, vi: () => vi[i] })) });
-const hinh = (chuThich, khung, ve) => ({ so: 'của đề', chuThich, khung, p0: {}, ve });
+const hinh = (chuThich, khung, ve) => ({ so: 'của đề', chuThich, khung, to: khung[2] > 650, p0: {}, ve });
 const aTron = d => `*A* = [[π · ${d}²|4]] = ${so(tron(d))} mm²`;
 
 /* ---------- dạng 1: thanh chịu nhiều lực dọc trục ---------- */
@@ -84,11 +84,11 @@ them('c1-d2-4', { ten: 'Giá đỡ có thanh chống', bo: [{ L: 1.5, a: 0.9, al
     return hinh(gon ? '(a) Giá đỡ, (b) chốt *A* nhìn từ trên xuống.' : '(a) Giá đỡ, (b) chốt *A* nhìn từ trên xuống, (c) các lực đặt lên thanh *AC*.', [0, 0, 640, gon ? h : h + 222], k => {
     H.nen(k, x0 - 18, y - 42, 18, D - y + 76, 'phai'); H.thanh(k, B1, y, x0, D, 7); k.hcn(x0, y - 8, C - x0 + 10, 16); H.khop(k, x0, y); H.khop(k, B1, y); H.khop(k, x0, D);
     k.ten(C, y + 9, C, y + 66, 'p', 4.5, 18).chu(C + 12, y + 56, `*P* = ${b.P} kN`, { c: 'p' }).chu(x0 + 12, y - 16, '*A*').chu(B1 - 4, y - 16, '*B*', { a: 'giua' }).chu(C + 14, y - 12, '*C*').chu(x0 + 16, D + 24, '*D*');
-    H.goc(k, B1, y, 46, 180, 180 - b.al); const ga = b.al * R / 2; if (B1 - x0 > 130) k.chu(B1 - 50, y + 31, `*α* = ${b.al}°`, { a: 'phai' }); else k.ten(B1 + 24, y + 58, B1 - 44 * Math.cos(ga), y + 44 * Math.sin(ga), 'mut', 1.4, 9).chu(B1 + 28, y + 68, `*α* = ${b.al}°`); H.kt(k, x0, B1, 72, `*a* = ${b.a} m`, 'tren', { doc: 8 }); H.kt(k, x0, C, 24, `*L* = ${b.L} m`, 'tren', { doc: 8 });
+    H.goc(k, B1, y, 46, 180, 180 - b.al); const ga = b.al * R / 2; if (B1 - x0 > 130) k.chu(B1 - Math.max(50, 52 / Math.tan(b.al * R)), y + 31, `*α* = ${b.al}°`, { a: 'phai' }); else k.ten(B1 + 24, y + 58, B1 - 44 * Math.cos(ga), y + 44 * Math.sin(ga), 'mut', 1.4, 9).chu(B1 + 28, y + 68, `*α* = ${b.al}°`); H.kt(k, x0, B1, 72, `*a* = ${b.a} m`, 'tren', { doc: 8 }); H.kt(k, x0, C, 24, `*L* = ${b.L} m`, 'tren', { doc: 8 });
     /* (b) hai má của tai đỡ dính vào tường, đầu thanh AC ở giữa */
-    const U = 510, V = 214; H.nen(k, U - 74, V - 62, 16, 124, 'phai').hcn(U - 58, V - 46, 84, 22, { f: 'vat2' }).hcn(U - 58, V + 24, 84, 22, { f: 'vat2' }).hcn(U - 36, V - 20, 164, 40).hcn(U - 10, V - 58, 20, 116, { f: 'panel' }).chu(U + 18, V - 54, 'Chốt *A*').chu(U + 32, V + 48, 'Má').chu(U + 20, V + 7, 'Thanh *AC*');
+    const U = 508, V = 214; H.nen(k, U - 74, V - 62, 16, 124, 'phai').hcn(U - 58, V - 46, 84, 22, { f: 'vat2' }).hcn(U - 58, V + 24, 84, 22, { f: 'vat2' }).hcn(U - 36, V - 20, 166, 40).hcn(U - 10, V - 58, 20, 116, { f: 'panel' }).chu(U + 18, V - 54, 'Chốt *A*').chu(U + 32, V + 48, 'Má').chu(U + 19, V + 7, 'Thanh *AC*');
     k.chu(190, h - 8, '(a)', { a: 'giua' }).chu(U, h - 8, '(b)', { a: 'giua' }); if (gon) return;
-    const q = 430 / b.L, a = 110, xB = a + b.a * q, xC = a + b.L * q; H.tach(k, a, xC, y2, [[a, 180, '*A*_{x}', 'n', -10, 8], [a, -90, '*A*_{y}', 'n', 12, 0], [xB, b.al, '*N*', 'n', 24, 10, 1], [xC, -90, '*P*', 'p', 12, 0]], 62); H.goc(k, xB, y2, 42, 180, 180 - b.al); k.chu(xB - 46, y2 + 27, '*α*', { a: 'phai' });
+    const q = 430 / b.L, a = 110, xB = a + b.a * q, xC = a + b.L * q; H.tach(k, a, xC, y2, [[a, 180, '*A*_{x}', 'n', 0, -18], [a, -90, '*A*_{y}', 'n', 12, 0], [xB, b.al, '*N*', 'n', 24, 10, 1], [xC, -90, '*P*', 'p', 12, 0]], 62); H.goc(k, xB, y2, 42, 180, 180 - b.al); k.chu(xB - 46, y2 + 27, '*α*', { a: 'phai' });
     H.kt(k, a, xB, h + 62, '*a*', 'tren', { doc: 8 }); H.kt(k, a, xC, h + 24, '*L*', 'tren', { doc: 8 }); k.chu(320, h + 214, '(c)', { a: 'giua' });
   }); },
   buoc: [
@@ -123,7 +123,7 @@ them('c1-d3-3', { ten: 'Ba tấm thép và bốn bu lông', bo: [{ F: 120, d: 14
 {
 const A = b => b.b * (b.L - b.g) / 2, tau = b => b.F * 500 / A(b);
 them('c1-d3-4', { ten: 'Mối nối dán hai tấm ốp', bo: [{ F: 24, b: 80, L: 220, g: 20 }, { F: 36, b: 100, L: 170, g: 10 }, { F: 15, b: 50, L: 130, g: 10 }], de: b => `Hai tấm nhôm cùng rộng ${b.b} mm đặt nối đầu nhau, hai đầu cách nhau ${b.g} mm. Hai tấm ốp dài ${b.L} mm, cũng rộng ${b.b} mm, dán keo vào mặt trên và mặt dưới, phủ đều hai bên chỗ nối. Kéo hai tấm nhôm về hai phía bằng lực {p:*F* = ${b.F} kN}. Tính ứng suất cắt trung bình trong lớp keo.`, cuoi: [[2, '*τ* trong lớp keo']],
-  hinh: (b, gon) => hinh(gon ? 'Hai tấm nhôm nối bằng hai tấm ốp dán keo.' : '(a) Mối nối, (b) nhìn từ trên xuống khi đã bỏ tấm ốp trên.', [0, 0, 700, gon ? 244 : 462], k => {
+  hinh: (b, gon) => hinh(gon ? 'Hai tấm nhôm nối bằng hai tấm ốp dán keo.' : '(a) Mối nối, (b) nhìn từ trên xuống khi đã bỏ tấm ốp trên.', [16, 0, 700, gon ? 244 : 462], k => {
     const Q = H.P3(104, 204), W = 120, X = 420, c = X / 2, l = 112, g = 9, ke = (x0, x1, z) => H.hop(k, Q, x0, x1, W, z, z + 7, 'e', 'et');
     const t = Q(0, W / 2, 33); k.ten(t[0], t[1], t[0] - 74, t[1], 'p', 4.5, 18).chu(t[0] - 50, t[1] - 16, '*F*', { c: 'p', a: 'giua' }); H.hop(k, Q, c - l, c + l, W, 0, 14); ke(c - l, c - g, 14); ke(c + g, c + l, 14); H.hop(k, Q, 0, c - g, W, 21, 45, 'vat2', 'vat2'); H.hop(k, Q, c + g, X, W, 21, 45, 'vat2', 'vat2'); ke(c - l, c - g, 45); ke(c + g, c + l, 45); H.hop(k, Q, c - l, c + l, W, 52, 66);
     const p = Q(X, W / 2, 33); k.ten(p[0], p[1], p[0] + 64, p[1], 'p', 4.5, 18).chu(p[0] + 73, p[1] + 5, '*F*', { c: 'p' }); H.ktsau(k, Q, X, W, 21, `*b* = ${b.b} mm`);
@@ -141,15 +141,15 @@ const M = b => (b.F1 - b.F2) * b.R, V = b => 2 * M(b) / b.D, A = b => b.b * b.l,
 /* puli nhìn dọc theo trục; r: bán kính vẽ, rt: bán kính trục */
 const day = (k, X, Y, r) => k.duong(`M${X - r - 3} ${Y + r + 12}V${Y}A${r + 3} ${r + 3} 0 0 1 ${X + r + 3} ${Y}V${Y + r + 12}`, { c: 'ink', w: 6 });
 them('c1-d3-5', { ten: 'Then giữ puli trên trục', bo: [{ F1: 2.4, F2: 0.9, R: 100, D: 30, b: 8, h: 7, l: 32 }, { F1: 3.2, F2: 1.2, R: 125, D: 40, b: 12, h: 8, l: 36 }, { F1: 1.9, F2: 0.7, R: 80, D: 24, b: 8, h: 7, l: 20 }], de: b => `Puli gắn trên trục, giữa puli và trục có một then thép hình hộp, nửa dưới nằm trong rãnh của trục, nửa trên nằm trong rãnh của puli. Kích thước của puli, trục, then và lực kéo của hai nhánh dây đai cho như hình. Then giữ cho puli không trượt quanh trục. Tính ứng suất cắt trung bình trong then.`, nhac: () => 'Mô men của một lực quanh tâm trục bằng lực nhân khoảng cách từ tâm tới đường của lực đó. Puli không trượt quanh trục, nên mô men của dây đai và mô men của lực trên then bằng nhau.', cuoi: [[3, '*τ* trong then']],
-  hinh: (b, gon) => hinh(gon ? '(a) Puli, trục và then nhìn dọc theo trục, (b) then nhìn gần.' : '(a) Puli, trục và then nhìn dọc theo trục, (b) then nhìn gần, (c) các lực có mô men quanh tâm trục.', [0, 0, 752, gon ? 372 : 618], k => {
+  hinh: (b, gon) => hinh(gon ? '(a) Puli, trục và then nhìn dọc theo trục, (b) then nhìn gần.' : '(a) Puli, trục và then nhìn dọc theo trục, (b) then nhìn gần, (c) các lực có mô men quanh tâm trục.', [2, 0, 700, gon ? 372 : 618], k => {
     const X = 180, Y = 138, r = 108, rt = b.D * 1.2, kb = b.b * 1.5, kh = b.h * 2.2; day(k, X, Y, r).tron(X, Y, r, { f: 'vat2' }).tron(X, Y, rt).hcn(X - kb / 2, Y - rt - kh / 2, kb, kh, { f: 'panel' }).duong(`M${f(X - kb / 2)} ${f(Y - rt)}h${f(kb)}`, { c: 'ink', w: 1.4 }).tron(X, Y, 3, { f: 'ink' });
     for (const [s, t] of [[1, `*F*_{1} = ${b.F1} kN`], [-1, `*F*_{2} = ${b.F2} kN`]]) k.ten(X + s * (r + 3), Y + r + 8, X + s * (r + 3), Y + r + 70, 'p', 4.5, 18).chu(X + s * (r + 3), Y + r + 96, t, { c: 'p', a: 'giua' });
     const u = Math.cos(.6), v = Math.sin(.6); k.ten(X, Y, X - r * u, Y + r * v, 'mut', 1.6, 10).chu(X, Y + 86, `*R* = ${b.R} mm`, { a: 'giua' });
-    k.chi(X + r + 34, Y + 44, X + rt * .98, Y + rt * .2, `*D* = ${b.D} mm`, { dx: 6 });
-    k.tron(X, Y - rt, 25, { f: 'none', c: 'mut', w: 2, da: '6 4' }).ten(X + 25, Y - rt - 4, 462, 92, 'mut', 1.6, 11);
+    k.chi(X + r + 24, Y + 104, X + rt * .98, Y + rt * .2, `*D* = ${b.D} mm`, { dx: 6 });
+    k.tron(X, Y - rt, 25, { f: 'none', c: 'mut', w: 2, da: '6 4' }).ten(X + 25, Y - rt - 4, 436, 80, 'mut', 1.6, 11);
     /* (b) đầu then quay về phía người xem, cạnh dài chạy vào trong theo chiều của trục */
-    const Q = H.P3(500, 190), w = b.b * 7, h = b.h * 9, l = b.l * 4.2; H.hop(k, Q, 0, w, l, 0, h); H.dut(k, 'M' + [Q(0, 0, h / 2), Q(w, 0, h / 2), Q(w, l, h / 2)].map(p => p.map(f).join(' ')).join('L'), { c: 'ink' });
-    H.kt(k, 500, 500 + w, 214, `*b* = ${b.b} mm`); k.ktd(190 - h, 190, 484, '').chu(472, 196 - h / 2, `*h* = ${b.h} mm`, { a: 'phai' }); H.ktsau(k, Q, w, l, 0, `*l* = ${b.l} mm`); k.chu(X, 364, '(a)', { a: 'giua' }).chu(560, 300, '(b)', { a: 'giua' }); if (gon) return;
+    const Q = H.P3(470, 166), w = b.b * 5.8, h = b.h * 9, l = b.l * 3.3; H.hop(k, Q, 0, w, l, 0, h); H.dut(k, 'M' + [Q(0, 0, h / 2), Q(w, 0, h / 2), Q(w, l, h / 2)].map(p => p.map(f).join(' ')).join('L'), { c: 'ink' });
+    H.kt(k, 470, 470 + w, 188, `*b* = ${b.b} mm`); k.ktd(166 - h, 166, 454, '').chu(442, 172 - h / 2, `*h* = ${b.h} mm`, { a: 'phai' }); H.ktsau(k, Q, w, l, 0, `*l* = ${b.l} mm`); k.chu(X, 364, '(a)', { a: 'giua' }).chu(530, 282, '(b)', { a: 'giua' }); if (gon) return;
     const c = [300, 494], e = 82, d = 26; k.tron(...c, e, { f: 'vat2' }).tron(...c, d, { f: 'bg' }).tron(...c, 4, { f: 'ink' }).ten(c[0] + e, c[1], c[0] + e, c[1] + 76, 'p', 4.5, 18).chu(c[0] + e + 12, c[1] + 68, '*F*_{1}', { c: 'p' }).ten(c[0] - e, c[1], c[0] - e, c[1] + 76, 'p', 4.5, 18).chu(c[0] - e - 12, c[1] + 68, '*F*_{2}', { c: 'p', a: 'phai' }).ten(c[0], c[1] - d, c[0] - 58, c[1] - d, 'v', 4.5, 18).chu(c[0] - 46, c[1] - d - 14, '*V*', { c: 'v' });
     k.duong(`M${c[0] + 6} ${c[1] - d}h128M${c[0] + 6} ${c[1]}h128`, { c: 'mut', w: 1.2 }); H.ktd(k, c[1] - d, c[1], c[0] + 122, '*D*/2', 1); H.kt(k, c[0], c[0] + e, c[1] + 42, '*R*', 'duoi', { doc: 40 }); k.chu(c[0], 612, '(c)', { a: 'giua' });
   }),
@@ -194,11 +194,11 @@ them('c1-d4-3', { ten: 'Thùng hàng có dây neo', bo: [{ W: 5, al: 70, be: 25,
     B(['Đường kính nhỏ nhất của dây *BC* bằng bao nhiêu?', 'Làm giống dây *AB*, nhưng dùng lực của dây *BC*.'], '*A* = [[*N*_{BC}|*σ*_{allow}]], *d* = #{[[4*A*|π]]}', 'mm', b => dk(nBC(b), sc(b)), b => `*A* = [[${ng(nBC(b) * 1e3)}|${so(sc(b))}]] = ${so(nBC(b) * 1e3 / sc(b))} mm², *d* = #{[[4 · ${so(nBC(b) * 1e3 / sc(b))}|π]]}`, [b => dk(nBC(b), sc(b)) / 2, b => dk(nBC(b), b.sf), b => dk(nAB(b), sc(b)), b => dk(n1(b) * r(b), sc(b))], ['Đề hỏi đường kính, gấp đôi số này.', 'Khi chọn kích thước thì chia cho mức cho phép.', 'Hai dây chịu lực khác nhau, mỗi dây dùng lực của dây đó.', 'Dây *BC* cũng kéo nút *B* xuống, nên lực trong cả hai dây đều lớn hơn.'])] });
 }
 /* giá gắn tường có thanh kéo xiên. c: chỗ nối thanh xiên, a: chỗ đặt tải, kich: các kích thước [x, chữ], noi, tuong: tên hai đầu thanh xiên; bang: treo bảng, nếu không thì treo móc cẩu */
-const gia = (b, gon, o) => { const s = Math.min(290 / b.L, 176 / (o.c * Math.tan(b.al * R))), x0 = 70, cao = o.c * s * Math.tan(b.al * R), y = Math.max(cao + 50, 158), X = m => x0 + m * s, h = y + 210, y2 = h + 112, xC = X(o.c), xP = X(o.a), B1 = X(b.L), U = 530, e = Math.max(0, y - 150);
-  return hinh(o.ct + (gon ? '.' : `, (c) các lực đặt lên thanh *AB*.`), [0, 0, 640, gon ? h : h + 250], k => {
+const gia = (b, gon, o) => { const s = Math.min(290 / b.L, 176 / (o.c * Math.tan(b.al * R))), x0 = 70, cao = o.c * s * Math.tan(b.al * R), y = Math.max(cao + 50, 158), X = m => x0 + m * s, h = y + 226, y2 = h + 98, xC = X(o.c), xP = X(o.a), B1 = X(b.L), U = 530, e = Math.max(0, y - 150);
+  return hinh(o.ct + (gon ? '.' : `, (c) các lực đặt lên thanh *AB*.`), [0, 0, 640, gon ? h : h + 236], k => {
     H.nen(k, x0 - 18, y - cao - 34, 18, cao + 76, 'phai'); H.thanh(k, xC, y, x0, y - cao, 6); k.hcn(x0, y - 8, B1 - x0 + 10, 16); H.khop(k, x0, y); H.khop(k, x0, y - cao); H.khop(k, xC, y);
     k.chu(x0 + 10, y + 32, '*A*').chu(x0 + 16, y - cao - 12, `*${o.tuong}*`).chu(xC + (o.noi === 'B' ? 16 : 6), y - 16, `*${o.noi}*`); if (o.noi !== 'B') k.chu(B1 + 14, y - 12, '*B*');
-    H.goc(k, xC, y, 50, 180, 180 + b.al); k.chu(xC - 56, y - 15, `*α* = ${b.al}°`, { a: 'phai' });
+    H.goc(k, xC, y, 50, 180, 180 + b.al); k.chu(xC - Math.max(56, 54 / Math.tan(b.al * R)), y - 14, `*α* = ${b.al}°`, { a: 'phai' });
     if (o.bang) k.duong(`M${f(xP)} ${y + 8}v16`, { c: 'ink' }).hcn(xP - 42, y + 24, 84, 30, { f: 'vat2' }).ten(xP, y + 55, xP, y + 104, 'p', 4.5, 18).chu(xP - 14, y + 96, `*P* = ${b.P} kN`, { c: 'p', a: 'phai' });
     else k.hcn(xP - 20, y + 10, 40, 10, { f: 'vat2' }).duong(`M${f(xP)} ${y + 20}v16a8 8 0 1 1 -8 8`, { c: 'ink', w: 3 }).ten(xP, y + 56, xP, y + 106, 'p', 4.5, 18).chu(xP + 14, y + 98, '*P*', { c: 'p' });
     H.kt(k, x0, X(o.kich[0][0]), y + 128, o.kich[0][1]); H.kt(k, x0, B1, y + 176, `*L* = ${b.L} m`); H.chot(k, U, e + 4, `Thanh *${o.noi === 'B' ? 'BC' : 'CD'}*`, 'Thanh *AB*', `Chốt *${o.noi}*`); k.chu((x0 + B1) / 2, h - 2, '(a)', { a: 'giua' }).chu(U, h - 2, '(b)', { a: 'giua' });
@@ -265,7 +265,7 @@ them('c1-d5-3', { ten: 'Đèn treo bằng một dây xiên và một dây ngang'
 {
 const A = b => (b.b - 2 * b.d) * b.t, P1 = b => b.s * A(b) / 1e3, P2 = b => 2 * b.ta * tron(b.d) / 1e3, Pn = b => Math.min(P1(b), P2(b));
 them('c1-d5-4', { ten: 'Hai tấm thép nối bằng hai bu lông', bo: [{ b: 100, t: 6, d: 16, s: 110, ta: 120 }, { b: 120, t: 10, d: 18, s: 120, ta: 110 }, { b: 80, t: 5, d: 14, s: 130, ta: 125 }], de: b => `Hai tấm thép cùng rộng ${b.b} mm, dày ${b.t} mm, chồng lên nhau và nối bằng hai bu lông đường kính ${b.d} mm. Hai bu lông xếp ngang, tức là hai lỗ cùng nằm trên một hàng vuông góc với lực kéo. Đường kính lỗ coi bằng đường kính bu lông. Hai tấm bị kéo về hai phía bằng lực *P*, hai bu lông chịu lực bằng nhau. Ứng suất kéo trong tấm thép không được vượt ${b.s} MPa, ứng suất cắt trong bu lông không được vượt ${b.ta} MPa. Tìm lực *P* lớn nhất.`, cuoi: [[3, '*P* lớn nhất']],
-  hinh: (b, gon) => hinh(gon ? 'Hai tấm thép nối bằng hai bu lông.' : '(a) Mối nối, (b) mặt cắt của một tấm tại hàng lỗ.', [0, 0, 700, gon ? 224 : 404], k => {
+  hinh: (b, gon) => hinh(gon ? 'Hai tấm thép nối bằng hai bu lông.' : '(a) Mối nối, (b) mặt cắt của một tấm tại hàng lỗ.', [18, 0, 700, gon ? 224 : 404], k => {
     const T = b.t * 1.4 + 14, { Q, W, x1, x2 } = chong(k, b, { T, F: '*P*' }), c = (x1 + x2) / 2, r = b.d * .85; H.tru(k, Q, c, W * .77, 2 * T, r, 11); H.tru(k, Q, c, W * .23, 2 * T, r, 11);
     const e = Q(c - r, W * .77, 2 * T + 8); k.ten(e[0] - 52, e[1] - 12, e[0] - 3, e[1], 'mut', 1.4, 9).chu(e[0] - 58, e[1] - 6, `*d* = ${b.d} mm`, { a: 'phai' }); const a = Q(0, 0, 0); H.ktd(k, f(a[1] - T), a[1], f(a[0] - 16), '', 1).chu(a[0] - 8, a[1] + 26, `*t* = ${b.t} mm`); if (gon) return;
     const s = 400 / b.b, x = 150, y = 300, h = 44, l = b.d * s, t1 = 100 - l / 2, o = [[x, t1], [x + 100 + l / 2, 200 - l], [x + 300 + l / 2, t1]]; for (const [X, w] of o) H.nen(k, X, y, w, h, 'tren').hcn(X, y, w, h, { f: 'none' }); k.duong(`M${x} ${y}h400M${x} ${y + h}h400`, { c: 'ink', w: 1.2 });
@@ -283,7 +283,7 @@ them('c1-d5-4', { ten: 'Hai tấm thép nối bằng hai bu lông', bo: [{ b: 10
 {
 const A = b => b.s * b.a / b.c, E = b => b.s * b.e / b.c;
 them('c1-d6-2', { ten: 'Đòn kéo dây và nén khối cao su', bo: [{ a: 200, c: 500, e: 150, l: 800, h: 60, s: 6 }, { a: 150, c: 600, e: 200, l: 500, h: 40, s: 8 }, { a: 240, c: 400, e: 100, l: 900, h: 50, s: 3 }], de: b => `Đòn cứng *ABC* nằm ngang, quay được quanh khớp *B*. Bên trái khớp, *AB* dài ${b.a} mm. Bên phải khớp, *BC* dài ${b.c} mm. Đầu *A* buộc dây ni lông *AD* thẳng đứng, dài ${b.l} mm, đầu *D* gắn chặt xuống sàn. Dưới đòn, tại *E* cách *B* ${b.e} mm về bên phải, có khối cao su cao ${b.h} mm vừa chạm đòn. Ấn đầu *C* xuống ${b.s} mm. Tính biến dạng dài của dây *AD* và của khối cao su, dài ra thì dương, ngắn lại thì âm.`, cuoi: [[1, '*ε* của dây *AD*'], [3, '*ε* của khối cao su']],
-  hinh: b => hinh('Đòn *ABC*, dây *AD* và khối cao su.', [0, 0, 680, 362], k => {
+  hinh: b => hinh('Đòn *ABC*, dây *AD* và khối cao su.', [-16, 0, 700, 362], k => {
     const s = 430 / (b.a + b.c), xA = 124, xB = xA + b.a * s, xC = xB + b.c * s, xE = xB + b.e * s, y = 140, d = 340, z = 56; H.nen(k, 60, d, 560, 16, 'tren'); k.duong(`M${f(xB)} ${y}l26 ${d - y}h-52Z`, { f: 'vat2', c: 'ink' }).duong(`M${f(xA)} ${y}V${d}`, { c: 'e', w: 4 }).hcn(xE - 30, 206, 60, d - 206, { f: 'vat2' }).hcn(xE - 24, y + 8, 48, 206 - y - 8, { f: 'et' });
     H.dut(k, `M${f(xA)} ${f(y - z * b.a / b.c)}L${f(xC)} ${y + z}`, { c: 'ink' }); k.hcn(xA - 8, y - 8, xC - xA + 16, 16); H.khop(k, xB, y); k.tron(xE, y + 8, 3, { f: 'ink' });
     k.chu(xA - 14, y + 10, '*A*', { a: 'phai' }).chu(xB, y - 16, '*B*', { a: 'giua' }).chu(xE, y - 16, '*E*', { a: 'giua' }).chu(xC, y - 16, '*C*', { a: 'giua' }).chu(xA - 12, d - 8, '*D*', { a: 'phai' }).chu(xA - 12, 262, `*l* = ${b.l} mm`, { a: 'phai' }).ten(xE + 48, 218, xE + 25, 194, 'mut', 1.4, 9).chu(xE + 52, 230, `*h* = ${b.h} mm`).ten(xC + 18, y, xC + 18, y + z, 'e', 3.5, 14).chu(xC + 28, y + 44, `*s* = ${b.s} mm`, { c: 'e' });

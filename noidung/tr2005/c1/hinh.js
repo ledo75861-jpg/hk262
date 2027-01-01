@@ -2,7 +2,7 @@
 (() => {
 const f = HK.f, R = Math.PI / 180, net = ds => 'M' + ds.map(p => `${f(p[0])} ${f(p[1])}`).join('L') + 'Z';
 /* bề rộng của chữ trong hình ở cỡ chữ điện thoại */
-const rong = t => t.replace(/[*{}_]/g, '').length * 11.4, KX = .46, KY = .34;
+const rong = t => t.replace(/[*{}_]/g, '').length * 11.8 + 6, KX = .46, KY = .34;
 const H = HK.h1 = { net, rong,
   /* nền gạch chéo, canh: cạnh nào chạm vật ('duoi', 'tren', 'phai', 'trai') */
   nen(k, x, y, w, h, canh) {
@@ -16,7 +16,7 @@ const H = HK.h1 = { net, rong,
   kt(k, x1, x2, y, t, noi = 'duoi', o = {}) {
     const w = rong(t); if (x2 - x1 > w + 44) return k.kt(x1, x2, y, t, { g: w / 2 + 5, ...o });
     const m = (x1 + x2) / 2; k.duong(`M${f(x1)} ${y - (o.doc ?? 14)}V${y + 8}M${f(x2)} ${y - (o.doc ?? 14)}V${y + 8}`, { c: 'mut', w: 1.2 }).ten(m, y, x1, y, 'mut', 1.4, 9).ten(m, y, x2, y, 'mut', 1.4, 9);
-    return noi === 'phai' ? k.chu(x2 + 9, y + 7, t) : noi === 'trai' ? k.chu(x1 - 9, y + 7, t, { a: 'phai' }) : k.chu(m, noi === 'tren' ? y - 9 : y + 26, t, { a: 'giua' });
+    return noi === 'phai' ? k.chu(x2 + 9, y + 7, t) : noi === 'trai' ? k.chu(x1 - 9, y + 7, t, { a: 'phai' }) : k.chu(m, noi === 'tren' ? y - 13 : y + 29, t, { a: 'giua' });
   },
   /* kích thước đứng; ben: đặt chữ bên phải đường kích thước */
   ktd(k, y1, y2, x, t, ben) { if (!ben && Math.abs(y2 - y1) > 52) return k.ktd(y1, y2, x, t); const m = (y1 + y2) / 2; return k.duong(`M${x - 8} ${f(y1)}H${x + 8}M${x - 8} ${f(y2)}H${x + 8}`, { c: 'mut', w: 1.2 }).ten(x, m, x, y1, 'mut', 1.4, 9).ten(x, m, x, y2, 'mut', 1.4, 9).chu(x + 12, m + 7, t); },
