@@ -537,6 +537,41 @@ def giai8(q, b):
         tong = (N * d + b['P'] * u) / b['P']; return [N, d, tong - u, u, tong]
     if q == 'c8-b7': v, t, R = dam8(L, w=b['w'], giu=ng + [(L, 0)]); return [R(L), R(0), R(0, 1)]
     if q == 'c8-giua': v, t, R = dam8(L, w=b['w'], giu=goi + [(L / 2, 0)]); return [R(L / 2), R(0), R(0) * L / 2 - b['w'] * (L / 2) ** 2 / 2]
+    return giai8_moi(q, b)
+def giai8_moi(q, b):
+    # câu soạn thêm của chương 8: cộng dồn độ cong từng lát rồi chỉnh hai hằng số theo chỗ giữ (web tích phân ra công thức), dầm siêu tĩnh giải bằng phần tử hữu hạn dam8
+    L = b.get('L'); EI = b.get('EI'); e = 1e-9
+    if 'h' in b: n = 20000; dy = b['h'] / n; In = 2 * sum(b['b'] * dy * ((i + .5) * dy) ** 2 for i in range(n // 2)) / 1e6; EI = b['E'] * In
+    def cong(M, L, giu, n=6000):
+        # giu: [x] là gắn chặt tại x, [x1, x2] là hai gối. Trả về EIv, EIθ
+        h = L / n; t = z = 0; Z = [0]; T = [0]
+        for i in range(n): k = M((i + .5) * h); z += t * h + k * h * h / 2; t += k * h; Z.append(z); T.append(t)
+        v = lambda x: (lambda u: Z[int(u)] + (Z[min(n, int(u) + 1)] - Z[int(u)]) * (u - int(u)))(min(n, x / h)); g = lambda x: (lambda u: T[int(u)] + (T[min(n, int(u) + 1)] - T[int(u)]) * (u - int(u)))(min(n, x / h))
+        c1 = -g(giu[0]) if len(giu) == 1 else -(v(giu[1]) - v(giu[0])) / (giu[1] - giu[0]); c2 = -v(giu[0]) - c1 * giu[0]
+        return (lambda x: v(x) + c1 * x + c2), (lambda x: g(x) + c1)
+    if q == 'c8-d1-2':
+        A, _, _, V, M = dam5(L, [(b['a'], b['P']), (L - b['a'], b['P'])], goi=(0, L)); v = cong(M, L, [0, L])[0]; d = L / 20; return [A, M(L / 2), In, EI, EI / ((v(L / 2 + d) - 2 * v(L / 2) + v(L / 2 - d)) / d ** 2)]  # độ cong đo từ đường võng
+    if q == 'c8-d1-3':
+        # ứng suất lấy từ biến dạng: mặt ngoài dài hơn trục trung hòa
+        R = b['D'] / 2; r = (R + R + b['t']) / 2; s = b['E'] * 1e3 * ((R + b['t']) / r - 1); n = 2000; y = [(-.5 + (i + .5) / n) * b['t'] for i in range(n)]; return [r, sum(b['b'] * b['t'] / n * u * u for u in y), sum(s * u / (b['t'] / 2) * u * b['b'] * b['t'] / n for u in y) / 1e3, s]
+    if q == 'c8-d2-2': v, t, R = dam8(L, w=b['w'], giu=[(0, 0), (0, 1)]); return [R(0), -R(0, 1), EI, t(L) / EI, v(L) / EI * 1e3]
+    if q == 'c8-d2-3': M = lambda x: b['P'] * (L - x) - b['M0']; v, t = cong(M, L, [0]); return [M(0), t(L) / EI, v(L) / EI * 1e3]
+    if q == 'c8-d2-4': v, t, R = dam8(L, [(0, b['P'])], b['w'], [(L, 0), (L, 1)]); return [R(L, 1), t(0), v(0), t(0) / EI, v(0) / EI * 1e3]
+    if q == 'c8-d3-4': v, t, R = dam8(L, [(b['a'], b['P1']), (b['b'], b['P2'])], giu=[(0, 0), (L, 0)], them=[L / 2]); return [R(0), t(0), v(L / 2) / EI * 1e3]
+    if q == 'c8-d4-1': L = b['l'] + b['e']; A, _, _, V, M = dam5(L, [(b['a'], b['P'])], [(b['l'], L, b['w'])], goi=(0, b['l'])); v, t = cong(M, L, [0, b['l']]); return [A, V(b['l'] + e) - V(b['l'] - e), t(0), v(b['l'] + b['e'] / 2) / EI * 1e3]
+    if q == 'c8-d4-2':
+        L = b['l'] + b['e']; v, t, R = dam8(L, [(L, b['P'])], giu=[(0, 0), (b['l'], 0)]); f = lambda x: dam8(L, [(L, b['P'])], giu=[(0, 0), (b['l'], 0)], them=[x]); lo, hi = .01, b['l'] - .01
+        for _ in range(50): m = (lo + hi) / 2; lo, hi = (m, hi) if f(m)[1](m) > 0 else (lo, m)
+        return [R(0), t(0), lo, f(lo)[0](lo) / EI * 1e3, v(L) / EI * 1e3]
+    if q == 'c8-d4-3': L = b['l'] + b['e']; v, t, R = dam8(L, [(b['a'], b['P'])], giu=[(0, 0), (b['l'], 0)]); return [R(0), t(0), t(b['l']) / EI, v(L) / EI * 1e3]
+    if q == 'c8-d4-4': L = b['c'] + b['l']; v, t, R = dam8(L, [(0, b['P'])], giu=[(b['c'], 0), (L, 0)]); return [R(b['c']), t(0), v(0), v(0) / EI * 1e3]
+    if q == 'c8-d4-5':
+        L = b['l'] + b['e']; f = lambda w: dam8(L, w=w, giu=[(0, 0), (b['l'], 0)]); v, t, R = f(1); return [R(0), t(0), v(L), EI, dai4(lambda w: -f(w)[0](L) / EI * 1e3 - b['Δ'], 0, 100)]
+    if q == 'c8-d5-5': f = lambda w, T: dam8(L, [(L, -T)], w, [(0, 0), (0, 1)])[0](L) / EI * 1e3; return [EI, -f(b['w'], 0), f(0, b['T']), f(b['w'], b['T'])]
+    if q == 'c8-d6-3':
+        P = [(b['a'], b['P'])]; v, t, R = dam8(L, P, giu=[(0, 0), (0, 1), (L, 0)]); M = lambda x: -R(0, 1) + R(0) * x - b['P'] * max(0, x - b['a']); return [-dam8(L, P, giu=[(0, 0), (0, 1)])[0](L), R(L), R(0, 1), M(b['a']), max(abs(M(L * i / 6000)) for i in range(6001))]
+    if q == 'c8-d6-4':
+        f = lambda B: -dam8(L, [(L, -B)], b['w'], [(0, 0), (0, 1)])[0](L) / EI * 1e3; B = dai4(lambda B: b['Δ'] - f(B), 0, 1e3); assert f(0) > b['Δ']; return [f(0), f(0) - f(B), B, dam8(L, [(L, -B)], b['w'], [(0, 0), (0, 1)])[2](0, 1)]
 def cung9(nut, thanh, giu, P, A):
     """Giàn giải bằng ma trận độ cứng (web cân bằng nút rồi lấy đạo hàm). Trả về lực dọc kN và độ dời mm."""
     N = list(nut); n = 2 * len(N); K = [[0] * n for _ in range(n)]; f = [0] * n
