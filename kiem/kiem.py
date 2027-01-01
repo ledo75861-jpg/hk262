@@ -399,6 +399,30 @@ def giai6(q, b):
         c = next(i for i in range(10, 5000, 10) if us(i) <= b['s']); t = truot6(cn6(c, b['k'] * c), abs(V(e)), b['k'] * c / 2) / c; assert t <= b['ta'], (q, b, t); return [m, m * 1e3 / b['s'], x, t]
     if q == 'c6-tai':
         P = 1000.; g, I, du, _, _, _ = cat6(cn6(b['b'], b['h']), dam5(L, [(L / 2, P)], goi=(0, L))[4](L / 2)); P *= b['s'] / du; return [I / g / 1e3, P / 2 * L / 2, P]  # thử một tải rồi nhân theo tỉ lệ
+    return giai6_moi(q, b)
+def giai6_moi(q, b):
+    # câu soạn thêm của chương 6: nội lực lấy từ dam5, mặt cắt chia lát bằng cat6, ứng suất cắt lấy từ lực trượt giữa hai mặt cắt (truot6). Tải lớn nhất: đặt tải 1 kN rồi nhân theo tỉ lệ
+    e = 1e-7; g_ = b.get; L = g_('L') or g_('l', 0) + g_('e', 0); do = lambda f, L: max(abs(f(min(L * i / 6000 + s, L))) for i in range(6001) for s in (-e, e) if 0 < L * i / 6000 + s < L)
+    def chI(h, tf): return (lambda y: b['b'] if y < tf or y > h - tf else b['tw']), h
+    def chT(): return (lambda y: b['tw'] if y < b['h'] else b['b']), b['h'] + b['tf']
+    def hop(h, tn, td): return (lambda y: b['b'] if y < tn or y > h - tn else 2 * td), h
+    def mot(P): return dam5(L, [(b['a'], P)], goi=(0, L))
+    if q == 'c6-d1-5': A, _, _, V, M = dam5(L, [(L, b['P'])], [(0, b['l'], b['w'])], goi=(0, b['l'])); m = do(M, L); _, I, du, *_ = cat6(chI(b['h'], b['tf']), m); return [A, max(M(b['l'] * i / 6000) for i in range(6000)), M(b['l']), m, I / 1e6, du]
+    if q == 'c6-d2-3': _, _, _, V, M = dam5(L, w=[(0, L, b['w'])]); m = do(M, L); g, I, du, tr, *_ = cat6(((lambda y: 2 * b['tw'] if y < b['h'] else b['b']), b['h'] + b['tf']), m); return [m, g, I / 1e6, tr, du]
+    if q == 'c6-d2-4': _, _, _, V, M = dam5(L, [(b['a'], b['P']), (L, b['Q'])], goi=(0, b['l'])); D, B = M(b['a']), M(b['l']); g, I, d1, t1, *_ = cat6(chT(), D); d2, t2 = cat6(chT(), B)[2:4]; return [D, B, g, I / 1e6, d1, -t2, max(d1, -t2)]
+    if q == 'c6-d3-3': A, _, _, V, M = dam5(L, [(b['a'], b['P'])], [(b['l'], L, b['w'])], goi=(0, b['l'])); v = abs(V((b['a'] + b['l']) / 2)); s = cn6(b['b'], b['h']); t = lambda y: truot6(s, v, y) / b['b']; return [A, v, cat6(s)[1] / 1e6, t(b['h'] - b['y1']), t(b['h'] / 2), t(b['y2'])]
+    if q == 'c6-d3-4': A = dam5(L, [(L, b['P'])], [(0, L, b['w'])])[0]; s = chI(b['h'], b['tf']); I = cat6(s)[1]; a, c = (truot6(s, A, y) for y in (b['h'] - b['tf'], b['h'] / 2)); return [A, I / 1e6, a * I / A / 1e6, a / b['b'], a / b['tw'], c * I / A / 1e6, c / b['tw']]
+    if q == 'c6-d3-5': A = dam5(L, w=[(0, L, b['w'])], goi=(0, L))[0]; s = hop(b['h'], b['t'], b['t']); I = cat6(s)[1]; c = truot6(s, A, b['h'] / 2); return [A, I / 1e6, c * I / A / 1e6, c / b['t'] / 2]
+    if q == 'c6-d4-3': _, _, _, V, M = mot(b['P']); v = do(V, L); H = b['h'] + 2 * b['tf']; s = hop(H, b['tf'], b['tw']); I = cat6(s)[1]; c = truot6(s, v, H - b['tf']); return [v, I / 1e6, c * I / v / 1e6, c, next(x / 100 for x in range(1, 10 ** 6) if c * x / 100 / 2 >= b['F'] - 1e-6)]
+    if q == 'c6-d4-4': _, _, _, V, M = dam5(L, [(L / 2, b['P'])], goi=(0, L)); v = do(V, L); s = cn6(b['b'], b['n'] * b['t']); I = cat6(s)[1]; c = truot6(s, v, (b['n'] - 1) * b['t']); return [v, I / 1e6, c * I / v / 1e6, c / b['b']]
+    if q in ('c6-d5-3', 'c6-d5-4'):
+        if q == 'c6-d5-3': A, _, _, V, M = mot(b['P']); m, v = do(M, L), do(V, L); u = lambda h: m * 1e6 * (h / 2) / (b['b'] * h ** 3 / 12); t = lambda h: v * 1e3 * (b['b'] * h / 2 * h / 4) / (b['b'] * h ** 3 / 12) / b['b']
+        else: A, _, _, V, M = dam5(L, [(b['a'], b['P']), (L, b['Q'])], goi=(0, b['l'])); m, v = do(M, L), do(V, L); u = lambda d: m * (d / 2) / (math.pi * (d / 2) ** 4 / 4); t = lambda d: v * (2 * (d / 2) ** 3 / 3) / (math.pi * (d / 2) ** 4 / 4) / d
+        x, y = dai4(lambda z: b['cp'] - u(z), 2, 2000), dai4(lambda z: b['ta'] - t(z), 2, 2000); return [v, m, x, y, max(x, y)] if q == 'c6-d5-3' else [M(b['a']) / 1e3, M(b['l']) / 1e3, x, v, y, max(x, y)]
+    _, _, _, V, M = mot(1.0); m, v = do(M, L), do(V, L)
+    if q == 'c6-d6-2': s = cn6(b['b'], b['h']); x, y = b['cp'] / cat6(s, m)[2], b['ta'] / (truot6(s, v, b['h'] / 2) / b['b']); return [m, v, x, y, min(x, y)]
+    if q == 'c6-d6-3': g, I, du, tr, *_ = cat6(((lambda y: b['b'] if y < b['tf'] else b['tw']), b['h'] + b['tf']), m); x, y = b['sk'] / du, b['sn'] / tr; return [g, I / 1e6, x * m, y * m, min(x, y)]
+    if q == 'c6-d6-4': H = b['h'] + 2 * b['tf']; s = chI(H, b['tf']); _, I, du, *_ = cat6(s, m); x, y, z = b['cp'] / du, b['ta'] / (truot6(s, v, H / 2) / b['tw']), b['F'] / (truot6(s, v, H - b['tf']) * b['s']); return [m, v, I / 1e6, x, y, z, min(x, y, z)]
 def dam8(L, P=(), w=0, giu=(), them=()):
     """Độ võng bằng phần tử hữu hạn (ma trận độ cứng), web thì tích phân M. Trả về EIv, EIθ tại các nút và phản lực tại chỗ giữ. giu: [(x, 0 giữ v | 1 giữ θ)]"""
     X = sorted({0, L, *(p[0] for p in P), *(g[0] for g in giu), *them}); n = 2 * len(X); K = [[0.0] * n for _ in range(n)]; F = [0.0] * n
