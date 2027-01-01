@@ -1,7 +1,7 @@
 /* Bài giảng của từng câu ở trang luyện tập. Câu cần nhiều bài thì ghi bài sau cùng cần đọc. Mỗi dòng: chương, bài, các câu */
 HK.veBai = Object.fromEntries([
   ['c1', 1, 'chbd'], ['c1', 2, 'do2 thanh ts1 den ch1 ch2 d1-2 d1-3 d1-4 d2-3'], ['c1', 3, 'don doi ts2 chot ch3 d2-4 d3-3 d3-4 d3-5'], ['c1', 4, 'dk ts3 ch5 d4-2 d4-3 d4-4 d5-1 d5-2 d5-3 d5-4'], ['c1', 5, 'day ch4 d6-2 d6-3 d6-4'], ['c1', 6, 'goc ch6 d7-2 d7-3'],
-  ['c2', 1, 'ch2'], ['c2', 2, 'do2 thanh E ts1 ch1 ch4 ch5'], ['c2', 3, 'du ts2 ch3'], ['c2', 4, 'cp dk'], ['c2', 5, 'poat ts3 ch6'], ['c2', 6, 'nu dem'],
+  ['c2', 1, 'ch2'], ['c2', 2, 'do2 thanh E b2 ts1 ch1 ch4 ch5 d1-4 d2-3 d2-4'], ['c2', 3, 'du ts2 ch3 d3-2 d3-3'], ['c2', 4, 'cp dk d4-3 d4-4'], ['c2', 5, 'poat ts3 ch6 d5-2 d5-3 d5-4'], ['c2', 6, 'nu dem d1-3 d6-2 d6-3 d6-4'],
   ['c3', 1, 'do2 thanh ts1 treo ch1'], ['c3', 2, 'cap ch2 ch3'], ['c3', 3, 'hai ts2 tc ch4'], ['c3', 4, 'cot ch5'], ['c3', 5, 'nhiet ts3 ch6'], ['c3', 6, 'lo tai ch7'],
   ['c4', 2, 'bdt'], ['c4', 3, 'do1 do2 truc dai rang ban ch1'], ['c4', 4, 'ts1 ong bdu ch5'], ['c4', 5, 'ts2 cs ch3'], ['c4', 6, 'goc ts3 ch2'], ['c4', 7, 'hai ch4'],
   ['c5', 2, 'ts1'], ['c5', 3, 'do1 hai bdv ch3'], ['c5', 4, 'do2 ts2'], ['c5', 5, 'phan bdm gop ch1 ch2'], ['c5', 6, 'tuong chia ts3 ch5'], ['c5', 7, 'mo ch4'],

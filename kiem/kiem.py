@@ -119,6 +119,44 @@ def giai2(q, b):
         dat = lambda d, gh: b['N'] * 1e3 / r2(d) <= gh; gian = lambda d: b['N'] * 1e3 * b['L'] / (b['E'] * 1e3 * r2(d)) <= b['dl']
         do = lambda f: next(x / 1000 for x in range(1, 100000) if f(x / 1000)); d1 = do(lambda d: dat(d, b['Y'] / b['fs'])); d2 = do(gian); d = max(d1, d2)
         return [b['N'] * 1e3 / r2(d1), b['N'] * 1e3 / r2(d2), b['N'] * 1e3 / r2(d), d]
+    return giai2_moi(q, b)
+def giai2_moi(q, b):
+    # câu soạn thêm của chương 2: dò tới khi khớp số đo, công trong một góc quay nhỏ, tọa độ, độ cứng lò xo
+    duong = lambda N, s: do(lambda d: N * 1e3 / r2(d) <= s, .01, 1000); M = 1e3
+    if q == 'c2-d1-3':
+        A = r2(b['d']); E = do(lambda E: b['F'] * M * b['L'] / (E * A) <= b['dl'], 1, 1e6); nu = do(lambda v: b['d'] * v * b['dl'] / b['L'] >= b['dd'], 0, 1)
+        # ô vuông cắt thuần túy: kéo σ một phương, nén σ phương kia, đường chéo giãn e thì γ = 2e
+        e = (1 + nu) / E; return [b['F'] * M / A, 1 - (b['L'] - b['dl']) / b['L'], E / M, (b['d'] + b['dd']) / b['d'] - 1, nu, 1 / (2 * e) / M]
+    if q == 'c2-d1-4':
+        t = b['s'] / (b['L'] * M); dl = t * b['c'] * M; N = b['P'] * b['s'] / dl; A = r2(b['d'])  # công của P bằng công của dây
+        E = do(lambda E: N * b['l'] * M / (E * A) <= dl, 1, 1e6); return [N, N / A, dl, dl / b['l'] / M, E / M]
+    if q == 'c2-d2-3':
+        C, D = (0, b['c']), (-b['e'], 0); l = math.dist(C, D); u = ((D[0] - C[0]) / l, (D[1] - C[1]) / l); N = -b['P'] * b['L'] / (u[0] * C[1] - u[1] * C[0]); A = r2(b['d']); assert N * M / A < b['Y']
+        return [l, N, N * M / A, sum(N * M * (l * M / 1000) / (b['E'] * M * A) for _ in range(1000))]
+    if q == 'c2-d2-4':
+        k = b['E'] * M * r2(b['d']) / (b['L'] * M); N = k * b['dl']; assert N / r2(b['d']) < b['Y']; return [b['dl'] / b['L'] / M, N / r2(b['d']), N, N / 9.81]
+    if q == 'c2-d3-2':
+        s = b['F'] * M / r2(b['d']); assert s > b['Y']; e = b['L'] / b['L0'] - 1; x = e; n = 1000
+        for _ in range(n): x -= s / n / (b['E'] * M)
+        return [s, e, e - x, x, b['L0'] * (1 + x) - b['L0']]
+    if q == 'c2-d3-3':
+        assert b['s'] > b['Y']; k = b['E'] * M / b['L0']; co = b['s'] / k; return [co / b['L0'], co, do(lambda x: x - b['s'] / k >= b['dp'], 0, 99)]
+    if q == 'c2-d4-3':
+        t = math.atan2(b['h'], b['a']); AB = b['P'] / math.sin(t); CB = AB * math.cos(t); k, n = b['uk'] / b['FS'], b['un'] / b['FS']; return [AB, CB, k, n, do(lambda A: AB * M / A <= k, 1, 1e5), do(lambda A: CB * M / A <= n, 1, 1e5)]
+    if q == 'c2-d4-4':
+        pt = 100 * b['Lf'] / b['L0'] - 100; h = b.get('Y') if pt >= 5 else b['U']; assert (pt >= 5) == ('Y' in b); return [pt, h, h / b['FS'], do(lambda d: b['F'] * M * b['FS'] / r2(d) <= h, .01, 1000)]
+    if q == 'c2-d5-2':
+        k = lambda F: F * M / r2(b['d']) / (b['E'] * M); F = do(lambda F: b['d'] * (1 + b['nu'] * k(F)) >= b['D'], 0, 1e4); return [b['D'] / b['d'] - 1, k(F), F * M / r2(b['d']), F, b['h'] * k(F)]
+    if q == 'c2-d5-3':
+        A = b['b'] * b['t']; k = lambda F: F * M / A / (b['E'] * M); F = do(lambda F: b['b'] * b['nu'] * k(F) >= b['db'], 0, 1e4); return [b['nu'] * k(F), k(F), F * M / A, F, b['t'] - b['t'] * (1 - b['nu'] * k(F))]
+    if q == 'c2-d5-4':
+        N = b['P'] - b['P'] * (b['L'] - b['a']) / b['L']; s = N * M / r2(b['d']); e = s / (b['E'] * M); return [N, s, e, b['nu'] * e, b['d'] * (1 + b['nu'] * e) - b['d']]
+    if q == 'c2-d6-2':
+        k = 2 * b['G'] * b['a'] * b['b'] / b['t']; x = b['P'] / k; return [k / 2 * x, k / 2 * x / b['a'] / b['b'], x / b['t'], x]
+    if q == 'c2-d6-3':
+        t = 1e-3; V = b['F'] * b['c'] * t / (b['a'] * t); k = b['G'] * b['l'] * b['b'] / b['h']; x = V / k; return [V, V / b['l'] / b['b'], x / b['h'], x]
+    if q == 'c2-d6-4':
+        h = do(lambda h: b['F'] * M / (4 * b['G'] * b['a'] * b['b'] / h) >= b['s'], .01, 1000); return [b['F'] * M / 4, b['F'] * M / (4 * b['a'] * b['b']), b['s'] / h, h]
 def giai3(q, b):
     # chương 3: giải bằng đường khác với web (công, độ cứng nút, cộng dồn từng đoạn nhỏ, dò dần)
     q = GOC.get(q, q)
