@@ -191,7 +191,7 @@ Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt c
 
 Mục tiêu: luyện xong thì tự giải được một đề chưa chia bước, như lúc đi thi.
 
-Chương đã bật ôn theo dạng (hiện mới có chương 1 của TR2005) thì "lần đầu" tính theo dạng, không theo từng câu: đã giải từng bước một câu của dạng thì mọi câu khác cùng dạng chỉ hiện ô đáp số cuối. Xem mục "Ôn theo dạng".
+Chương đã bật ôn theo dạng (hiện có chương 1 và chương 2 của TR2005) thì "lần đầu" tính theo dạng, không theo từng câu: đã giải từng bước một câu của dạng thì mọi câu khác cùng dạng chỉ hiện ô đáp số cuối. Xem mục "Ôn theo dạng".
 
 Một bài tính đi qua các lần làm:
 
@@ -202,7 +202,7 @@ Một bài tính đi qua các lần làm:
 
 Đếm bài đúng: bài có ô đáp số cuối chỉ được đếm khi người học tự ra đáp số, không mở từng bước (đúng ở lần sửa vẫn tính). Quy tắc này dùng cho nhãn từng bài, số đếm ở trang luyện tập và trang môn. Tiến độ lưu số lần tự giải đúng (`tu`) và ngày gần nhất (`ngay`). Bài giải từng bước xong thì nút chính là "Tự giải với số khác".
 
-Bật cách này cho một chương thì khai báo ở mọi bài tính của chương đó (hiện mới bật ở chương 1 của TR2005, mẫu là `noidung/tr2005/c1/luyen.js`):
+Bật cách này cho một chương thì khai báo ở mọi bài tính của chương đó (hiện bật ở chương 1 và chương 2 của TR2005, mẫu là `noidung/tr2005/c1/luyen.js`):
 
 - `cuoi`: các đáp số đề hỏi, mỗi đáp số gồm thứ tự bước (tính từ 0) và tên ghi cạnh ô. Tên không để lộ cách giải.
 - `de` có câu hỏi, chỉ hỏi kết quả cuối, không kể các bước ở giữa. Đáp số cuối dễ đoán (như chọn cỡ có sẵn) thì hỏi thêm con số tính ra ngay trước đó.
@@ -254,7 +254,7 @@ Mẫu để đối chiếu: c1-d2 lần nào cũng đúng thì gặp c1-d2-3, c1
 - Mỗi dạng mỗi ngày một câu, hai câu liền nhau thuộc hai dạng khác nhau. Câu có bước hẹn làm lại đi trước, câu khác cùng dạng lùi một ngày. Câu đã xếp vào việc hôm nay thì giữ nguyên tới hết ngày.
 - Làm sớm trước ngày hẹn: mức vẫn đổi theo kết quả. Đúng thì lịch giữ nguyên, sai thì về 2 ngày.
 - Vững dạng: qua mốc 25 ngày, đã tự giải đúng ít nhất một câu ở mức cao nhất, và dạng có `kieu` thì kiểu nào cũng tự giải đúng một câu. Chưa đủ thì cứ 25 ngày lại gặp một câu. Vững rồi thì không hẹn nữa.
-- Câu luyện một bước (c1-b1, c1-b2), bài làm dở, tìm bước sai và trắc nghiệm phụ không thuộc dạng nào, không tính là một lần gặp dạng.
+- Câu luyện một bước (c1-b1, c1-b2, c2-b1), bài làm dở, tìm bước sai và trắc nghiệm phụ không thuộc dạng nào, không tính là một lần gặp dạng.
 - Lúc đang làm không hiện tên dạng, không ghi câu lấy từ nguồn nào. Làm xong thì hiện dòng "Nhận ra khi" (`nhan`).
 - Trang luyện tập có nút "Lấy câu kế tiếp", mỗi lần một câu: câu tới hạn hôm nay, dạng chưa gặp, câu phụ chưa làm, rồi ôn sớm dạng lâu chưa gặp nhất. Bên dưới là mức của từng dạng (`ten`) và danh sách đủ câu, bấm mới mở.
 - Trang chủ nhắc luyện tập ngay khi có dạng chưa gặp mà đã học đủ bài giảng, lời nhắc ghi số dạng vừa mở. Câu phụ chưa làm thì đợi học xong cả chương mới nhắc.

@@ -22,10 +22,10 @@ chu('sổ công thức', HK.so);
 const thieuLink = HK.mon.flatMap(m => m.chuong.flatMap(c => (c.luyen || []).filter(q => !c.bai.includes(HK.veBai[q])))), linkThua = Object.keys(HK.veBai).filter(q => !HK.cau[q]);
 /* cuoi trỏ đúng bước, có bước cuối cùng. Chương nào đã bật thì mọi bài tính của chương đó đều có, và đề có câu hỏi */
 const tinh = Object.values(HK.cau).filter(q => q.loai === 'buoc'), chuongCua = q => q.id.split('-')[0], bat = new Set(tinh.filter(q => q.cuoi).map(chuongCua));
-const cuoiLoi = tinh.filter(q => bat.has(chuongCua(q))).filter(q => !q.cuoi?.length || q.cuoi.some(([j, t]) => !q.buoc[j] || !t) || !q.cuoi.some(([j]) => j === q.buoc.length - 1) || q.bo.some(b => !/Tính|Tìm|Chọn/.test(q.de(b)))).map(q => q.id);
+const cuoiLoi = tinh.filter(q => bat.has(chuongCua(q))).filter(q => !q.cuoi?.length || q.cuoi.some(([j, t]) => !q.buoc[j] || !t) || !q.cuoi.some(([j]) => j === q.buoc.length - 1) || q.bo.some(b => !/Tính|Tìm|Chọn|\?/.test(q.de(b)))).map(q => q.id);
 /* ôn theo dạng: câu có thật, mỗi câu một dạng và một mức, dạng nào cũng có câu mức 1, kiểu lấy từ câu của dạng. Chương đã chia dạng thì bài tính nào cũng thuộc một dạng, trừ câu luyện một bước và bài làm dở */
 const D = Object.entries(HK.dang || {}), tatCa = D.flatMap(([, d]) => d.cau), chia = new Set(tatCa.map(q => q.split('-')[0]));
-const thieuDang = tinh.filter(q => chia.has(chuongCua(q)) && !q.chung && !q.onO && q.cuoi && q.buoc.length > 1 && q.id !== 'c1-b2' && !D.some(([, d]) => d.muc.some(m => m.includes(q.id)))).map(q => q.id), thieuMuc1 = D.filter(([, d]) => !d.muc[0]?.length).map(x => x[0]);
+const thieuDang = tinh.filter(q => chia.has(chuongCua(q)) && !q.chung && !q.onO && q.cuoi && q.buoc.length > 1 && !['c1-b2', 'c2-b1'].includes(q.id) && !D.some(([, d]) => d.muc.some(m => m.includes(q.id)))).map(q => q.id), thieuMuc1 = D.filter(([, d]) => !d.muc[0]?.length).map(x => x[0]);
 const dangLoi = [...tatCa.filter((q, i) => !HK.cau[q] || HK.cau[q].chung || HK.cau[q].onO || tatCa.indexOf(q) !== i), ...D.filter(([, d]) => !d.nhan || !d.ten || d.muc.length > 3 || d.muc.some(m => !m.length) || (d.kieu || []).flat().some(q => !d.cau.includes(q))).map(x => x[0])];
 for (const [id, d] of D) chu(id, [d.ten, d.nhan]);
 console.log(JSON.stringify({ dangLoi, thieuDang, thieuMuc1, thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));
