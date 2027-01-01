@@ -193,6 +193,57 @@ def giai3(q, b):
         assert abs(b['K'] - 2 - (1 - b['d'] / b['w']) ** 3) < .006; A = b['w'] * b['t'] - b['d'] * b['t']; F = 0; gh = b['Y'] / b['fs']
         while b['K'] * (F + .01) * 1e3 / A <= gh: F += .01  # tăng lực dần tới khi mép lỗ chạm mức cho phép
         return [gh, F * 1e3 / A, F]
+    return giai3_moi(q, b)
+def giai3_moi(q, b):
+    # câu soạn thêm của chương 3: độ cứng lò xo, công, góc quay, cộng dồn từng khúc ngắn, dò tới khi khớp
+    M = 1e3; k = lambda A, E, L: A * E * M / L  # N/mm khi L tính bằng mm
+    if q == 'c3-d1-2':
+        R = b['P1'] + 2 * b['P2']; tren = R - 2 * b['P2']; a = tren * M / k(b['A1'], b['E'], b['h1'] * M); c = R * M / k(b['A2'], b['E'], b['h2'] * M)
+        return [tren, R, a, c, a + c]
+    if q == 'c3-d1-3':
+        assert b['FA'] + b['FC'] == b['FB'] + b['FD']; N = [b['FD'] - b['FC'] + b['FB'], b['FD'] - b['FC'], b['FD']]; d = [N[i] * M / k(b[f'A{i+1}'], b[f'E{i+1}'], b[f'L{i+1}']) for i in range(3)]; return N + d + [sum(d)]
+    if q == 'c3-d1-4':
+        A2 = math.pi * (b['Do'] - b['Di']) * (b['Do'] + b['Di']) / 4; a = b['P'] * M / k(r2(b['d']), b['E1'], b['L1']); c = b['P'] * M / k(A2, b['E2'], b['L2']); return [a, A2, c, a + c]
+    def khuc(N, L, A, E, n=2000):  # N(x) kN, x tính bằng m: cộng diện tích từng khúc, rồi độ giãn
+        S = sum(N(L * (i + .5) / n) for i in range(n)) * L / n; return S, S * 1e6 / (A * E * M)
+    if q == 'c3-d2-2':
+        R = b['P'] - b['q'] * b['L']; S, d = khuc(lambda x: R + b['q'] * x, b['L'], b['A'], b['E']); return [R, S, d]
+    if q == 'c3-d2-3':
+        N2 = lambda x: b['W'] + b['q2'] * x / M; N1 = lambda x: N2(b['L2']) + b['q1'] * x / M; c, a = khuc(N2, b['L2'], b['A2'], b['E'])[1], khuc(N1, b['L1'], b['A1'], b['E'])[1]
+        return [N2(b['L2']), N1(b['L1']), c, a, a + c, max([N2(b['L2'] * i / 50) * M / b['A2'] for i in range(51)] + [N1(b['L1'] * i / 50) * M / b['A1'] for i in range(51)])]
+    if q == 'c3-d2-4':
+        m = b['a'] / M; W = b['γ'] * m * m * b['L']; N = lambda x: b['P'] + W * x / b['L']; return [W / b['L'], N(b['L']), khuc(N, b['L'], b['a'] ** 2, b['E'])[1], N(b['L']) / m / m / M]
+    if q == 'c3-d3-2':
+        kk = k(r2(b['d']), b['E'], b['l'] * M); t = b['P'] * M * b['e'] / (kk * b['c'] ** 2); return [kk * b['c'] * t / M, b['c'] * t, b['L'] * t]  # t: góc quay, mm trên mỗi m
+    if q == 'c3-d3-3':
+        n1 = b['P'] * (b['L'] - b['a']) / b['L']; n2 = b['P'] - n1; k1, k2, k3 = (k(b['A1'], b['E'], b['l1'] * M), k(b['A2'], b['E'], b['l1'] * M), k(b['A3'], b['E'], b['l3'] * M))
+        cong = lambda ds: sum((n * M) ** 2 / kk for n, kk in ds) / (b['P'] * M)  # công của P bằng công kéo giãn các thanh
+        return [n2, n1, n1 * M / k1, n2 * M / k2, cong([(n1, k1), (n2, k2)]), cong([(n1, k1), (n2, k2), (b['P'], k3)])]
+    if q == 'c3-d3-4':
+        kA, kB = k(b['A1'], b['E'], b['h']), k(b['A2'], b['E'], b['h']); u = 1 - b['a'] / b['L']; w = 1 - u; c = u * u * M / kA + w * w * M / kB
+        return [u, w, u * M / kA, w * M / kB, c, do(lambda P: P * c >= b['s'], 0, 1e5)]
+    if q == 'c3-d4-2':
+        A, C = r2(b['d1']), r2(b['d2']); k1, k2 = k(A, b['E1'], b['L1']), k(C, b['E2'], b['L2']); u = b['F'] * M / (k1 + k2); return [k1 / k2, k2 * u / M, k1 * u / M, k1 * u / A, k2 * u / C]
+    if q == 'c3-d4-3':
+        k1, k2 = k(b['A1'], b['E'], b['L1']), k(b['A2'], b['E'], b['L2']); assert b['F'] * M / k1 > b['g']
+        u = do(lambda u: k1 * u + k2 * (u - b['g']) >= b['F'] * M, b['g'], 99); rc = k2 * (u - b['g']); return [b['F'] * M / k1, rc / M, k1 * u / M, k1 * u / b['A1'], rc / b['A2']]
+    if q == 'c3-d4-4':
+        k1, k2, k3 = (k(b['A'], b['E'], b[f'L{i}']) for i in (1, 2, 3)); D = (k1 + k2) * (k2 + k3) - k2 * k2; F1, F2 = b['F1'] * M, b['F2'] * M
+        uB, uC = (F1 * (k2 + k3) + F2 * k2) / D, (F2 * (k1 + k2) + F1 * k2) / D; N = [k1 * uB, k2 * (uC - uB), -k3 * uC]; return [F1 / k1 + F2 / k1 + F2 / k2, k3 * uC / M, k1 * uB / M, max(N, key=abs) / b['A']]
+    if q == 'c3-d5-3':
+        As, Aa = r2(b['d']), r2(b['D']) - r2(b['d']); P = lambda e: e * (As * b['Est'] + Aa * b['Eal']); e1, e2 = b['σst'] / (b['Est'] * M), b['σal'] / (b['Eal'] * M); return [Aa * b['Eal'] / (As * b['Est']), P(e1), P(e2), P(min(e1, e2))]
+    if q == 'c3-d5-4':
+        A, C = r2(b['d1']), r2(b['d2']); e = b['P'] / (2 * A * b['E1'] + C * b['E2']); return [C * b['E2'] / (A * b['E1']), e * A * b['E1'], e * C * b['E2'], e * b['E1'] * M, e * b['E2'] * M]
+    if q == 'c3-d5-5':
+        k1, k2 = k(b['A1'], b['E1'], b['l1'] * M), k(b['A2'], b['E2'], b['l2'] * M); t = b['P'] * M * b['c'] / (k1 * b['a'] ** 2 + k2 * b['b'] ** 2); n1, n2 = k1 * b['a'] * t, k2 * b['b'] * t; return [b['a'] / b['b'], n1 / n2, n2 / M, n1 / M, n1 / b['A1'], n2 / b['A2']]
+    if q == 'c3-d6-2':
+        dai = lambda F: sum(b[f'L{i}'] * (1 + b[f'α{i}'] * b['ΔT'] - F / (b[f'A{i}'] * b[f'E{i}'] * M)) for i in (1, 2)); L = b['L1'] + b['L2']; F = do(lambda F: dai(F) <= L + b['g'], 0, 1e8); return [dai(0) - L, dai(0) - L - b['g'], F / M, F / b['A1'], F / b['A2']]
+    if q == 'c3-d6-3':
+        L = b['L1'] + b['L2']; F = lambda T: b['α'] * T * L / (1 / k(b['A1'], b['E'], b['L1']) + 1 / k(b['A2'], b['E'], b['L2'])); T = do(lambda T: max(F(T) / b['A1'], F(T) / b['A2']) >= b['Y'], 0, 1e4); return [F(T) / M, b['α'] * T * L, T]
+    if q == 'c3-d6-4':
+        A1, A2 = r2(b['d']), r2(b['Do']) - r2(b['Di']); k1, k2 = k(A1, b['E1'], b['L']), k(A2, b['E2'], b['L']); d1, d2 = b['α1'] * b['ΔT'] * b['L'], b['α2'] * b['ΔT'] * b['L']; x = (k1 * d1 + k2 * d2) / (k1 + k2); F = k1 * (x - d1); return [d1, d2, F / M, F / A1, k2 * (d2 - x) / A2]
+    if q == 'c3-d7-3':
+        N = b['P'] - b['P'] * (b['L'] - b['a']) / b['L']; lo = b['K1'] * N * M / (b['w'] * b['t'] - b['d'] * b['t']); bo = b['K2'] * N * M / b['h'] / b['t']; return [N, lo, bo, lo if lo > bo else bo]
 def vanh4(do, di, T, n=20000):
     """Trục tròn: chia mặt cắt thành các vành mỏng, ứng suất tỉ lệ với khoảng cách tới tâm, chỉnh cho tổng mô men bằng T (N·mm). Trả về ứng suất ở mặt ngoài (MPa)."""
     h = (do - di) / 2 / n; M = 0

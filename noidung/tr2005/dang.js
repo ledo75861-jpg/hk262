@@ -15,6 +15,13 @@ HK.dang = {
   'c2-d3': { ten: 'Kéo quá giới hạn chảy rồi thả', muc: [['c2-du'], ['c2-d3-3'], ['c2-d3-2']], nhan: 'đề kéo thanh tới sau khi chảy rồi bỏ lực, hỏi thanh dài hẳn ra bao nhiêu. Hoặc hỏi ngược: muốn thanh dài hẳn ra một đoạn cho trước thì kéo tới đâu mới bỏ lực.' },
   'c2-d4': { ten: 'Lực, kích thước cho phép tính từ *σ*_{Y} và *σ*_{u}', muc: [['c2-cp'], ['c2-d4-4', 'c2-dk'], ['c2-d4-3']], kieu: [['c2-cp', 'c2-dk', 'c2-d4-4'], ['c2-cp', 'c2-d4-4', 'c2-d4-3']], nhan: 'đề cho *σ*_{Y}, *σ*_{u} (hoặc số đo lúc đứt) và F.S. Hỏi ứng suất cho phép, lực hoặc kích thước.' },
   'c2-d5': { ten: 'Bề ngang thay đổi khi thanh bị kéo hoặc nén', muc: [['c2-poat'], ['c2-d5-3', 'c2-d5-2'], ['c2-d5-4']], nhan: 'cho *ν*, hỏi đường kính, bề rộng, bề dày thay đổi bao nhiêu. Hoặc hỏi ngược: biết bề ngang thay đổi bao nhiêu, tìm lực.' },
-  'c2-d6': { ten: 'Miếng đệm cao su bị đẩy xô nghiêng', muc: [['c2-dem'], ['c2-d6-2', 'c2-d6-4'], ['c2-d6-3']], nhan: 'miếng cao su dán giữa hai vật, lực song song với mặt dán, đề cho *G*.' }
+  'c2-d6': { ten: 'Miếng đệm cao su bị đẩy xô nghiêng', muc: [['c2-dem'], ['c2-d6-2', 'c2-d6-4'], ['c2-d6-3']], nhan: 'miếng cao su dán giữa hai vật, lực song song với mặt dán, đề cho *G*.' },
+  'c3-d1': { ten: 'Chuyển vị của thanh có nhiều đoạn', muc: [['c3-thanh'], ['c3-d1-4', 'c3-d1-3'], ['c3-d1-2']], nhan: 'thanh thẳng có các đoạn khác lực, khác diện tích hoặc khác vật liệu. Hỏi một điểm dời bao nhiêu.' },
+  'c3-d2': { ten: 'Lực dọc thay đổi dần theo chiều dài', muc: [['c3-cap'], ['c3-d2-4', 'c3-d2-3'], ['c3-d2-2']], nhan: 'cáp treo dài và nặng, cọc cắm trong đất, hoặc lực rải đều dọc thanh (N/m).' },
+  'c3-d3': { ten: 'Thanh cứng treo bằng các thanh: một điểm hạ xuống bao nhiêu', muc: [['c3-d3-2'], ['c3-treo', 'c3-d3-4'], ['c3-d3-3']], nhan: 'thanh cứng không cong, treo hoặc kê bằng các thanh giãn được. Cân bằng là đủ tìm mọi lực. Hỏi một điểm trên thanh cứng hạ bao nhiêu. Hoặc hỏi ngược: biết một điểm hạ bao nhiêu, tìm tải.' },
+  'c3-d4': { ten: 'Thanh gắn chặt hai đầu', muc: [['c3-hai', 'c3-b3'], ['c3-d4-4', 'c3-d4-3'], ['c3-d4-2']], kieu: [['c3-hai', 'c3-b3', 'c3-d4-2', 'c3-d4-4'], ['c3-d4-3']], nhan: 'hai đầu thanh gắn vào hai tường cứng, lực đặt ở khoảng giữa.' },
+  'c3-d5': { ten: 'Nhiều thanh cùng giữ một vật cứng', muc: [['c3-cot'], ['c3-d5-4', 'c3-tc', 'c3-d5-3'], ['c3-d5-5']], kieu: [['c3-cot', 'c3-d5-3', 'c3-d5-4'], ['c3-tc', 'c3-d5-5']], nhan: 'số thanh đỡ nhiều hơn số phương trình cân bằng. Các thanh dài ra, ngắn lại theo cùng một vật cứng.' },
+  'c3-d6': { ten: 'Ứng suất nhiệt', muc: [['c3-nhiet'], ['c3-d6-2', 'c3-d6-3'], ['c3-d6-4']], nhan: 'nhiệt độ thay đổi mà thanh bị tường hoặc vật khác giữ lại.' },
+  'c3-d7': { ten: 'Tập trung ứng suất ở lỗ, ở góc bo', muc: [['c3-lo'], ['c3-tai'], ['c3-d7-3']], nhan: 'tấm có lỗ hoặc thanh bậc có góc bo, đề cho hệ số *K*.' }
 };
 for (const d of Object.values(HK.dang)) d.cau = d.muc.flat();
