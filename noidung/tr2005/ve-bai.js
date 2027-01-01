@@ -8,5 +8,5 @@ HK.veBai = Object.fromEntries([
   ['c6', 3, 'do1 ts1 hop ch3 d1-5'], ['c6', 4, 'bds do2 chuT ts2 ch1 ch2 d2-3 d2-4'], ['c6', 5, 'tuong rai ch4'], ['c6', 6, 'bdt ts3 d3-3 d3-4 d3-5'], ['c6', 7, 'dinh ch5 d4-3 d4-4'], ['c6', 8, 'chon tai d5-3 d5-4 d6-2 d6-3 d6-4'],
   ['c7', 1, 'tho'], ['c7', 3, 'nen ts2 d1-5'], ['c7', 5, 'ch7 ch1 d3-1 d3-2 d3-3 d3-4'], ['c7', 6, 'do1 ts1 ch8 ch2 ch3 d2-2 d2-3 d2-4 d4-1 d4-2 d4-3 d4-4'], ['c7', 7, 'xoan fs gang ch4 ch5 d5-5'], ['c7', 8, 'do2 ts3 tai ch6 d6-3 d6-4'],
   ['c8', 1, 'duong'], ['c8', 2, 'ch2 ch5 d1-2 d1-3'], ['c8', 3, 'do1 ts1 d2-2 d2-3 d2-4'], ['c8', 4, 'do2 ts2 ch1'], ['c8', 5, 'tai ch4 d3-4 d4-1 d4-2 d4-3 d4-4 d4-5'], ['c8', 6, 'ghep chong treo ts3 d5-5'], ['c8', 7, 'giua ch3 d6-3 d6-4'],
-  ['c9', 1, 'ch1'], ['c9', 2, 'ch2'], ['c9', 3, 'do2 ts1 ch3 ch6'], ['c9', 4, 'tuong dinh ts2'], ['c9', 5, 'ao ch4 ch5'], ['c9', 6, 'chia'], ['c9', 7, 'rai ts3 xa ch7']
+  ['c9', 1, 'ch1'], ['c9', 2, 'ch2 d1-2 d1-3 d1-4'], ['c9', 3, 'do1 ts1 ch3 ch6 d2-2 d2-3 d2-4'], ['c9', 4, 'tuong dinh ts2 d3-4'], ['c9', 5, 'ao ch4 ch5 d4-3 d4-4 d4-5'], ['c9', 6, 'chia d5-3 d5-4'], ['c9', 7, 'rai ts3 xa ch7 d6-4 d6-5 d6-6']
 ].flatMap(([c, b, ds]) => ds.split(' ').map(q => [`${c}-${q}`, `tr2005-${c}-b${b}`])));

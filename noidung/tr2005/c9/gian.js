@@ -13,13 +13,13 @@ const luc = (g, P) => { const { N, h } = bang(g), b = N.flatMap(k => P[k] || [0,
 const doi = (g, e) => { const { N, h } = bang(g), u = khu(h, h.map((_, i) => i < g.thanh.length ? e[g.thanh[i]] || 0 : 0)), o = {}; N.forEach((k, i) => { o[k] = [u[2 * i], u[2 * i + 1]]; }); return o; };
 /* độ giãn từng thanh, mm: N kN, L m, A mm², E = 200 GPa */
 const gian = (g, P, A = 1000) => { const n = luc(g, P), e = {}; g.thanh.forEach(t => { e[t] = n[t] * dai(g, t) * 1000 / ((A[t] || A) * 200); }); return e; };
-/* o: X, Y đổi m sang px; u độ dời (mm) với tỉ lệ k px/mm; to: { AC: màu tô }; mo: { AC: độ mờ }; cu: vẽ nét đứt chỗ cũ */
-const TO = 9, vach = (b, x1, y1, x2, y2, o = {}) => { const l = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / l * TO / 2, ny = (x2 - x1) / l * TO / 2; return b.duong(`M${f(x1 + nx)} ${f(y1 + ny)}L${f(x2 + nx)} ${f(y2 + ny)}L${f(x2 - nx)} ${f(y2 - ny)}L${f(x1 - nx)} ${f(y1 - ny)}Z`, { f: 'vat', c: 'ink', w: 1.8, ...o }); };
+/* o: X, Y đổi m sang px; u độ dời (mm) với tỉ lệ k px/mm; to: { AC: màu tô }; mo: { AC: độ mờ }; day: { AC: bề dày px }; cu: vẽ nét đứt chỗ cũ */
+const TO = 9, vach = (b, x1, y1, x2, y2, o = {}) => { const l = Math.hypot(x2 - x1, y2 - y1) || 1, d = o.day || TO, nx = -(y2 - y1) / l * d / 2, ny = (x2 - x1) / l * d / 2; return b.duong(`M${f(x1 + nx)} ${f(y1 + ny)}L${f(x2 + nx)} ${f(y2 + ny)}L${f(x2 - nx)} ${f(y2 - ny)}L${f(x1 - nx)} ${f(y1 - ny)}Z`, { f: 'vat', c: 'ink', w: 1.8, ...o }); };
 const ve = (b, g, o) => { const vt = {}; Object.entries(g.nut).forEach(([k, [x, y]]) => { const u = o.u?.[k] || [0, 0], s = o.k || 0; vt[k] = [o.X(x) + u[0] * s, o.Y(y) - u[1] * s]; });
   if (o.cu) g.thanh.forEach(t => b.duong(`M${f(o.X(g.nut[t[0]][0]))} ${f(o.Y(g.nut[t[0]][1]))}L${f(o.X(g.nut[t[1]][0]))} ${f(o.Y(g.nut[t[1]][1]))}`, { c: 'mut', w: 1.4, da: '7 5', o: o.cu }));
   if (g.tuong) { const y = Object.keys(g.goi).map(k => vt[k][1]); b.tuong(vt[Object.keys(g.goi)[0]][0] - 14, Math.min(...y) - 30, Math.max(...y) + 30); Object.keys(g.goi).forEach(k => b.duong(`M${f(vt[k][0] - 14)} ${f(vt[k][1] - 13)}L${f(vt[k][0])} ${f(vt[k][1])}L${f(vt[k][0] - 14)} ${f(vt[k][1] + 13)}Z`, { f: 'bg', c: 'ink' })); }
   else Object.entries(g.goi).forEach(([k, v]) => { b.hcn(o.X(g.nut[k][0]) - 25, vt[k][1] + 26, 50 + (v === 'lan' ? (o.rong || 0) : 0), 10, { c: 'none' }).duong(`M${f(o.X(g.nut[k][0]) - 25)} ${f(vt[k][1] + 26)}h${50 + (v === 'lan' ? (o.rong || 0) : 0)}`, { c: 'ink' }); v === 'co' ? b.duong(`M${f(vt[k][0])} ${f(vt[k][1])}l-15 26h30Z`, { f: 'bg', c: 'ink' }) : b.tron(vt[k][0], vt[k][1] + 13, 12.5, { f: 'bg' }); });
-  g.thanh.forEach(t => vach(b, ...vt[t[0]], ...vt[t[1]], { f: o.to?.[t] || 'vat', o: o.mo?.[t] ?? 1 })); Object.values(vt).forEach(v => b.tron(v[0], v[1], 6, { f: 'bg', w: 2 })); return vt; };
+  g.thanh.forEach(t => vach(b, ...vt[t[0]], ...vt[t[1]], { f: o.to?.[t] || 'vat', o: o.mo?.[t] ?? 1, day: o.day?.[t] })); Object.values(vt).forEach(v => b.tron(v[0], v[1], 6, { f: 'bg', w: 2 })); return vt; };
 /* giàn dùng cho cả chương: AD = DB = 4 m, CD = 3 m, AC = CB = 5 m, tải 60 kN ở D */
 const chinh = { nut: { A: [0, 0], B: [8, 0], C: [4, 3], D: [4, 0] }, thanh: ['AD', 'DB', 'AC', 'CB', 'CD'], goi: { A: 'co', B: 'lan' } };
 /* giàn tam giác bất kỳ: nửa nhịp s, cao h; giàn gắn tường: ô ngang s, cao h */
