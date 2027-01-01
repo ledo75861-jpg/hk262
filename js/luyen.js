@@ -93,7 +93,9 @@ const xongChon = (q, dung) => { if (q.xong && HK.coDang(q.id)) return; q.xong = 
 const svgPa = a => { const b = new HK.But(); a.ve(b); return `<svg class="hinh" aria-hidden="true" viewBox="${a.khung.join(' ')}">${b.s}</svg>`; };
 /* phương án là chữ thì xáo thứ tự mỗi lần mở; phương án là hình thì giữ, vì tên hình có đánh số */
 const xao = (n, giu) => { const a = [...Array(n).keys()]; if (!giu) for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-function chon(q, el) {
+/* câu chọn biểu đồ có thể có nhiều bộ số: hoi, hinh, pa là hàm của bộ số, mỗi lần mở dùng bộ kế tiếp */
+function chon(goc, el) {
+  const b = goc.bo && goc.bo[HK.soLan(goc.id) % goc.bo.length], q = b ? { ...goc, hoi: goc.hoi(b), hinh: () => goc.hinh(b), pa: goc.pa(b) } : goc;
   q.xong = 0; const thu = xao(q.pa.length, !!q.pa[0].ve); let c = -1; const ve = () => {
     el.innerHTML = dau(q) + `<p>${md(q.hoi)}</p><div data-h></div><div class="pa${q.pa[0].ve ? ' bd' : ''}">${thu.map(j => [q.pa[j], j]).map(([a, j]) => `<button type="button" data-j="${j}" class="${c === j ? (a.dung ? 'd' : 'x') : ''}" aria-pressed="${c === j}"${a.ve ? ` aria-label="${a.t}: ${a.moTa}"` : ''}>${md(a.t)}${a.ve ? svgPa(a) : ''}</button>`).join('')}</div>` + (c < 0 ? '' : `<div class="bao ${q.pa[c].dung ? 'd' : 'x'}" role="status"><div class="dau2">${q.pa[c].dung ? 'Đúng rồi' : 'Chưa đúng, bạn chọn lại nhé'}</div><div>${md(q.pa[c].vi)}</div>${q.pa[c].dung ? nhanRa(q.id) : ''}</div>`);
     if (q.hinh) el.querySelector('[data-h]').replaceWith(HK.hinh(q.hinh()));
