@@ -288,6 +288,44 @@ def giai4(q, b):
     if q == 'c4-rang':
         # hai trục cùng công suất, tốc độ quay tỉ lệ nghịch với bán kính bánh răng
         t2 = b['T'] / (b['r1'] / b['r2']); s = vanh4(b['d'], 0, t2 * 1e3); assert s < 140; return [t2 * 1e3 / b['r2'], t2, s]
+    return giai4_moi(q, b)
+def giai4_moi(q, b):
+    # câu soạn thêm của chương 4: cộng mô men từ đầu bên phải, chia vành mỏng, lò xo xoắn, công mỗi vòng quay, dò dần
+    K = lambda G, do, di, L: G * 1e3 * tu4(do, di) / L; ben = lambda d, t: dai4(lambda T: vanh4(d, 0, T, 1500) - t, 1, 1e8) / 1e3  # N·m mà trục đặc d chịu được ở mức t
+    dk = lambda T, t: dai4(lambda d: t - T * 1e3 * (d / 2) / tu4(d), 1, 900); tt = lambda d, T, di=0: vanh4(d, di, abs(T) * 1e3, 4000)
+    if q == 'c4-d1-5':
+        D = b['MB'] - (b['MA'] + b['MC']); v = [-b['MA'], b['MB'], -b['MC'], -D]; assert abs(sum(v)) < 1e-9; T = [sum(v[k:]) for k in (1, 2, 3)]; return [D, *T, max(tt(b['d1'], T[0]), tt(b['d1'], T[1]), tt(b['d2'], T[2]))]
+    if q == 'c4-d1-6':
+        w = b['MB'] - b['MC'] + b['MD']; AB = w; BC = AB - b['MB']; CD = BC + b['MC']; return [CD, BC, AB, tu4(b['do'], b['di']), tt(b['do'], AB, b['di']), max(tt(b['d'], BC), tt(b['d'], CD))]
+    if q == 'c4-d2-3':
+        k = abs(1 - b['k']); f = lambda M: max(vanh4(b['d2'], 0, M, 1500), vanh4(b['d1'], 0, k * M, 1500)); M = dai4(lambda M: f(M) - b['τallow'], 1, 1e8) / 1e3; return [k, ben(b['d2'], b['τallow']), ben(b['d1'], b['τallow']) / k, M]
+    if q == 'c4-d2-4':
+        D = b['MA'] - b['MB'] + b['MC']; v = [b['MA'], -b['MB'], b['MC'], -D]; T = [sum(v[k:]) for k in (1, 2, 3)]; m = max(map(abs, T)); d = dk(m, b['τallow']); c = 5
+        while c < d: c += 5
+        return [D, T[0], T[1], m, d, c]
+    if q == 'c4-d2-5':
+        g = math.radians(b['φ']); d1 = dk(b['T'], b['τallow']); d2 = dai4(lambda d: g - b['T'] * 1e3 / K(b['G'], d, 0, b['L']), 1, 900); return [d1, g, tu4(d2), d2, dai4(lambda d: min(b['τallow'] - b['T'] * 1e3 * d / 2 / tu4(d), (g - b['T'] * 1e3 / K(b['G'], d, 0, b['L'])) * 1e4), 1, 900)]
+    if q == 'c4-d3-3':
+        vq = lambda p: p * 1e3 * 60 / b['n'] / (2 * math.pi); dc = b['PA'] + b['PC'] + b['PD']; T = [vq(b['PA']), vq(dc) - vq(b['PA']), vq(dc) - vq(b['PA']) - vq(b['PC'])]; return [math.radians(6 * b['n']), *T, max(tt(b['d'], t) for t in T)]
+    if q == 'c4-d3-4':
+        T = dai4(lambda T: vanh4(b['do'], b['di'], T, 1500) - b['τallow'], 1, 1e8) / 1e3; n = dai4(lambda n: T - b['P'] * 1e3 * 60 / n / (2 * math.pi), 1, 1e5); return [tu4(b['do'], b['di']), T, math.radians(6 * n), n]
+    if q == 'c4-d4-2':
+        D = b['MB'] + b['MC'] - b['MA']; v = [-b['MA'], b['MB'], b['MC'], -D]; T = [sum(v[k:]) for k in (1, 2, 3)]; g = sum(t * 1e3 / K(b['G'], b['d'], 0, b[f'L{i+1}']) for i, t in enumerate(T)); return [*T, tu4(b['d']), abs(g), abs(math.degrees(g))]
+    if q == 'c4-d4-3':
+        # góc quay của C là tổng góc do từng mô men gây ra riêng
+        k1, k2 = K(b['G1'], b['do'], b['di'], b['L1']), K(b['G2'], b['d'], 0, b['L2']); B, C = b['MB'] * 1e3, b['MC'] * 1e3; g = B / k1 + C * (1 / k1 + 1 / k2); return [(B + C) / 1e3, tu4(b['do'], b['di']), tu4(b['d']), (B + C) / k1, C / k2, math.degrees(g)]
+    if q == 'c4-d4-4':
+        u = (100 - b['p']) / 100; k1, k2 = K(b['G'], b['d'], 0, b['L1']), K(b['G'], b['d'], 0, b['L2']); return [math.radians(b['φ']), u, tu4(b['d']), dai4(lambda M: math.degrees(M / k1 + u * M / k2) - b['φ'], 1, 1e8) / 1e3]
+    if q in ('c4-d5-2', 'c4-d5-4', 'c4-d5-5'):
+        if q == 'c4-d5-4': k1, k2 = K(80, b['do'], b['di'], b['L1']), K(80, b['d'], 0, b['L2'])
+        else: k1, k2 = K(b['G1'], b['d1'], 0, b['L1']), K(b['G2'], b['d2'], 0, b['L2'])
+        if q == 'c4-d5-5':
+            M1, M2 = (ben(b['d1'], b['τ1']) * (k1 + k2) / k1, ben(b['d2'], b['τ2']) * (k1 + k2) / k2); P = dai4(lambda P: max(vanh4(b['d1'], 0, 2 * P * b['a'] * 1e3 * k1 / (k1 + k2), 1500) / b['τ1'], vanh4(b['d2'], 0, 2 * P * b['a'] * 1e3 * k2 / (k1 + k2), 1500) / b['τ2']) - 1, .001, 1e3); return [k1 / k2, M1, M2, P]
+        g = b['M'] * 1e3 / (k1 + k2); A, C = k1 * g / 1e3, k2 * g / 1e3
+        return [k1 / k2, C, A, tt(b['d1'], A), tt(b['d2'], C)] if q == 'c4-d5-2' else [tu4(b['do'], b['di']), k1 / k2, C, A, tt(b['do'], A, b['di']), tt(b['d'], C)]
+    if q == 'c4-d5-3':
+        k1, k2, k3 = (K(80, b['d'], 0, b[f'L{i}']) for i in (1, 2, 3)); D = (k1 + k2) * (k2 + k3) - k2 * k2; B = (b['M1'] * (k2 + k3) + b['M2'] * k2) * 1e3 / D; C = (b['M2'] * (k1 + k2) + b['M1'] * k2) * 1e3 / D; T = [k1 * B / 1e3, k2 * (C - B) / 1e3, -k3 * C / 1e3]
+        return [-T[2], T[0], abs(T[1]), max(tt(b['d'], t) for t in T)]
 def dam5(L, P=(), w=(), mo=(), goi=None):
     """Giải dầm bằng cách chia nhỏ: tải phân bố thành nhiều lực nhỏ, phản lực lấy từ phần bên PHẢI hoặc quanh A, V và M tính từ bên phải mặt cắt (web tính từ bên trái)."""
     n = 6000; h = L / n; F = [(x, p) for x, p in P] + [((i + .5) * h, q * h) for a, c, q in w for i in range(n) if a < (i + .5) * h < c]
@@ -477,6 +515,7 @@ for q in D['cau']:
             for i, (s, d) in enumerate(zip(x['buoc'], dung)):
                 dem += 1
                 if not gan(s['dap'], d, .008 if q['id'] in ('c1-d7-2', 'c1-d7-3') else .002): loi.append((q['id'], x['b'], i + 1, s['dap'], d))
+                s['nham'] = [n for n in s['nham'] if n[0] is not None]  # cách nhầm chỉ có ở vài bộ số thì web trả về NaN
                 for j, (v, vi) in enumerate(s['nham']):
                     if gan(v, s['dap']): loi.append((q['id'], x['b'], i + 1, 'cách nhầm trùng đáp số', v, vi[:40]))
                     for v2, vi2 in s['nham'][:j]:

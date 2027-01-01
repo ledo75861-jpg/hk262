@@ -192,7 +192,7 @@ Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt c
 
 Mục tiêu: luyện xong thì tự giải được một đề chưa chia bước, như lúc đi thi.
 
-Chương đã bật ôn theo dạng (hiện có chương 1, 2, 3 của TR2005) thì "lần đầu" tính theo dạng, không theo từng câu: đã giải từng bước một câu của dạng thì mọi câu khác cùng dạng chỉ hiện ô đáp số cuối. Xem mục "Ôn theo dạng".
+Chương đã bật ôn theo dạng (hiện có chương 1, 2, 3, 4 của TR2005) thì "lần đầu" tính theo dạng, không theo từng câu: đã giải từng bước một câu của dạng thì mọi câu khác cùng dạng chỉ hiện ô đáp số cuối. Xem mục "Ôn theo dạng".
 
 Một bài tính đi qua các lần làm:
 
@@ -203,7 +203,7 @@ Một bài tính đi qua các lần làm:
 
 Đếm bài đúng: bài có ô đáp số cuối chỉ được đếm khi người học tự ra đáp số, không mở từng bước (đúng ở lần sửa vẫn tính). Quy tắc này dùng cho nhãn từng bài, số đếm ở trang luyện tập và trang môn. Tiến độ lưu số lần tự giải đúng (`tu`) và ngày gần nhất (`ngay`). Bài giải từng bước xong thì nút chính là "Tự giải với số khác".
 
-Bật cách này cho một chương thì khai báo ở mọi bài tính của chương đó (hiện bật ở chương 1, 2, 3 của TR2005, mẫu là `noidung/tr2005/c1/luyen.js`):
+Bật cách này cho một chương thì khai báo ở mọi bài tính của chương đó (hiện bật ở chương 1, 2, 3, 4 của TR2005, mẫu là `noidung/tr2005/c1/luyen.js`):
 
 - `cuoi`: các đáp số đề hỏi, mỗi đáp số gồm thứ tự bước (tính từ 0) và tên ghi cạnh ô. Tên không để lộ cách giải.
 - `de` có câu hỏi, chỉ hỏi kết quả cuối, không kể các bước ở giữa. Đáp số cuối dễ đoán (như chọn cỡ có sẵn) thì hỏi thêm con số tính ra ngay trước đó.
