@@ -349,6 +349,24 @@ def giai5(q, b):
     if q == 'c5-tuong': A, _, Ma, V, M = dam5(L, [(L, b['P'])], [(0, L, b['w'])]); return [A, Ma, V(L - e), M(e)]
     if q == 'c5-chia': A, B, _, V, M = dam5(b['l'] + b['e'], [(b['a'], b['P']), (b['l'] + b['e'], b['Q'])], goi=(0, b['l'])); return [A, B, M(b['a']), M(b['l'])]
     if q == 'c5-mo': A, _, _, V, M = dam5(L, mo=[(b['a'], b['M'])], goi=(0, L)); return [A, M(b['a'] - e), M(b['a'] + e)]
+    return giai5_moi(q, b)
+def giai5_moi(q, b):
+    # câu soạn thêm của chương 5: giải cả dầm bằng dam5 rồi đọc V, M ở hai phía, dò chỗ V đổi dấu, dò độ lớn lớn nhất của M trên cả dầm
+    e = 1e-7; L = b.get('L') or b.get('c', 0) + b.get('l', 0) + b.get('e', 0) + b.get('d', 0); x0 = lambda V, a, c: dai4(lambda x: -V(x), a + e, c - e)
+    do = lambda M, L: max(abs(M(min(L * i / 6000 + s, L))) for i in range(6001) for s in (-e, e) if 0 < L * i / 6000 + s < L)
+    if q == 'c5-d1-3':  # lật gương: tường về bên trái, V đổi dấu, M giữ nguyên
+        _, _, _, V, M = dam5(L, w=[(L - b['b'], L, b['w'])]); v, m = -V(b['e']), M(b['e']); return [-v, m / v, v, m]
+    if q == 'c5-d1-4': A, _, _, V, M = dam5(L, [(L, b['P'])], [(b['a'], b['l'], b['w'])], goi=(0, b['l'])); return [A, V(b['a']) - V(b['x']), V(b['x']), M(b['x'])]
+    if q == 'c5-d3-3':
+        T = math.sqrt(b['T'] ** 2 - (b['T'] * math.cos(math.radians(b['α']))) ** 2); A, _, _, V, M = dam5(L, [(L, -T)], [(0, L, b['w'])]); x = x0(V, 0, L); return [T, M(e), A, x, M(x), do(M, L)]
+    if q == 'c5-d3-4': A, _, _, V, M = dam5(L, [(L, b['W'])], [(0, L, b['w'])], mo=[(L, b['W'] * b['c'])]); return [-M(L - e), M(e), A, M(L - e)]
+    if q == 'c5-d4-2': A, _, _, V, M = dam5(L, [(b['a'], b['P'])], [(b['l'], L, b['w'])], goi=(0, b['l'])); return [A, M(b['a']), M(b['l']), do(M, L)]
+    if q == 'c5-d4-3': A, _, _, V, M = dam5(L, w=[(0, L, b['w'])], goi=(0, b['l'])); x = x0(V, 0, b['l']); return [A, x, M(x), M(b['l'])]
+    if q == 'c5-d4-4': A, _, _, V, M = dam5(L, [(0, b['P1']), (L, b['P2'])], goi=(b['c'], b['c'] + b['l'])); return [A, V(b['c'] + b['l'] / 2), M(b['c']), M(b['c'] + b['l']), do(M, L)]
+    if q == 'c5-d4-5': _, _, _, V, M = dam5(L, [(b['c'] + b['a'], b['P'])], [(0, b['c'], b['w'])], goi=(b['c'], L)); return [M(b['c']), M(b['c'] + b['a'])]
+    if q == 'c5-d5-2': A, _, _, V, M = dam5(L, w=[(0, L, b['w'])], mo=[(0, b['M0'])], goi=(0, L)); return [A, M(e), x0(V, 0, L), do(M, L)]
+    if q == 'c5-d5-3': A, _, _, V, M = dam5(L, [(b['a'], b['P'])], mo=[(b['b'], b['M0'])], goi=(0, L)); return [A, M(b['a']), M(b['b'] - e), M(b['b'] + e), do(M, L)]
+    if q == 'c5-d5-4': A, _, _, V, M = dam5(L, [(b['a'], b['W'])], mo=[(b['a'], b['W'] * b['c'])], goi=(0, L)); return [M(b['a'] + e) - M(b['a'] - e), A, M(b['a'] - e), do(M, L)]
 def cat6(mieng, M=0, n=6000):
     """Chia mặt cắt thành n lát mỏng rồi cộng dồn: trọng tâm, I, ứng suất hai mép. mieng: hàm bề rộng theo chiều cao, H"""
     be, H = mieng; h = H / n; ys = [(i + .5) * h for i in range(n)]; dA = [be(y) * h for y in ys]; g = sum(y * a for y, a in zip(ys, dA)) / sum(dA); I = sum((y - g) ** 2 * a for y, a in zip(ys, dA))
@@ -523,6 +541,10 @@ for q in D['cau']:
     else:
         dem += 1
         if sum(a['d'] for a in q['pa']) != 1: loi.append((q['id'], 'số phương án đúng khác 1'))
+        if q.get('b'):  # câu chọn biểu đồ có nhiều bộ số: chỉ phương án đúng khớp với số giải lại
+            that = giai5_moi(q['id'], q['b']); dem += len(q['pa'])
+            for a in q['pa']:
+                if all(gan(x, y) for x, y in zip(a['so'], that)) != a['d']: loi.append((q['id'], q['b'], 'biểu đồ', a['so'], that))
 ch = [q for q in D['cau'] if q['loai'] == 'chon']; dai = [q['id'] for q in ch if max(q['pa'], key=lambda a: len(a['t']))['d']]
 if len(dai) > len(ch) / 2: loi.append(('phương án đúng dài nhất ở', dai))
 # câu cuối bài không trùng bộ số với câu khác cùng dạng
