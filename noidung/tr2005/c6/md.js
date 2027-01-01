@@ -13,6 +13,10 @@ const tinh = m => {
 const mat = (b, m, cx, yd, k, o = {}) => { m.forEach(r => b.hcn(cx + r[0] * k, yd - (r[1] + r[3]) * k, r[2] * k, r[3] * k, { c: 'none', f: r[4] < 0 ? 'bg' : 'vat', ...o }));
   if (m.length === 2 && !m[1][4]) { const [[, y, w, t], [, , v, h]] = m, X = x => f(cx + x * k), Y = q => f(yd - q * k); return b.duong(`M${X(-w / 2)} ${Y(y + t)}H${X(w / 2)}V${Y(y)}H${X(v / 2)}V${Y(0)}H${X(-v / 2)}V${Y(h)}H${X(-w / 2)}Z`, { c: 'ink', o: o.o }); }
   m.forEach(r => b.hcn(cx + r[0] * k, yd - (r[1] + r[3]) * k, r[2] * k, r[3] * k, { f: 'none', o: o.o })); return b; };
+/* chữ I: cánh rộng b, cao cả mặt cắt h, cánh dày t, bụng dày w */
+const chuI = (b, h, t, w) => [[-b / 2, h - t, b, t], [-w / 2, t, w, h - 2 * t], [-b / 2, 0, b, t]];
+/* vẽ mặt cắt liền khối gồm các hình chữ nhật chồng lên nhau và cùng trục đối xứng: chỉ có viền ngoài */
+const lien = (b, m, cx, yd, k, o = {}) => { const r = [...m].sort((p, q) => p[1] - q[1]), P = []; r.forEach(q => P.push([q[2] / 2, q[1]], [q[2] / 2, q[1] + q[3]])); return b.duong('M' + [...P, ...P.map(([x, y]) => [-x, y]).reverse()].map(([x, y]) => `${f(cx + x * k)} ${f(yd - y * k)}`).join('L') + 'Z', { f: 'vat', c: 'ink', ...o }); };
 /* đường trục trung hòa */
 const th = (b, x1, x2, y, o = 1) => b.duong(`M${f(x1)} ${f(y)}H${f(x2)}`, { c: 'ink', w: 1.8, da: '14 5 3 5', o });
 /* ứng suất pháp trên mặt cắt nhìn từ bên cạnh. X: mặt cắt, yn: trục trung hòa, tr, du: khoảng cách (px) tới mép trên, mép dưới, s: độ dài (px) tại mép xa nhất, dương là mép dưới bị kéo */
@@ -45,5 +49,5 @@ const ghep = (o) => (b, p) => {
   if (p.q > .02) { const t = Tr(220, v(220) + o.lop[0][0]), y = t[1] - 2; b.ten(t[0], y - 20 - 34 * p.q, t[0], y, 'p', 4.5, 18, mo).chu(t[0] + 14, y - 30 * p.q, 'Lực ấn', { c: 'p', o: mo }); }
   if (p.t > .01) { const g = p.g * p.k / 2, y = x => o.sy + (v(GAN + (x - 300) / p.k) - v(GAN)) * p.k, m = 31, l = 62 * p.t; for (const x of [201, 305, 409, 513]) b.ten(x - m, y(x - m) - g + 9, x - m + l, y(x - m + l) - g + 9, 't', 4, 16, p.t).ten(x + m, y(x + m) + g - 9, x + m - l, y(x + m - l) + g - 9, 't', 4, 16, p.t); }
 };
-HK.c6 = { ghep, cn, T, tinh, mat, th, ung, cat, dai, CN: cn(60, 200), CT: T(150, 30, 30, 150) };
+HK.c6 = { ghep, cn, T, chuI, lien, tinh, mat, th, ung, cat, dai, CN: cn(60, 200), CT: T(150, 30, 30, 150) };
 })();
