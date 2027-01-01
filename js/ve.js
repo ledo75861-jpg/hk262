@@ -56,7 +56,7 @@ HK.phep = (s, cuoi = '') => HK.tach(s).map((x, i, a) => `<span class="pt">${HK.m
 const md = HK.md, tinh = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const em = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 const veSvg = (h, p) => { const b = new But(); h.ve(b, p); return b.s; };
-const svg = (h, p) => `<svg class="hinh" role="img" aria-label="${(h.moTa || h.chuThich).replace(/[*{}"]/g, '')}" viewBox="${h.khung.join(' ')}">${veSvg(h, p)}</svg>`;
+const svg = (h, p) => `<svg class="hinh${h.to ? ' to' : ''}" style="--vb:${h.khung[2]}" role="img" aria-label="${(h.moTa || h.chuThich).replace(/[*{}"]/g, '')}" viewBox="${h.khung.join(' ')}">${veSvg(h, p)}</svg>`;
 const bt = d => `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">${d}</svg>`;
 const BT = { chay: bt('<path d="M7 4L20 12L7 20Z"/>'), dung: bt('<path d="M6 4h4.5v16H6ZM13.5 4H18v16h-4.5Z"/>'), lui: bt('<path d="M5 5h3v14H5ZM20 5L9.5 12L20 19Z"/>'), toi: bt('<path d="M16 5h3v14h-3ZM4 5L14.5 12L4 19Z"/>'), lai: bt('<path d="M12 5a7.5 7.5 0 1 1-7.1 5.1" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12.8 .8V9.2L6.6 5Z"/>') };
 /* Một hình: { so, chuThich, khung:[x,y,w,h], p0, ve(but,p), canh:[{ten, chu, buoc:[[ms,{..},deu?]], keo:{ten,k,min,max,buoc,so(p)}}] }

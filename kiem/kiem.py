@@ -419,6 +419,8 @@ if D['thieuCuoi']: loi.append(('bài chưa có câu luyện tập ở cuối', D
 if D['hinhLoi']: loi.append(('hình lỗi', D['hinhLoi']))
 if D['thieu']: loi.append(('thiếu', D['thieu']))
 if D['dangLoi']: loi.append(('dạng bài khai báo sai', D['dangLoi']))
+if D['thieuDang']: loi.append(('câu tính chưa có dạng và mức trong dang.js', D['thieuDang']))
+if D['thieuMuc1']: loi.append(('dạng chưa có câu mức 1', D['thieuMuc1']))
 if D['thieuLink']: loi.append(('câu luyện tập thiếu link về bài giảng, hoặc link thừa', D['thieuLink']))
 if D['cuoiLoi']: loi.append(('câu có ô đáp số cuối bị khai báo sai, hoặc đề không có câu hỏi', D['cuoiLoi']))
 dem += D['soChu']
