@@ -146,10 +146,10 @@ them('c1-d3-5', { ten: 'Then giữ puli trên trục', bo: [{ F1: 2.4, F2: 0.9, 
     for (const [s, t] of [[1, `*F*_{1} = ${b.F1} kN`], [-1, `*F*_{2} = ${b.F2} kN`]]) k.ten(X + s * (r + 3), Y + r + 8, X + s * (r + 3), Y + r + 70, 'p', 4.5, 18).chu(X + s * (r + 3), Y + r + 96, t, { c: 'p', a: 'giua' });
     const u = Math.cos(.6), v = Math.sin(.6); k.ten(X, Y, X - r * u, Y + r * v, 'mut', 1.6, 10).chu(X, Y + 86, `*R* = ${b.R} mm`, { a: 'giua' });
     k.chi(X + r + 24, Y + 104, X + rt * .98, Y + rt * .2, `*D* = ${b.D} mm`, { dx: 6 });
-    k.tron(X, Y - rt, 25, { f: 'none', c: 'mut', w: 2, da: '6 4' }).ten(X + 25, Y - rt - 4, 436, 80, 'mut', 1.6, 11);
+    k.tron(X, Y - rt, 25, { f: 'none', c: 'mut', w: 2, da: '6 4' }).ten(X + 25, Y - rt - 4, 422, 80, 'mut', 1.6, 11);
     /* (b) đầu then quay về phía người xem, cạnh dài chạy vào trong theo chiều của trục */
-    const Q = H.P3(470, 166), w = b.b * 5.8, h = b.h * 9, l = b.l * 3.3; H.hop(k, Q, 0, w, l, 0, h); H.dut(k, 'M' + [Q(0, 0, h / 2), Q(w, 0, h / 2), Q(w, l, h / 2)].map(p => p.map(f).join(' ')).join('L'), { c: 'ink' });
-    H.kt(k, 470, 470 + w, 188, `*b* = ${b.b} mm`); k.ktd(166 - h, 166, 454, '').chu(442, 172 - h / 2, `*h* = ${b.h} mm`, { a: 'phai' }); H.ktsau(k, Q, w, l, 0, `*l* = ${b.l} mm`); k.chu(X, 364, '(a)', { a: 'giua' }).chu(530, 282, '(b)', { a: 'giua' }); if (gon) return;
+    const Q = H.P3(456, 166), w = b.b * 5.8, h = b.h * 9, l = b.l * 3.3; H.hop(k, Q, 0, w, l, 0, h); H.dut(k, 'M' + [Q(0, 0, h / 2), Q(w, 0, h / 2), Q(w, l, h / 2)].map(p => p.map(f).join(' ')).join('L'), { c: 'ink' });
+    H.kt(k, 456, 456 + w, 188, `*b* = ${b.b} mm`); k.ktd(166 - h, 166, 440, '').chu(430, 172 - h / 2, `*h* = ${b.h} mm`, { a: 'phai' }); H.ktsau(k, Q, w, l, 0, `*l* = ${b.l} mm`); k.chu(X, 364, '(a)', { a: 'giua' }).chu(516, 282, '(b)', { a: 'giua' }); if (gon) return;
     const c = [300, 494], e = 82, d = 26; k.tron(...c, e, { f: 'vat2' }).tron(...c, d, { f: 'bg' }).tron(...c, 4, { f: 'ink' }).ten(c[0] + e, c[1], c[0] + e, c[1] + 76, 'p', 4.5, 18).chu(c[0] + e + 12, c[1] + 68, '*F*_{1}', { c: 'p' }).ten(c[0] - e, c[1], c[0] - e, c[1] + 76, 'p', 4.5, 18).chu(c[0] - e - 12, c[1] + 68, '*F*_{2}', { c: 'p', a: 'phai' }).ten(c[0], c[1] - d, c[0] - 58, c[1] - d, 'v', 4.5, 18).chu(c[0] - 46, c[1] - d - 14, '*V*', { c: 'v' });
     k.duong(`M${c[0] + 6} ${c[1] - d}h128M${c[0] + 6} ${c[1]}h128`, { c: 'mut', w: 1.2 }); H.ktd(k, c[1] - d, c[1], c[0] + 122, '*D*/2', 1); H.kt(k, c[0], c[0] + e, c[1] + 42, '*R*', 'duoi', { doc: 40 }); k.chu(c[0], 612, '(c)', { a: 'giua' });
   }),
@@ -166,7 +166,7 @@ const chong = (k, b, o) => { const Q = H.P3(104, 176), W = 130, x1 = 150, x2 = 2
 {
 const tc = b => b.tf / b.FS, A = b => b.F * 1e3 / tc(b), l = b => A(b) / b.b, chon = b => Math.ceil(l(b) / 5) * 5;
 them('c1-d4-2', { ten: 'Hai tấm nhựa dán chồng lên nhau', bo: [{ F: 9.8, b: 80, tf: 5, FS: 2.5 }, { F: 6.5, b: 50, tf: 4.5, FS: 3 }, { F: 4.6, b: 40, tf: 5.6, FS: 3.5 }], de: b => `Hai tấm nhựa cùng rộng ${b.b} mm dán chồng lên nhau trên một đoạn dài *l*, rồi bị kéo về hai phía bằng lực {p:*F* = ${b.F} kN}. Keo hỏng khi ứng suất cắt lên tới ${b.tf} MPa, lấy F.S. = ${b.FS}. Tìm đoạn dán *l* ngắn nhất đủ an toàn theo tính toán. Thợ chỉ đo theo bội số của 5 mm, vậy chọn *l* bằng bao nhiêu?`, cuoi: [[2, '*l* tính ra'], [3, '*l* chọn']],
-  hinh: (b, gon) => hinh(gon ? 'Hai tấm nhựa dán chồng lên nhau.' : '(a) Mối dán, (b) nhìn từ trên xuống.', [0, 0, 700, gon ? 236 : 424], k => {
+  hinh: (b, gon) => hinh(gon ? 'Hai tấm nhựa dán chồng lên nhau.' : '(a) Mối dán, (b) nhìn từ trên xuống.', [16, 0, 700, gon ? 236 : 424], k => {
     const { Q, x1, x2 } = chong(k, b, { keo: 7, T: 26, F: '*F*' }), a = Q(x1, 0, 0), e = Q(x2, 0, 0); H.kt(k, a[0], e[0], f(a[1] + 30), '*l*', 'duoi', { doc: 24 });
     if (gon) return; const y = 284, h = 92; k.hcn(90, y, 300, h, { f: 'vat2' }).hcn(270, y, 340, h).hcn(270, y, 120, h, { f: 'et' }).chu(330, y + 54, 'keo', { a: 'giua' }).ten(90, y + h / 2, 34, y + h / 2, 'p', 4.5, 18).chu(60, y + h / 2 - 14, '*F*', { c: 'p', a: 'giua' }).ten(610, y + h / 2, 666, y + h / 2, 'p', 4.5, 18).chu(640, y + h / 2 - 14, '*F*', { c: 'p', a: 'giua' }).ktd(y, y + h, 160, '*b*'); H.kt(k, 270, 390, y + h + 28, '*l*'); k.chu(60, 222, '(a)', { a: 'giua' }).chu(60, y + h + 34, '(b)', { a: 'giua' });
   }),
