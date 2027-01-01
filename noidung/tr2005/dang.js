@@ -1,7 +1,7 @@
 /* Dạng bài tính, để hẹn ôn theo dạng và chọn câu theo mức. Chương nào có ở đây thì ôn theo dạng, chưa có thì ôn theo từng câu.
    muc: các câu theo mức. Mức 1 áp dụng thẳng cách giải, mức 2 thêm một điều mới, mức 3 cỡ đề thi. Trong một mức, câu đứng trước gặp trước. Dạng nào cũng có câu mức 1. Câu cùng đề (chung) tự đi theo câu gốc, không ghi ở đây.
    kieu: các nhóm câu mà nhóm nào cũng cần tự giải đúng ít nhất một câu thì mới coi là vững.
-   nhan: dòng “Nhận ra khi”, chỉ hiện sau khi làm xong. Câu luyện một bước (c1-b1, c1-b2, c2-b1) và bài làm dở không thuộc dạng nào */
+   nhan: dòng “Nhận ra khi”, chỉ hiện sau khi làm xong. Câu luyện một bước (c1-b1, c1-b2, c2-b1, c4-b1, c4-b2, c4-b3) và bài làm dở không thuộc dạng nào */
 HK.dang = {
   'c1-d1': { ten: 'Ứng suất pháp trong thanh chịu nhiều lực dọc trục', muc: [['c1-thanh'], ['c1-d1-3', 'c1-d1-4'], ['c1-d1-2']], nhan: 'mọi lực nằm dọc trục thanh, đã cho số hết hoặc chỉ thiếu một lực. Thanh có nhiều đoạn to nhỏ khác nhau, hoặc lực đặt ở nhiều chỗ.' },
   'c1-d2': { ten: 'Lực trong thanh, dây chưa cho: cân bằng rồi tính ứng suất', muc: [['c1-d2-3'], ['c1-chot', 'c1-den'], ['c1-d2-4']], nhan: 'đề cho tải đặt lên một vật được giữ (đèn, dầm, thanh cứng), không cho lực trong thanh, dây hay chốt.' },
@@ -22,6 +22,11 @@ HK.dang = {
   'c3-d4': { ten: 'Thanh gắn chặt hai đầu', muc: [['c3-hai', 'c3-b3'], ['c3-d4-4', 'c3-d4-3'], ['c3-d4-2']], kieu: [['c3-hai', 'c3-b3', 'c3-d4-2', 'c3-d4-4'], ['c3-d4-3']], nhan: 'hai đầu thanh gắn vào hai tường cứng, lực đặt ở khoảng giữa.' },
   'c3-d5': { ten: 'Nhiều thanh cùng giữ một vật cứng', muc: [['c3-cot'], ['c3-d5-4', 'c3-tc', 'c3-d5-3'], ['c3-d5-5']], kieu: [['c3-cot', 'c3-d5-3', 'c3-d5-4'], ['c3-tc', 'c3-d5-5']], nhan: 'số thanh đỡ nhiều hơn số phương trình cân bằng. Các thanh dài ra, ngắn lại theo cùng một vật cứng.' },
   'c3-d6': { ten: 'Ứng suất nhiệt', muc: [['c3-nhiet'], ['c3-d6-2', 'c3-d6-3'], ['c3-d6-4']], nhan: 'nhiệt độ thay đổi mà thanh bị tường hoặc vật khác giữ lại.' },
-  'c3-d7': { ten: 'Tập trung ứng suất ở lỗ, ở góc bo', muc: [['c3-lo'], ['c3-tai'], ['c3-d7-3']], nhan: 'tấm có lỗ hoặc thanh bậc có góc bo, đề cho hệ số *K*.' }
+  'c3-d7': { ten: 'Tập trung ứng suất ở lỗ, ở góc bo', muc: [['c3-lo'], ['c3-tai'], ['c3-d7-3']], nhan: 'tấm có lỗ hoặc thanh bậc có góc bo, đề cho hệ số *K*.' },
+  'c4-d1': { ten: 'Ứng suất cắt trong trục chịu nhiều mô men', muc: [['c4-dai', 'c4-truc'], ['c4-rang', 'c4-ban', 'c4-d1-6'], ['c4-d1-5']], nhan: 'trục mang bánh răng, puli hoặc bị vặn ở nhiều chỗ, kích thước đã cho, hỏi ứng suất cắt.' },
+  'c4-d2': { ten: 'Chọn đường kính hoặc tìm mô men lớn nhất theo *τ*_{allow}', muc: [['c4-b4', 'c4-ong'], ['c4-d2-3', 'c4-d2-5'], ['c4-d2-4']], kieu: [['c4-b4', 'c4-d2-4', 'c4-d2-5'], ['c4-ong', 'c4-d2-3']], nhan: 'cho *τ*_{allow}, hỏi đường kính nhỏ nhất hoặc mô men lớn nhất.' },
+  'c4-d3': { ten: 'Trục truyền công suất', muc: [['c4-b5'], ['c4-cs', 'c4-d3-4'], ['c4-d3-3']], nhan: 'đề cho công suất (kW) và tốc độ quay, không cho mô men. Hoặc hỏi ngược: biết trục chịu được bao nhiêu, tìm tốc độ quay nhỏ nhất.' },
+  'c4-d4': { ten: 'Góc xoắn của trục nhiều đoạn', muc: [['c4-goc'], ['c4-d4-3', 'c4-d4-4'], ['c4-d4-2']], nhan: 'cho *G*, hỏi đầu trục quay bao nhiêu, hoặc bánh này xoay so với bánh kia bao nhiêu. Hoặc hỏi ngược: biết góc xoay, tìm mô men.' },
+  'c4-d5': { ten: 'Trục gắn chặt hai đầu', muc: [['c4-hai', 'c4-b7'], ['c4-d5-4', 'c4-d5-3'], ['c4-d5-2', 'c4-d5-5']], nhan: 'hai đầu trục gắn vào hai tường cứng, mô men ngoài đặt ở khoảng giữa.' }
 };
 for (const d of Object.values(HK.dang)) d.cau = d.muc.flat();
