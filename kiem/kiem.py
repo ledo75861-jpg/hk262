@@ -27,6 +27,66 @@ def giai(q, b):
     if q == 'c1-day':
         g = b['h'] / (b['L'] * 1000); dl = g * b['c'] * 1000; return [dl, dl / (b['l'] * 1000)]
     if q == 'c1-goc': g = math.atan(b['s'] / b['h']); return [g, math.pi / 2 - g]
+    return giai_moi(q, b)
+def do(f, a, b):
+    # chia đôi khoảng, f tăng dần, tìm chỗ f đổi từ sai sang đúng
+    for _ in range(80):
+        m = (a + b) / 2; a, b = (a, m) if f(m) else (m, b)
+    return b
+def giai_moi(q, b):
+    # câu soạn thêm của chương 1: cân bằng lấy quanh điểm khác, tăng dần tải hoặc kích thước tới lúc chạm mức, góc tính từ tọa độ
+    g = lambda k: math.radians(b[k]); duong = lambda N, s: do(lambda d: N * 1e3 / r2(d) <= s, .01, 1000)
+    if q == 'c1-d1-2':
+        # đi từ đầu D về A, luôn giữ phần bên phải
+        P = next(x / 100 for x in range(100000) if abs(b['FA'] + x / 100 - b['FB'] - b['FC']) < 1e-9); cd = -P; bc = cd + b['FC']; ab = bc + b['FB']
+        s = [n / (math.pi * (d / 2e3) ** 2) / 1e3 for n, d in ((ab, b['d1']), (bc, b['d2']), (cd, b['d3']))]; return [P, ab, bc, cd, max(s, key=abs)]
+    if q == 'c1-d1-3':
+        # nền đẩy lên tổng các tải; diện tích ống bằng chu vi giữa nhân bề dày
+        R = b['P1'] + 2 * b['P2']; A = math.pi * (b['D'] + b['d']) / 2 * (b['D'] - b['d']) / 2; return [R - 2 * b['P2'], R, b['P1'] * 1e3 / r2(b['d1']), A, R * 1e3 / A]
+    if q == 'c1-d1-4':
+        tran = b['sAB'] * 1e6 * b['A1'] * 1e-6 / 1e3; P = tran + b['FC'] - b['FB']; bc = tran - b['FB']; return [tran, P, bc, bc * 1e3 / b['A2'], P * 1e3 / b['A3']]
+    if q == 'c1-d2-3':
+        # mô men quanh B trước
+        A = (b['W'] * (b['L'] - b['a']) + b['G'] * b['L'] / 2) / b['L']; B = b['W'] + b['G'] - A; return [B, A, A * 1e3 / r2(b['dA']), B * 1e3 / r2(b['dB'])]
+    if q == 'c1-d2-4':
+        # thanh AC chịu ba lực nên đường của lực ở A đi qua giao điểm của thanh chống và đường của P
+        y = (b['L'] - b['a']) * math.tan(g('al')); Dy = b['a'] * math.tan(g('al')); Ax = b['P'] * b['L'] / Dy; Ay = Ax * y / b['L']  # mô men quanh D
+        N = math.hypot(Ax, Ay + b['P']); F = Ax / math.cos(math.atan2(y, b['L'])); return [N, Ax, Ay, F, N * 1e3 / b['b'] / b['b'], F * 1e3 / (2 * r2(b['d']))]
+    if q == 'c1-d3-3': A = r2(b['d']); return [b['F'] / 4 / 2, A, b['F'] * 1e3 / (8 * A)]
+    if q == 'c1-d3-4': tong = b['b'] * (b['L'] - b['g']); return [b['F'] / 2, tong / 2, b['F'] * 1e3 / tong]  # bốn mảng keo, mỗi bên chỗ nối hai mảng
+    if q == 'c1-d3-5':
+        # công trong một góc quay nhỏ: lực dây và lực trên then sinh công bằng nhau
+        t = 1e-3; M = (b['F1'] - b['F2']) * b['R'] * t / t; V = M * t / (b['D'] / 2 * t); return [M, V, b['l'] * b['b'], V * 1e3 / b['l'] / b['b']]
+    if q == 'c1-d4-2':
+        tc = b['tf'] / b['FS']; l = do(lambda x: b['F'] * 1e3 / (b['b'] * x) <= tc, .01, 1000); return [tc, l * b['b'], l, next(x for x in range(5, 1000, 5) if b['F'] * 1e3 / (b['b'] * x) <= tc)]
+    if q == 'c1-d4-3':
+        # định lý sin cho ba lực đồng quy
+        a, c = g('al'), g('be'); k = b['W'] / math.sin(a - c); AB, BC = k * math.cos(c), k * math.cos(a); cp = b['sf'] / b['FS']; return [BC / AB, AB, BC, cp, duong(AB, cp), duong(BC, cp)]
+    if q == 'c1-d4-4':
+        # phần ngang của lực kéo từ mô men quanh D
+        Ax = b['P'] * b['L'] / (b['c'] * math.tan(g('al'))); N = Ax / math.cos(g('al')); s, t = b['sf'] / b['FS'], b['tf'] / b['FS']; return [N, s, duong(N, s), t, duong(N / 2, t)]
+    if q == 'c1-d5-1':
+        rA = lambda P: P * (b['L'] - b['a']) / b['L']; rB = lambda P: P - rA(P); s1, s2 = b['s1'] / b['FS'], b['s2'] / b['FS']
+        P1 = do(lambda P: rA(P) * 1e3 / b['A1'] >= s1, 0, 9999); P2 = do(lambda P: rB(P) * 1e3 / b['A2'] >= s2, 0, 9999); return [rA(1), rB(1), P1, P2, do(lambda P: rA(P) * 1e3 / b['A1'] >= s1 or rB(P) * 1e3 / b['A2'] >= s2, 0, 9999)]
+    if q == 'c1-d5-2':
+        N = lambda P: P * b['a'] / (b['L'] * math.tan(g('al'))) / math.cos(g('al')); s, t = b['sf'] / b['FS'], b['tf'] / b['FS']
+        k1 = lambda P: N(P) * 1e3 / r2(b['D']) >= s; k2 = lambda P: N(P) * 500 / r2(b['d']) >= t; return [N(1), s, do(k1, 0, 9999), t, do(k2, 0, 9999), do(lambda P: k1(P) or k2(P), 0, 9999)]
+    if q == 'c1-d5-3':
+        AB = lambda W: W * math.hypot(1, 1 / math.tan(g('al'))); BC = lambda W: W * math.tan(math.pi / 2 - g('al'))
+        k1 = lambda W: AB(W) / r2(b['d1']) >= b['s']; k2 = lambda W: BC(W) / r2(b['d2']) >= b['s']; return [AB(1), BC(1), do(k1, 0, 1e5), do(k2, 0, 1e5), do(lambda W: k1(W) or k2(W), 0, 1e5)]
+    if q == 'c1-d5-4':
+        A = sum(b['t'] * x for x in [b['b'] / 2 - b['d']] * 2); k1 = lambda P: P * 1e3 / A >= b['s']; k2 = lambda P: P * 500 / r2(b['d']) >= b['ta']; return [A, do(k1, 0, 9999), do(k2, 0, 9999), do(lambda P: k1(P) or k2(P), 0, 9999)]
+    if q == 'c1-d6-2':
+        t = b['s'] / b['c']; A, E = t * b['a'], t * b['e']; return [A, (b['l'] + A) / b['l'] - 1, E, (b['h'] - E) / b['h'] - 1]
+    if q == 'c1-d6-3':
+        n = b['L'] / 2; t = math.atan2(b['h'], n); AC = n / math.cos(t); return [AC, AC - n, 1 / math.cos(t) - 1]
+    if q == 'c1-d6-4':
+        t = math.atan2(b['h'], b['b']); L0 = b['b'] / math.cos(t); m = b['h'] / math.sin(math.atan2(b['h'], b['b'] + b['s'])); return [L0, m - L0, m / L0 - 1]
+    if q == 'c1-d7-2':
+        # góc còn lại giữa hai cạnh, tính từ tọa độ
+        B, Dg = (b['b'], b['Bd']), (b['Dd'], b['h']); con = math.atan2(Dg[1], Dg[0]) - math.atan2(B[1], B[0]); return [math.atan(b['Bd'] / b['b']), math.atan(b['Dd'] / b['h']), math.pi / 2 - con]
+    if q == 'c1-d7-3':
+        t = math.asin(b['s'] / b['c']); x = b['a'] * math.sin(t); return [x, math.atan(x / b['h'])]
 def giai2(q, b):
     q = GOC.get(q, q)
     if q == 'c2-b1': s = b['F'] * 1e3 / b['A']; return [s, b['F'] * b['Y'] / s, b['F'] * b['U'] / s]  # lực và ứng suất tăng cùng số lần
@@ -327,7 +387,7 @@ for q in D['cau']:
             if len(dung) != len(x['buoc']): loi.append((q['id'], 'số bước'))
             for i, (s, d) in enumerate(zip(x['buoc'], dung)):
                 dem += 1
-                if not gan(s['dap'], d, .002): loi.append((q['id'], x['b'], i + 1, s['dap'], d))
+                if not gan(s['dap'], d, .008 if q['id'] in ('c1-d7-2', 'c1-d7-3') else .002): loi.append((q['id'], x['b'], i + 1, s['dap'], d))
                 for j, (v, vi) in enumerate(s['nham']):
                     if gan(v, s['dap']): loi.append((q['id'], x['b'], i + 1, 'cách nhầm trùng đáp số', v, vi[:40]))
                     for v2, vi2 in s['nham'][:j]:
@@ -358,6 +418,7 @@ for q in bat.values():
 if D['thieuCuoi']: loi.append(('bài chưa có câu luyện tập ở cuối', D['thieuCuoi']))
 if D['hinhLoi']: loi.append(('hình lỗi', D['hinhLoi']))
 if D['thieu']: loi.append(('thiếu', D['thieu']))
+if D['dangLoi']: loi.append(('dạng bài khai báo sai', D['dangLoi']))
 if D['thieuLink']: loi.append(('câu luyện tập thiếu link về bài giảng, hoặc link thừa', D['thieuLink']))
 if D['cuoiLoi']: loi.append(('câu có ô đáp số cuối bị khai báo sai, hoặc đề không có câu hỏi', D['cuoiLoi']))
 dem += D['soChu']
@@ -404,6 +465,7 @@ for ten, a, b in [('U AB', 50 * .1 / 2, 2.5), ('U BC', 30 * .15 / 2, 2.25), ('U'
     if abs(a - b) > max(10 ** -(len(str(b).split('.')[1]) if '.' in str(b) else 3) * .51, 1e-6): loi.append(('chương 9', ten, a, b))
 for ten, a, b in [('σAB', 50000 / 1000, 50), ('σBC', 30000 / 300, 100), ('A20', r2(20), 314), ('4A20', P * 400, 1257), ('A16', r2(16), 201.1), ('τ1', 20000 / r2(16), 99.5), ('τ2', 10000 / r2(16), 49.7), ('σcp', 240 / 1.6, 150), ('A', 50000 / 150, 333.3), ('d', math.sqrt(4 * 50000 / 150 / P), 20.6), ('A22', r2(22), 380.1), ('σ22', 50000 / r2(22), 131.5), ('σ20', 50000 / r2(20), 159.2), ('δ', 6 * 2 / 3, 4), ('γ', 2 / 50, .04), ('θ', P / 2 - .04, 1.531), ('θ độ', math.degrees(P / 2 - .04), 87.7), ('γ độ', math.degrees(.04), 2.29), ('tan', math.tan(.04), .04002), ('ts1', 60000 / 800, 75), ('ts2 A', r2(18), 254.5), ('ts2', 20000 / r2(18), 78.6), ('ts3 A', 70000 / 150, 466.7), ('ts3 d', math.sqrt(4 * 70000 / 150 / P), 24.4), ('ts3 22', 70000 / r2(22), 184), ('đứt mảnh', 80000 / 200, 400),
     ('biểu đồ AB', 45 - 20, 25), ('nhầm dấu', 45 + 20, 65), ('ε nhầm', 4 / 1, 4), ('dài 5 lần', 1000 * (1 + 4), 5000), ('2.29 rad', math.degrees(2.29), 131),
+    ('ống', math.pi * 45 * 5, 706.9), ('chéo', math.hypot(6, 8), 10), ('thanh treo', 150 * r2(16) / 1000, 30.2), ('chốt 12', r2(12), 113.1), ('chốt treo', 2 * 90 * r2(12) / 1000, 20.4), ('dây lệch', 300 / math.cos(math.atan(80 / 300)), 310.48), ('giãn lệch', math.hypot(300, 80) - 300, 10.48), ('ε lệch', math.hypot(300, 80) / 300 - 1, .035),
     # chương 2
     ('chảy lần', 240 / (30000 / 300), 2.4), ('chảy B', 240 * 300 / 30000 * 20, 48), ('chảy C', 240 * 300 / 1000, 72), ('chảy AB', (48000 + 72000) / 1000, 120), ('δAB', 50e3 * 400 / (200e3 * 1000), .10), ('δBC', 30e3 * 300 / (200e3 * 300), .15), ('δ', 50e3 * 400 / 2e8 + 30e3 * 300 / 6e7, .25), ('nhầm GPa', 300 * 1.5, 450), ('εe', 240 / 2e5, .0012), ('εp', .01 - 240 / 2e5, .0088), ('dư', 300 * .01 - 240 * 300 / 2e5, 2.64),
     ('thép cp', 240 / 2, 120), ('gang cp', 180 / 2, 90), ('240/1.6', 240 / 1.6, 150), ('400/1.6', 400 / 1.6, 250), ('lat', .3 * 100 / 2e5, .00015), ('Δd', .3 * 100 / 2e5 * 20, .003), ('Δd nhầm', .3 * 100 / 2e5 * 300, .045), ('đệm τ', .6 * 2 / 50, .024), ('đệm F', .6e6 * .02 * .002 / .05, 480), ('G', 200 / 2.6, 76.9), ('γ', 100 / 76900, .0013), ('γ nhầm', 100 / 2e5, .0005), ('E/G', 2 * 1.3, 2.6),

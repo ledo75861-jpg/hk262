@@ -11,7 +11,7 @@ const thieuCuoi = Object.entries(HK.bai).filter(([, b]) => !b.khoi.at(-1).cau).m
 const mon = HK.mon.flatMap(m => m.chuong.flatMap(c => [...(c.bai || []).filter(b => !HK.bai[b]), ...(c.luyen || []).filter(q => !HK.cau[q])]));
 const dungTrongBai = Object.values(HK.bai).flatMap(b => b.khoi.filter(k => k.cau).map(k => k.cau)).filter(q => !HK.cau[q]);
 /* chữ còn sót ký hiệu đánh dấu sau khi dựng, như dấu * hay _{..}. Đi qua mọi bài, mọi câu ở mọi bộ số, và chữ trong hình */
-const sot = []; let soChu = 0; const xet = (cho, t) => { soChu++; if (/\*|_\{|\{[a-z]:|\[\[|\]\]|#\{|undefined|NaN/.test(t)) sot.push([cho, t.slice(0, 90)]); };
+const sot = []; let soChu = 0; const xet = (cho, t) => { soChu++; if (/[\x00-\x08]|\*|_\{|\{[a-z]:|\[\[|\]\]|#\{|undefined|NaN/.test(t)) sot.push([cho, t.slice(0, 90)]); };
 const chu = (cho, x) => { if (typeof x === 'string') xet(cho, HK.md(x).replace(/<[^>]+>/g, '')); else if (Array.isArray(x)) x.forEach(y => chu(cho, y)); else if (x && typeof x === 'object') for (const k in x) chu(cho, x[k]); };
 const ve = (cho, f) => { const t = new HK.But(); f(t); for (const [, d] of t.s.matchAll(/<text[^>]*>(.*?)<\/text>/g)) xet(cho, d.replace(/<[^>]+>/g, '')); };
 const quet = (id, ds) => ds.forEach(k => { if (k.hinh) { let c = { ...k.hinh.p0 }; for (const s of k.hinh.canh || [{ buoc: [] }]) { s.buoc.forEach(x => { c = { ...c, ...x[1] }; }); ve(id, t => k.hinh.ve(t, c)); if (s.keo) chu(id, s.keo.so(c)); } } if (k.doi) k.doi.forEach(o => o.hinh && ve(id, t => o.hinh(t))); if (k.them) quet(id, k.nd); });
@@ -23,4 +23,8 @@ const thieuLink = HK.mon.flatMap(m => m.chuong.flatMap(c => (c.luyen || []).filt
 /* cuoi trỏ đúng bước, có bước cuối cùng. Chương nào đã bật thì mọi bài tính của chương đó đều có, và đề có câu hỏi */
 const tinh = Object.values(HK.cau).filter(q => q.loai === 'buoc'), chuongCua = q => q.id.split('-')[0], bat = new Set(tinh.filter(q => q.cuoi).map(chuongCua));
 const cuoiLoi = tinh.filter(q => bat.has(chuongCua(q))).filter(q => !q.cuoi?.length || q.cuoi.some(([j, t]) => !q.buoc[j] || !t) || !q.cuoi.some(([j]) => j === q.buoc.length - 1) || q.bo.some(b => !/Tính|Tìm|Chọn/.test(q.de(b)))).map(q => q.id);
-console.log(JSON.stringify({ thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));
+/* ôn theo dạng: câu có thật, mỗi câu một dạng, kiểu lấy từ câu của dạng. Chương đã chia dạng thì bài tính nào cũng thuộc một dạng, trừ câu luyện một bước và bài làm dở */
+const D = Object.entries(HK.dang || {}), tatCa = D.flatMap(([, d]) => d.cau), chia = new Set(tatCa.map(q => q.split('-')[0]));
+const dangLoi = [...tatCa.filter((q, i) => !HK.cau[q] || HK.cau[q].chung || HK.cau[q].onO || tatCa.indexOf(q) !== i), ...D.filter(([, d]) => !d.nhan || (d.kieu || []).flat().some(q => !d.cau.includes(q))).map(x => x[0]), ...tinh.filter(q => chia.has(chuongCua(q)) && !q.chung && !q.onO && q.cuoi && q.buoc.length > 1 && q.id !== 'c1-b2' && !tatCa.includes(q.id)).map(q => q.id)];
+for (const [id, d] of D) chu(id, d.nhan);
+console.log(JSON.stringify({ dangLoi, thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));

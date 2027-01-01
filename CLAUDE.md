@@ -151,6 +151,8 @@ Cách vẽ (theo lối vẽ của sách Munson 7E, chỉ học lối vẽ, khôn
 - Mũi tên: đầu nằm đúng theo hướng của thân tại điểm cuối. Với cung cong thì tính theo tiếp tuyến của cung, không đặt đầu bằng mắt.
 - Mũi tên trong biểu đồ chạm đúng đường biểu đồ, và luôn có một mũi tên ở chỗ giá trị lớn nhất. Viền biểu đồ không vẽ chồng lên trục.
 - Phóng to 3 lần để soát từng hình trước khi đưa lên.
+- Hình 3D vẽ theo phép chiếu xiên, dùng chung các khối trong `noidung/tr2005/c1/hinh.js` (`P3`, `hop`, `tru`, `ktsau`). Lúc giải từng bước thì có hình 3D kèm hình phẳng, lúc chỉ có ô đáp số cuối (`gon`) thì chỉ còn hình 3D. Mẫu: `c1-d3-3`.
+- Hình của câu luyện tập vẽ từ số của đề, nên xem ở mọi bộ số.
 - Vẽ bằng SVG, rộng tối đa 700 px. Trên laptop, mỗi hình kèm chú thích nằm trọn trong một màn hình cao 830 px. Chữ trong hình to hơn khi ở điện thoại, dùng biến màu để đổi theo nền sáng và nền tối.
 
 ## Hoạt họa
@@ -188,11 +190,13 @@ Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt c
 
 Mục tiêu: luyện xong thì tự giải được một đề chưa chia bước, như lúc đi thi.
 
+Chương đã bật ôn theo dạng (hiện mới có chương 1 của TR2005) thì "lần đầu" tính theo dạng, không theo từng câu: đã giải từng bước một câu của dạng thì mọi câu khác cùng dạng chỉ hiện ô đáp số cuối. Xem mục "Ôn theo dạng".
+
 Một bài tính đi qua các lần làm:
 
 1. Lần đầu giải từng bước, với bộ số đầu.
 2. Từ lần thứ hai chỉ hiện đề, hình và ô đáp số cuối, đề hỏi mấy đáp số thì mấy ô. Nhập sai lần đầu thì được sửa một lần: các số đã nhập còn nguyên, web báo ô nào đúng, ô nào sai, chỉ gợi ý về dấu, đơn vị hoặc làm tròn. Sai lần thứ hai hoặc bấm "Mở từng bước" thì web nói lý do rồi cho giải từng bước từ bước 1, vẫn bộ số đó.
-3. Làm xong thì lời giải ở lại trên màn hình. Lần sau mở lại, web tự lấy bộ số tiếp theo. Hết các bộ thì quay về bộ đầu, vẫn chỉ hiện ô đáp số cuối.
+3. Làm xong thì lời giải ở lại trên màn hình. Lần sau mở lại đúng câu đó, web tự lấy bộ số tiếp theo. Hết các bộ thì quay về bộ đầu, vẫn chỉ hiện ô đáp số cuối.
 4. Bỏ dở thì mở lại vẫn đúng bộ số và đúng bước đang làm.
 
 Đếm bài đúng: bài có ô đáp số cuối chỉ được đếm khi người học tự ra đáp số, không mở từng bước (đúng ở lần sửa vẫn tính). Quy tắc này dùng cho nhãn từng bài, số đếm ở trang luyện tập và trang môn. Tiến độ lưu số lần tự giải đúng (`tu`) và ngày gần nhất (`ngay`). Bài giải từng bước xong thì nút chính là "Tự giải với số khác".
@@ -203,6 +207,7 @@ Bật cách này cho một chương thì khai báo ở mọi bài tính của ch
 - `de` có câu hỏi, chỉ hỏi kết quả cuối, không kể các bước ở giữa. Đáp số cuối dễ đoán (như chọn cỡ có sẵn) thì hỏi thêm con số tính ra ngay trước đó.
 - `nhac`: câu dạy cách giải, chỉ hiện khi giải từng bước. Câu mô tả vật thì để trong `de`, vì thiếu câu đó thì không giải được.
 - `viSao` ở từng bước: một câu nói vì sao dùng công thức đó, hiện trước công thức khi bấm "Mình chưa biết làm". Chỉ thêm ở bước mà công thức chưa tự nói được.
+- `nhac` hiện thành một đoạn riêng dưới đề.
 - `chung`: ghi ở câu cuối bài giảng khi đề trùng với một câu ở trang luyện tập, giá trị là mã câu luyện tập. Hai câu tính là một bài: chung số lần làm, chung một lịch gặp lại. Bỏ hết số trong đề rồi so hai đề thì tìm ra các cặp này, `kiem.py` báo nếu chương đã bật mà còn cặp chưa khai báo.
 - `onO`: ghi ở bài mà các bước đã nằm đủ trong một bài khác của chương, giá trị là mã bài kia. Lần đầu vẫn làm đủ, nhưng chỉ hẹn ôn bài kia. Ở bài này chỉ hẹn lại bước từng sai. Mẫu: c1-b1, c1-do1, c1-do2 ôn chung ở c1-thanh.
 - Tên bài theo nội dung đề, không đặt theo cách làm.
@@ -210,7 +215,26 @@ Bật cách này cho một chương thì khai báo ở mọi bài tính của ch
 
 Bước nào cũng có nút "Mình chưa biết làm": bấm lần đầu hiện công thức dạng chữ, bấm lần nữa mới hiện phép thế số. Không tính là làm sai, nhưng vẫn hẹn gặp lại bước đó.
 
-Hẹn gặp lại, ở trang "Ôn lại":
+### Ôn theo dạng
+
+Mỗi chương chia bài tính thành các dạng, khai báo trong `noidung/<môn>/dang.js`. Dạng lấy từ ngân hàng đề của người dùng. Ngân hàng đề chỉ để đọc, không đưa lên repo, chỉ lấy chương có trạng thái "đưa lên web được".
+
+- Lần đầu gặp một dạng: giải từng bước một câu.
+- Các lần sau, cách 2, 10, 25 ngày: mỗi lần một câu khác của dạng đó, chỉ có ô đáp số cuối. Hết câu thì quay lại từ đầu với bộ số khác.
+- Câu cỡ đề thi xếp sau cùng trong `cau`.
+- Mở từng bước, hoặc sửa một lần mới đúng, thì quay về 2 ngày.
+- Mỗi dạng mỗi ngày một câu. Câu có bước hẹn làm lại đi trước, câu khác cùng dạng lùi một ngày. Làm lại đúng câu vừa làm không tính là một lần ôn dạng.
+- Tự làm thêm trước ngày hẹn mà đúng thì lịch giữ nguyên.
+- Vững dạng: qua mốc 25 ngày, đã gặp hết các câu của dạng, và dạng có `kieu` thì kiểu nào cũng tự giải đúng ít nhất một câu. Chưa đủ thì cứ 25 ngày lại gặp một câu. Vững rồi thì không hẹn nữa.
+- Câu luyện một bước (c1-b1, c1-b2) và bài làm dở không thuộc dạng nào, không tính là một lần gặp dạng. Câu cuối bài giảng có `chung` thì tính như câu gốc.
+- Lúc đang làm không hiện tên dạng. Làm xong thì hiện dòng "Nhận ra khi" (`nhan`).
+- Trang luyện tập chỉ hiện sẵn một câu của mỗi dạng và các câu phụ. Câu còn lại nằm trong danh sách "Các bài để dành cho ngày ôn", không ghi dạng, mở sớm được.
+- Trang chủ chỉ nhắc luyện tập khi còn dạng chưa gặp hoặc câu phụ chưa làm.
+- Tiến độ lưu ở mục `dg`. Lịch ôn từng câu đã lưu từ trước được đổi sang lịch của dạng khi mở web, số lần làm giữ nguyên. Bật dạng cho chương sau thì việc đổi này tự chạy.
+
+### Hẹn gặp lại
+
+Ở trang "Ôn lại". Hai dòng nói về cả bài (giải từng bước xong, tự giải đúng ở lần sửa) chỉ áp dụng cho chương chưa chia dạng:
 
 - Bước làm sai hoặc chưa biết làm: sau 2 ngày, 10 ngày, 25 ngày. Đúng thì giãn sang mốc sau, sai thì quay về mốc đầu.
 - Bài có ô đáp số cuối, vừa giải từng bước xong: tự giải lại cả bài sau 2 ngày. Tự giải đúng thì mới giãn ra 10 ngày, rồi 25 ngày.
@@ -246,7 +270,7 @@ Quy tắc soạn câu:
 - Không dùng phương án "Cả A và B đều đúng".
 - Phương án đúng không được luôn là phương án dài nhất.
 - Phương án là chữ được web xáo thứ tự mỗi lần mở, nên lời giải thích không gọi phương án theo vị trí.
-- Mỗi câu có mã cố định theo môn và chương.
+- Mỗi câu có mã cố định theo môn và chương. Câu lấy từ ngân hàng đề dùng mã trong ngân hàng, viết thường, như `c1-d5-2`.
 
 ## Thiết kế
 
@@ -303,7 +327,7 @@ Nhắc trên điện thoại: web tĩnh không tự gửi thông báo khi đã �
 - Trang chủ hiện việc cần làm hôm nay, xem mục "Trang chủ".
 - HTML, CSS và JavaScript thường, không có bước đóng gói. Mở `index.html` bằng trình duyệt là chạy.
 - `js/ve.js` vẽ hình và chạy từng bước, `js/luyen.js` làm phần luyện tập, `js/khung.js` làm điều hướng, thời khóa biểu và tiến độ, `js/trang-chu.js` vẽ trang chủ từ số liệu do `duLieuNha` trong `js/khung.js` đưa sang. Bài mới chỉ thêm file trong `noidung/`, không sửa bốn file này nếu không cần.
-- Thêm bài: tạo file trong `noidung/<môn>/<chương>/`, ghi mã bài vào `noidung/mon.js`, thêm một dòng `<script>` vào `index.html`. Lấy các bài của chương 1 làm khuôn.
+- Thêm bài: tạo file trong `noidung/<môn>/<chương>/`, ghi mã bài vào `noidung/mon.js`, thêm một dòng `<script>` vào `index.html`. Lấy các bài của chương 1 làm khuôn. Câu soạn thêm theo dạng thì để trong `cau-moi.js`, thêm mã vào `luyen` của chương, `ve-bai.js` và `dang.js`.
 - Tiến độ lưu thêm mục mới thì thêm giá trị trống vào `TRONG` trong `js/khung.js`, không đổi nghĩa mục cũ, để tiến độ đã lưu vẫn đọc được.
 - Không đổi mã bài và mã câu luyện tập đã có, vì tiến độ lưu theo các mã đó.
 - Trước khi báo xong thì chạy `python3 kiem/kiem.py` và `python3 kiem/tuong_phan.py`. Câu luyện tập mới thì viết thêm cách giải riêng trong `kiem.py`, không chép lại công thức của web.
