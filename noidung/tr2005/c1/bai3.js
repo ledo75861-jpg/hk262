@@ -26,19 +26,33 @@ HK.c1.noi = (b, n, x, cat, F = '*F*', nua = '*F*/2') => {
 const may = { so: '3.3', chuThich: 'Số chỗ bu lông bị cắt: (a) một chỗ, (b) hai chỗ.', khung: [0, 0, 600, 250], p0: {}, ve(b) {
   HK.c1.noi(b, 2, 145, 1); HK.c1.noi(b, 3, 441, 1);
   b.chu(145, 206, '(a) Hai tấm thép', { a: 'giua' }).chu(145, 234, '*V* = *F*', { a: 'giua', c: 'v' }).chu(441, 206, '(b) Ba tấm thép', { a: 'giua' }).chu(441, 234, '*V* = *F*/2', { a: 'giua', c: 'v' }); } };
+/* ba tấm thép, hai bu lông: bốn chỗ bị cắt */
+const nhieu = { so: '3.4', chuThich: 'Ba tấm thép nối bằng hai bu lông.', khung: [0, 0, 600, 216], p0: {}, ve(b) {
+  b.hcn(120, 62, 280, 26, { f: 'vat2' }).hcn(200, 88, 280, 26, { f: 'vat2' }).hcn(120, 114, 280, 26, { f: 'vat2' });
+  for (const x of [250, 350]) { b.hcn(x - 15, 52, 30, 98).hcn(x - 24, 42, 48, 12).hcn(x - 24, 148, 48, 12); for (const y of [88, 114]) b.duong(`M${x - 30} ${y}h60`, { c: 'v', w: 3, da: '7 5' }); }
+  b.ten(481, 101, 542, 101, 'p', 4.5, 18).chu(552, 108, '*F*', { c: 'p' }).ten(119, 75, 82, 75, 'p', 4, 16).ten(119, 127, 82, 127, 'p', 4, 16).chu(74, 82, '*F*/2', { c: 'p', a: 'phai' }).chu(74, 134, '*F*/2', { c: 'p', a: 'phai' }).chu(300, 200, 'Mỗi bu lông giữ *F*/2, mỗi chỗ bị cắt *V* = *F*/4', { a: 'giua', c: 'v' }); } };
+/* chốt A giữ đầu thanh: hai lực vuông góc, rồi một lực chéo thay cho cả hai */
+const cheo = { so: '3.5', chuThich: '(a) Thanh *AB* gắn vào tường bằng chốt *A*, (b) lực mà thanh kéo chốt *A*.', khung: [0, 0, 600, 262], p0: {}, ve(b) {
+  b.tuong(40, 40, 170).hcn(40, 94, 206, 20).tron(58, 104, 8, { f: 'bg' }).tron(58, 104, 24, { f: 'none', c: 'mut', da: '6 4' }).ten(80, 92, 362, 40, 'mut', 1.6, 11).chu(54, 152, '*A*').chu(222, 90, '*B*').ten(240, 104, 306, 154, 'p', 4.5, 18).chu(262, 168, 'tải', { a: 'phai', c: 'p' }).chu(150, 250, '(a)', { a: 'giua' });
+  const x = 400, y = 46, w = 96, h = 128; b.duong(`M${x + w} ${y}v${h}h${-w}`, { c: 'mut', w: 1.6, da: '7 5' }).ten(x, y, x + w, y, 'n', 4, 16).ten(x, y, x, y + h, 'n', 4, 16).ten(x, y, x + w, y + h, 'v', 4.5, 18).tron(x, y, 8, { f: 'bg' }).chu(x - 14, y - 6, '*A*', { a: 'phai' }).chu(x + w + 8, y + 2, '*A*_{x}', { c: 'n' }).chu(x - 10, y + h - 8, '*A*_{y}', { a: 'phai', c: 'n' }).chu(x + w + 8, y + h + 8, '*F*_{A}', { c: 'v' }).chu(460, 250, '(b)', { a: 'giua' }); } };
 const nua = d => b => { b.hcn(130, 20, 60, 34).hcn(130, 54, 60, 34).hcn(130, 88, 60, 34); b.ten(191, 71, 250, 71, 'p', 4, 16).chu(256, 78, '*F*', { c: 'p' }); const l = d ? 30 : 60; b.ten(160 + l / 2, 54, 160 - l / 2, 54, 'v', 4, 14).ten(160 + l / 2, 88, 160 - l / 2, 88, 'v', 4, 14).chu(116, 61, d ? '*F*/2' : '*F*', { a: 'phai', c: 'v' }).chu(116, 95, d ? '*F*/2' : '*F*', { a: 'phai', c: 'v' }); };
 HK.bai['tr2005-c1-b3'] = { mon: 'tr2005', ten: 'Ứng suất cắt', phut: 7, khoi: [
   'Hai tấm thép nối với nhau bằng một bu lông. Kéo hai tấm thép về hai phía đủ mạnh thì bu lông đứt ngang thân.', { hinh: keo },
   '{v:Lực cắt *V*} cũng là nội lực, vì do nửa này của bu lông tác dụng lên nửa kia. Lực cắt nằm dọc theo mặt cắt, còn lực dọc thì vuông góc với mặt cắt. Kéo hai tấm thép càng mạnh thì lực cắt càng lớn.',
   { h: 'Chia lực cắt cho diện tích' }, 'Bu lông mảnh dễ đứt hơn bu lông to, vì cùng một lực cắt mà diện tích chịu cắt nhỏ hơn. Vậy ta cũng chia lực cho diện tích, giống như với lực dọc.', { hinh: mat },
   'Phần lực cắt mà mỗi đơn vị diện tích của mặt cắt chịu gọi là {t:ứng suất cắt *τ*}. Lực cắt càng lớn hoặc mặt cắt càng nhỏ thì ứng suất cắt càng lớn.',
-  { ct: '{t:*τ*} = [[{v:*V*}|*A*]]', khi: ['{v:*V*}: lực cắt tại mặt cắt đó, tính bằng N.', '*A*: diện tích chỗ bị cắt, tức là mặt cắt ngang thân bu lông, tính bằng mm².', '{t:*τ*}: tính bằng MPa.', 'Ứng suất cắt thật không chia đều hẳn, nên đây là giá trị trung bình. Cách này dùng được cho bu lông, chốt, mối dán.'] }, { moc: 1 },
+  { ct: '{t:*τ*} = [[{v:*V*}|*A*]]', khi: ['{v:*V*}: lực cắt tại mặt cắt đó, tính bằng N.', '*A*: diện tích chỗ bị cắt, tính bằng mm². Với bu lông và chốt thì đó là mặt cắt ngang thân, với mối dán thì đó là diện tích lớp keo.', '{t:*τ*}: tính bằng MPa.', 'Ứng suất cắt thật không chia đều hẳn, nên đây là giá trị trung bình.'] }, { moc: 1 },
   { h: 'Bu lông bị cắt ở mấy chỗ?' }, 'Đếm số chỗ mà hai tấm thép kề nhau muốn trượt lệch nhau. Mỗi chỗ như vậy là một mặt cắt chịu lực.', { hinh: may },
   { ds: ['Nối hai tấm thép thì bu lông bị cắt ở một chỗ. Chỗ đó chịu trọn lực: *V* = *F*.', 'Nối ba tấm thép thì bu lông bị cắt ở hai chỗ. Đoạn bu lông ở giữa bị kéo bằng lực *F* và được hai chỗ giữ lại, mỗi chỗ giữ một nửa: *V* = *F*/2.'] },
+  'Có nhiều bu lông giống nhau thì các bu lông chia đều lực kéo. Chia *F* cho số bu lông trước, rồi chia tiếp cho số chỗ bị cắt của một bu lông.', { hinh: nhieu },
   { h: 'Bài mẫu' }, 'Lực kéo *F* = 20 kN, bu lông đường kính *d* = 16 mm. Tính ứng suất cắt trong bu lông khi nối hai tấm và khi nối ba tấm.',
   { mau: [['Diện tích mặt cắt ngang thân bu lông', '*A* = [[π · 16²|4]] = 201.1 mm²', 'Bu lông bị cắt ngang thân, nên lấy diện tích hình tròn đường kính 16 mm.'], ['Nối hai tấm thép: một chỗ bị cắt', '*τ* = [[20 000|201.1]] = 99.5 MPa', 'Chỗ bị cắt duy nhất chịu trọn 20 kN.'], ['Nối ba tấm thép: hai chỗ bị cắt', '*τ* = [[10 000|201.1]] = 49.7 MPa', 'Mỗi chỗ chỉ chịu 10 kN, nên ứng suất cắt giảm một nửa.']] },
+  { h: 'Chốt bị kéo theo hai phương' }, 'Đầu *A* của thanh *AB* gắn vào tường bằng một cái chốt. Tải kéo đầu *B* chếch xuống, nên thanh vừa kéo chốt ra xa tường, vừa kéo chốt xuống. Hai lực vuông góc đó gọi là *A*_{x} và *A*_{y}.', { hinh: cheo },
+  'Một lực chéo {v:*F*_{A}} thay được cho cả hai lực. Chốt bị cắt bởi lực chéo này, và giữ thanh lại bằng một lực lớn như vậy nhưng ngược chiều.',
+  { ct: '{v:*F*_{A}} = #{*A*_{x}² + *A*_{y}²}', khi: ['*A*_{x}: lực ngang ở chốt. *A*_{y}: lực đứng ở chốt.', 'Ví dụ *A*_{x} = 6 kN, *A*_{y} = 8 kN thì *F*_{A} = 10 kN, không phải 14 kN.', 'Có *F*_{A} rồi mới chia cho số chỗ bị cắt của chốt.'] },
   { h: 'Chỗ dễ nhầm' }, 'Nối ba tấm thép, lực cắt ở mỗi chỗ là bao nhiêu?', { doi: [{ khung: [40, 6, 250, 124], hinh: nua(1), t: 'Đoạn giữa của bu lông đứng yên, nên hai lực giữ cộng lại bằng *F*. Mỗi lực là *F*/2.' }, { khung: [40, 6, 250, 124], hinh: nua(0), t: 'Lấy *V* = *F* ở cả hai chỗ. Hai lực giữ cộng lại thành 2*F*, lớn hơn lực kéo, nên đoạn giữa không thể đứng yên.' }] },
   { h: 'Luyện tập' }, { cau: 'c1-b3' }
 ] };
-HK.so.push({ mon: 'tr2005', chuong: 'c1', ct: '{t:*τ*} = [[{v:*V*}|*A*]]', khi: ['*τ*: ứng suất cắt trung bình (MPa). *V*: lực cắt (N). *A*: diện tích chỗ bị cắt (mm²).', 'Bu lông bị cắt một chỗ: *V* = *F*. Bị cắt hai chỗ: *V* = *F*/2.'] });
+HK.so.push({ mon: 'tr2005', chuong: 'c1', ct: '{t:*τ*} = [[{v:*V*}|*A*]]', khi: ['*τ*: ứng suất cắt trung bình (MPa). *V*: lực cắt (N). *A*: diện tích chỗ bị cắt (mm²).', 'Bu lông bị cắt một chỗ: *V* = *F*. Bị cắt hai chỗ: *V* = *F*/2.', 'Nhiều bu lông giống nhau: chia *F* cho số bu lông, rồi chia cho số chỗ bị cắt của một bu lông.'] },
+  { mon: 'tr2005', chuong: 'c1', ct: '{v:*F*_{A}} = #{*A*_{x}² + *A*_{y}²}', khi: ['*F*_{A}: lực mà chốt *A* chịu. *A*_{x}, *A*_{y}: phần ngang và phần đứng của lực đó.', 'Dùng khi chốt vừa bị kéo ngang vừa bị kéo đứng.'] });
 })();
