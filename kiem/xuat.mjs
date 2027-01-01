@@ -11,9 +11,11 @@ const thieuCuoi = Object.entries(HK.bai).filter(([, b]) => !b.khoi.at(-1).cau).m
 const mon = HK.mon.flatMap(m => m.chuong.flatMap(c => [...(c.bai || []).filter(b => !HK.bai[b]), ...(c.luyen || []).filter(q => !HK.cau[q])]));
 const dungTrongBai = Object.values(HK.bai).flatMap(b => b.khoi.filter(k => k.cau).map(k => k.cau)).filter(q => !HK.cau[q]);
 /* chữ còn sót ký hiệu đánh dấu sau khi dựng, như dấu * hay _{..}. Đi qua mọi bài, mọi câu ở mọi bộ số, và chữ trong hình */
-const sot = []; let soChu = 0; const xet = (cho, t) => { soChu++; if (/[\x00-\x08]|\*|_\{|\{[a-z]:|\[\[|\]\]|#\{|undefined|NaN/.test(t)) sot.push([cho, t.slice(0, 90)]); };
-const chu = (cho, x) => { if (typeof x === 'string') xet(cho, HK.md(x).replace(/<[^>]+>/g, '')); else if (Array.isArray(x)) x.forEach(y => chu(cho, y)); else if (x && typeof x === 'object') for (const k in x) chu(cho, x[k]); };
-const ve = (cho, f) => { const t = new HK.But(); f(t); for (const [, d] of t.s.matchAll(/<text[^>]*>(.*?)<\/text>/g)) xet(cho, d.replace(/<[^>]+>/g, '')); };
+const sot = []; let soChu = 0; /* từ 10 000 trở lên mới có khoảng trắng ngăn hàng nghìn */
+const xetSo = (cho, h) => { const t = h.replace(/<[^>]+>/g, '|'), m = t.match(/(?<![\d.][\s\u00a0]?)[1-9][\s\u00a0]\d{3}(?![\d]|[\s\u00a0]\d{3})|(?<![\d.])\d{5,}/); if (m) sot.push([cho, 'cách viết số: ' + t.slice(Math.max(0, m.index - 30), m.index + 30)]); };
+const xet = (cho, t) => { soChu++; if (/[\x00-\x08]|\*|_\{|\{[a-z]:|\[\[|\]\]|#\{|undefined|NaN/.test(t)) sot.push([cho, t.slice(0, 90)]); };
+const chu = (cho, x) => { if (typeof x === 'string') { xet(cho, HK.md(x).replace(/<[^>]+>/g, '')); xetSo(cho, HK.md(x)); } else if (Array.isArray(x)) x.forEach(y => chu(cho, y)); else if (x && typeof x === 'object') for (const k in x) chu(cho, x[k]); };
+const ve = (cho, f) => { const t = new HK.But(); f(t); for (const [, d] of t.s.matchAll(/<text[^>]*>(.*?)<\/text>/g)) { xet(cho, d.replace(/<[^>]+>/g, '')); xetSo(cho, d); } };
 const quet = (id, ds) => ds.forEach(k => { if (k.hinh) { let c = { ...k.hinh.p0 }; for (const s of k.hinh.canh || [{ buoc: [] }]) { s.buoc.forEach(x => { c = { ...c, ...x[1] }; }); ve(id, t => k.hinh.ve(t, c)); if (s.keo) chu(id, s.keo.so(c)); } } if (k.doi) k.doi.forEach(o => o.hinh && ve(id, t => o.hinh(t))); if (k.them) quet(id, k.nd); });
 for (const [id, b] of Object.entries(HK.bai)) { chu(id, [b.ten, b.khoi]); quet(id, b.khoi); }
 for (const q of Object.values(HK.cau)) { chu(q.id, [q.ten, q.cuoi?.map(c => c[1]), q.hoi, q.pa, q.dong, q.sua, (q.buoc || []).map(s => [s.hoi, s.viSao, s.ct, s.dv])]); for (const b of q.bo || []) chu(q.id, [q.de(b), q.nhac?.(b), q.ket?.(b), q.buoc.map(s => [s.the(b), s.goi?.(b), (s.nham || []).map(n => n.vi(b))])]); if (!q.bo) chu(q.id, q.de); for (const h of [...hinhCua(q), ...(q.pa || []).filter(a => a.ve)]) ve(q.id, t => h.ve(t, h.p0 || {})); }
@@ -27,5 +29,9 @@ const cuoiLoi = tinh.filter(q => bat.has(chuongCua(q))).filter(q => !q.cuoi?.len
 const D = Object.entries(HK.dang || {}), tatCa = D.flatMap(([, d]) => d.cau), chia = new Set(tatCa.map(q => q.split('-')[0]));
 const thieuDang = tinh.filter(q => chia.has(chuongCua(q)) && !q.chung && !q.onO && q.cuoi && q.buoc.length > 1 && !['c1-b2', 'c2-b1'].includes(q.id) && !D.some(([, d]) => d.muc.some(m => m.includes(q.id)))).map(q => q.id), thieuMuc1 = D.filter(([, d]) => !d.muc[0]?.length).map(x => x[0]);
 const dangLoi = [...tatCa.filter((q, i) => !HK.cau[q] || HK.cau[q].chung || HK.cau[q].onO || tatCa.indexOf(q) !== i), ...D.filter(([, d]) => !d.nhan || !d.ten || d.muc.length > 3 || d.muc.some(m => !m.length) || (d.kieu || []).flat().some(q => !d.cau.includes(q))).map(x => x[0])];
+/* chương đã chia dạng: câu mức 1, câu luyện một bước và câu cuối bài giảng thì bước nào cũng có dòng vì sao */
+const cuoiBai = Object.values(HK.bai).map(b => b.khoi.at(-1).cau), thieuViSao = tinh.filter(q => chia.has(chuongCua(q)) && (cuoiBai.includes(q.id) || D.some(([, d]) => d.muc[0].includes(q.id)))).flatMap(q => q.buoc.flatMap((s, i) => s.viSao ? [] : [`${q.id} bước ${i + 1}`]));
+/* cách gõ số ở ô đáp số, gồm kiểu của máy tính cầm tay */
+const docLoi = [['3.99x10^-4', 399e-6], ['3.99*10^-4', 399e-6], ['3.99·10^-4', 399e-6], ['3.99.10^-4', 399e-6], ['3.99 × 10^−4', 399e-6], ['-3,99 . 10^-4', -399e-6], ['3.99e-4', 399e-6], ['12 619', 12619], ['12,5', 12.5], ['1.10', 1.1], ['abc', NaN]].filter(([t, v]) => !Object.is(HK.docSo(t), v) && !(Math.abs(HK.docSo(t) - v) < 1e-12)).map(x => x[0]);
 for (const [id, d] of D) chu(id, [d.ten, d.nhan]);
-console.log(JSON.stringify({ dangLoi, thieuDang, thieuMuc1, thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));
+console.log(JSON.stringify({ docLoi, dangLoi, thieuViSao, thieuDang, thieuMuc1, thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));
