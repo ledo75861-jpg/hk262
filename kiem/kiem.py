@@ -475,6 +475,43 @@ def giai7(q, b):
     if q == 'c7-b3':
         # tâm và bán kính dò từ rất nhiều mặt cắt, góc đo quanh tâm
         P = [nghieng7(b['S'], 0, 0, i / 10) for i in range(1800)]; tam = (max(p[0] for p in P) + min(p[0] for p in P)) / 2; s, t = nghieng7(b['S'], 0, 0, b['t']); return [max(p[1] for p in P), math.degrees(math.atan2(t, s - tam)), s, t]
+    return giai7_moi(q, b)
+def giai7_moi(q, b):
+    # câu soạn thêm của chương 7: nội lực lấy từ dam5, mặt cắt dầm chia lát (cat6, truot6), mặt cắt tròn chia vành, ứng suất trên mặt nghiêng nhân ma trận (nghieng7), ứng suất chính lấy từ trị riêng
+    g_ = b.get; e = 1e-7; deg = math.degrees
+    def rieng(x, y, t): u = x + y; w = x * y - t * t; k = math.sqrt(u * u - 4 * w); return (u + k) / 2, (u - k) / 2  # nghiệm của phương trình đặc trưng
+    def vanh(do, di=0, mu=2, n=4000): h = (do - di) / 2 / n; return sum(2 * math.pi * (di / 2 + (i + .5) * h) ** (mu + 1) * h for i in range(n))
+    if q == 'c7-d1-5':
+        # phản lực ở A khử bằng hai phương trình: thử lực thanh chống rồi dò cho hết mô men quanh A
+        C = (b['c'], 0); D = (0, -b['c'] * math.tan(math.radians(b['α']))); l = math.dist(C, D); u = ((C[0] - D[0]) / l, (C[1] - D[1]) / l); N = dai4(lambda n: n * (C[0] * u[1] - C[1] * u[0]) - b['P'] * b['L'], 0, 1e4); S = -N * 1e3 / b['a'] ** 2; x = nghieng7(S, 0, 0, b['β'] - 90); return [N, S, 90 - b['β'], x[0], abs(x[1])]
+    if q == 'c7-d2-2':
+        s1, s2 = rieng(b['p'], -b['q'], -b['t']); return [(s1 + s2) / 2, (s1 - s2) / 2, s1, s2, deg(math.atan((s1 - b['p']) / -b['t']))]  # phương của trị riêng s1
+    if q == 'c7-d2-3': t = dai4(lambda t: rieng(b['σx'], b['σy'], t)[0] - b['cp'], 0, 1e3); s1, s2 = rieng(b['σx'], b['σy'], t); m = (s1 + s2) / 2; return [m, s1 - m, b['σx'] - m, t]
+    if q == 'c7-d2-4': s1, s2 = rieng(0, -b['q'], b['t']); return [(s1 + s2) / 2, (s1 - s2) / 2, s1, s2]
+    if q == 'c7-d3-1': x = nghieng7(b['σx'], b['σy'], 0, 90 - b['β']); return [(b['σx'] + b['σy']) / 2, 90 - b['β'], x[0], abs(x[1])]
+    if q == 'c7-d3-2': s1, s2 = rieng(b['σx'], 0, b['τxy']); x = nghieng7(b['σx'], 0, b['τxy'], b['θ']); return [(s1 - s2) / 2, 2 * deg(math.atan2(s1 - b['σx'], b['τxy'])), x[0], abs(x[1])]
+    if q in ('c7-d3-3', 'c7-d4-1', 'c7-d4-2', 'c7-d4-4'):
+        # nội lực tại mặt cắt qua K, rồi σ theo tỉ lệ từ mép, τ từ lực trượt
+        if q == 'c7-d3-3': V, M = dam5(b['L'], [(b['a'], b['P'])], goi=(0, b['L']))[3:]; V, M = V(b['x'] + e), M(b['x']); s, kep = cn6(b['b'], b['h']), 1
+        if q == 'c7-d4-1': L = b['L'] / 1e3; V, M = dam5(L, [(L, b['P'])], [(0, L, b['w'])])[3:]; V, M = V(e), M(0); s, kep = cn6(b['b'], b['h']), -1
+        if q == 'c7-d4-2': V, M = dam5(b['L'], [(b['a'], b['P'])], goi=(0, b['L']))[3:]; V, M = V(b['a'] - e), M(b['a']); s, kep = ((lambda y: b['b'] if y < b['tf'] or y > b['h'] - b['tf'] else b['tw']), b['h']), 1
+        if q == 'c7-d4-4': L = b['l'] + b['e']; V, M = dam5(L, [(b['a'], b['P']), (L, b['Q'])], [(b['l'], L, b['w'])], goi=(0, b['l']))[3:]; V, M = V(b['l'] + e), M(b['l']); s, kep = cn6(b['b'], b['h']), -1
+        assert M * kep > 0; yk = b['tf'] if q == 'c7-d4-2' else b['yK']; M, V = abs(M), abs(V); du = cat6(s, M)[2]; sg = du * (1 - 2 * yk / b['h']); ta = truot6(s, V, yk) / b.get('tw', b['b']); s1, s2 = rieng(sg, 0, ta); R = (s1 - s2) / 2
+        if q == 'c7-d3-3': x = nghieng7(sg, 0, -ta, b['β'] - 90); return [M, sg, ta, R, deg(math.atan2(ta, sg / 2)), x[0], abs(x[1])]  # dầm: V dương thì τ trên mặt bên phải hướng xuống
+        return [M, sg, ta, R, s1] + ([] if q == 'c7-d4-2' else [s2])
+    if q in ('c7-d3-4', 'c7-d4-3'):
+        sg = b['N'] * 1e3 / vanh(b['do'], b['di'], 0); ta = b['T'] * 1e3 * b['do'] / 2 / vanh(b['do'], b['di'])
+        if q == 'c7-d4-3': s1, s2 = rieng(0, -sg, ta); return [-sg, ta, (s1 - s2) / 2, s1, s2]
+        s1, s2 = rieng(sg, 0, ta); x = nghieng7(sg, 0, ta, b['β'] - 90); return [sg, ta, (s1 - s2) / 2, 2 * deg(math.atan2(s1 - sg, ta)), x[0], abs(x[1])]
+    if q == 'c7-d5-5': x, y = b['Fx'] / (b['b'] * b['t']) * 1e3, b['Fy'] / (b['a'] * b['t']) * 1e3; S = [x, y, 0]; tr = max(S) - min(S); vm = math.sqrt(sum((S[i] - S[i - 1]) ** 2 for i in range(3)) / 2); return [x, y, tr, b['Y'] / tr, vm, b['Y'] / vm]
+    if q == 'c7-d6-3': L = b['L'] / 1e3; M = dam5(L, [(b['a'] / 1e3, b['F1'] + b['F2'])], goi=(0, L))[4](b['a'] / 1e3); T = b['F1'] * b['r'] / 1e3 - b['F2'] * b['r'] / 1e3
+    if q == 'c7-d6-4': M, T = b['F'] * b['L'] / 1e3 + b['F'] * b['e'] / 1e3, b['F'] * b['r'] / 1e3
+    def ung(d): J = vanh(d); return M * 1e3 * d / 2 / (J / 2), T * 1e3 * d / 2 / J
+    if q == 'c7-d6-3': sg, ta = ung(b['d']); s1, s2 = rieng(sg, 0, ta); vm = math.sqrt(((s1 - s2) ** 2 + s1 ** 2 + s2 ** 2) / 2); return [M, T, sg, ta, vm, b['Y'] / vm]
+    if q == 'c7-d6-4':
+        cp = b['Y'] / b['FS']
+        def tre(d): a = rieng(ung(d)[0], 0, ung(d)[1]); return a[0] - a[1]
+        return [M, T, cp, dai4(lambda d: cp - tre(d), 2, 300)]
 def giai8(q, b):
     q = {'c8-do1': 'c8-b3', 'c8-do2': 'c8-b4'}.get(q, q); L = b.get('L'); goi = [(0, 0), (L, 0)]; ng = [(0, 0), (0, 1)]; EI = b.get('EI')
     if 'h' in b: n = 20000; dy = b['h'] / n; In = 2 * sum(b['b'] * dy * ((i + .5) * dy) ** 2 for i in range(n // 2)); EI = b['E'] * 1e9 * In * 1e-12 / 1e3  # I: cộng từng lớp mỏng

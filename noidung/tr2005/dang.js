@@ -1,7 +1,7 @@
 /* Dạng bài tính, để hẹn ôn theo dạng và chọn câu theo mức. Chương nào có ở đây thì ôn theo dạng, chưa có thì ôn theo từng câu.
    muc: các câu theo mức. Mức 1 áp dụng thẳng cách giải, mức 2 thêm một điều mới, mức 3 cỡ đề thi. Trong một mức, câu đứng trước gặp trước. Dạng nào cũng có câu mức 1. Câu cùng đề (chung) tự đi theo câu gốc, không ghi ở đây.
    kieu: các nhóm câu mà nhóm nào cũng cần tự giải đúng ít nhất một câu thì mới coi là vững.
-   nhan: dòng “Nhận ra khi”, chỉ hiện sau khi làm xong. Câu luyện một bước (c1-b1, c1-b2, c2-b1, c4-b1, c4-b2, c4-b3, c5-b1, c6-b1, c6-b2) và bài làm dở không thuộc dạng nào, trừ c5-do1, c5-do2, c6-do1, c6-do2 là câu mức 1 */
+   nhan: dòng “Nhận ra khi”, chỉ hiện sau khi làm xong. Câu luyện một bước (c1-b1, c1-b2, c2-b1, c4-b1, c4-b2, c4-b3, c5-b1, c6-b1, c6-b2, c7-b3, c7-b4, c7-b5) và bài làm dở không thuộc dạng nào, trừ c5-do1, c5-do2, c6-do1, c6-do2, c7-do1 là câu mức 1 */
 HK.dang = {
   'c1-d1': { ten: 'Ứng suất pháp trong thanh chịu nhiều lực dọc trục', muc: [['c1-thanh'], ['c1-d1-3', 'c1-d1-4'], ['c1-d1-2']], nhan: 'mọi lực nằm dọc trục thanh, đã cho số hết hoặc chỉ thiếu một lực. Thanh có nhiều đoạn to nhỏ khác nhau, hoặc lực đặt ở nhiều chỗ.' },
   'c1-d2': { ten: 'Lực trong thanh, dây chưa cho: cân bằng rồi tính ứng suất', muc: [['c1-d2-3'], ['c1-chot', 'c1-den'], ['c1-d2-4']], nhan: 'đề cho tải đặt lên một vật được giữ (đèn, dầm, thanh cứng), không cho lực trong thanh, dây hay chốt.' },
@@ -38,6 +38,12 @@ HK.dang = {
   'c6-d3': { ten: 'Ứng suất cắt tại một chỗ trên mặt cắt', muc: [['c6-b5'], ['c6-b6', 'c6-d3-5', 'c6-d3-4'], ['c6-d3-3']], nhan: 'hỏi *τ* trong dầm tại một độ cao, hoặc phân bố *τ* trên mặt cắt.' },
   'c6-d4': { ten: 'Dầm ghép bằng đinh, keo', muc: [['c6-b7'], ['c6-dinh', 'c6-d4-4'], ['c6-d4-3']], nhan: 'dầm ghép từ nhiều tấm. Hỏi khoảng cách đinh, lực trên đinh hoặc lớp keo.' },
   'c6-d5': { ten: 'Chọn kích thước dầm', muc: [['c6-b8'], ['c6-chon', 'c6-d5-3'], ['c6-d5-4']], nhan: 'cho tải, *σ*_{allow}, *τ*_{allow}. Hỏi *b*, *h* hoặc *d* nhỏ nhất.' },
-  'c6-d6': { ten: 'Tải lớn nhất mà dầm chịu được', muc: [['c6-tai'], ['c6-d6-2', 'c6-d6-3'], ['c6-d6-4']], nhan: 'đã biết mặt cắt, cho các mức cho phép, hỏi *P* hoặc *w* lớn nhất.' }
+  'c6-d6': { ten: 'Tải lớn nhất mà dầm chịu được', muc: [['c6-tai'], ['c6-d6-2', 'c6-d6-3'], ['c6-d6-4']], nhan: 'đã biết mặt cắt, cho các mức cho phép, hỏi *P* hoặc *w* lớn nhất.' },
+  'c7-d1': { ten: 'Mặt cắt nghiêng của thanh bị kéo hoặc nén', muc: [['c7-b1'], ['c7-nen', 'c7-b2', 'c7-tho'], ['c7-d1-5']], nhan: 'thanh chỉ chịu lực dọc trục. Hỏi ứng suất trên mặt dán chéo, thớ gỗ, vết nứt nghiêng. Hoặc hỏi ngược: cho ứng suất cho phép trên mặt nghiêng, tìm lực lớn nhất.' },
+  'c7-d2': { ten: 'Ứng suất chính của một ô vuông cho sẵn', muc: [['c7-b6', 'c7-do1'], ['c7-d2-4', 'c7-d2-2', 'c7-d2-3']], nhan: 'cho *σ*_{x}, *σ*_{y}, *τ*_{xy}, hoặc hình ô vuông có mũi tên. Hỏi *σ*_{1}, *σ*_{2}, *τ*_{max}, *θ*_{p}. Hoặc hỏi ngược: cho ứng suất chính cho phép, tìm *τ*_{xy} lớn nhất.' },
+  'c7-d3': { ten: 'Ứng suất trên một mặt nghiêng của ô vuông', muc: [['c7-d3-1'], ['c7-d3-2', 'c7-d3-4'], ['c7-d3-3']], nhan: 'ô có từ hai trong ba số *σ*_{x}, *σ*_{y}, *τ*_{xy} khác 0. Hỏi *σ* và *τ* trên mặt xoay một góc cho trước.' },
+  'c7-d4': { ten: 'Từ tải tới ứng suất chính tại một điểm', muc: [['c7-d4-3'], ['c7-d4-1'], ['c7-d4-4', 'c7-d4-2']], nhan: 'đề cho cả dầm hoặc trục cùng tải, chỉ một điểm trên mặt cắt, hỏi ứng suất chính ở đó.' },
+  'c7-d5': { ten: 'Hệ số an toàn theo chuẩn bền', muc: [['c7-b7'], ['c7-gang', 'c7-fs', 'c7-d5-5', 'c7-xoan']], kieu: [['c7-b7', 'c7-fs', 'c7-d5-5'], ['c7-gang', 'c7-xoan']], nhan: 'cho *σ*_{Y} hoặc *σ*_{u}, hỏi hệ số an toàn, hoặc có hỏng không.' },
+  'c7-d6': { ten: 'Trục tròn vừa bị uốn vừa bị xoắn', muc: [['c7-b8'], ['c7-tai', 'c7-d6-4'], ['c7-d6-3']], nhan: 'trục tròn mang puli hoặc tay quay, lực đặt lệch tâm trục.' }
 };
 for (const d of Object.values(HK.dang)) d.cau = d.muc.flat();
