@@ -229,7 +229,7 @@ Câu từ ngân hàng và câu có sẵn trên web nằm chung một kho. Phần
 - Mức 3: cỡ đề thi, tự tìm lực trước hoặc xét nhiều điều kiện cùng lúc. Môn lý thuyết: áp vào tình huống, hoặc câu cỡ đề thi.
 - Dạng không có mức 3 thì mức 2 là cao nhất. Dạng nào cũng cần ít nhất một câu mức 1, thiếu thì báo người dùng, không lấy câu khó thay vào. Mức của 229 câu TR2005 lấy theo bảng người dùng đã giao, câu chưa có mức thì xếp theo mục này.
 
-**Lần đầu gặp một dạng:** câu mức 1 đầu tiên, giải từng bước. Câu cuối bài giảng có `chung` thì tính như câu gốc. Câu cần bài giảng chưa đánh dấu học xong (`ve-bai.js`) thì web không tự đưa ra, lấy câu kế tiếp. Người học vẫn mở được mọi câu từ danh sách.
+**Lần đầu gặp một dạng:** câu mức 1 đầu tiên, giải từng bước. Câu cuối bài giảng có `chung` thì tính như câu gốc. Câu cần bài giảng chưa đánh dấu học xong (`ve-bai.js`) thì web không tự đưa ra, lấy câu kế tiếp. Làm xong câu luyện ở cuối bài giảng cũng tính là đã học xong bài đó. Người học vẫn mở được mọi câu từ danh sách.
 
 **Kết quả quyết định mức và ngày của lần sau:**
 
@@ -257,7 +257,7 @@ Mẫu để đối chiếu: c1-d2 lần nào cũng đúng thì gặp c1-d2-3, c1
 - Câu luyện một bước (c1-b1, c1-b2), bài làm dở, tìm bước sai và trắc nghiệm phụ không thuộc dạng nào, không tính là một lần gặp dạng.
 - Lúc đang làm không hiện tên dạng, không ghi câu lấy từ nguồn nào. Làm xong thì hiện dòng "Nhận ra khi" (`nhan`).
 - Trang luyện tập có nút "Lấy câu kế tiếp", mỗi lần một câu: câu tới hạn hôm nay, dạng chưa gặp, câu phụ chưa làm, rồi ôn sớm dạng lâu chưa gặp nhất. Bên dưới là mức của từng dạng (`ten`) và danh sách đủ câu, bấm mới mở.
-- Trang chủ chỉ nhắc luyện tập khi còn dạng chưa gặp hoặc câu phụ chưa làm.
+- Trang chủ nhắc luyện tập ngay khi có dạng chưa gặp mà đã học đủ bài giảng, lời nhắc ghi số dạng vừa mở. Câu phụ chưa làm thì đợi học xong cả chương mới nhắc.
 - Tiến độ lưu ở mục `dg`. Tiến độ cũ chưa có mức thì suy ra từ các câu đã làm: đã tự giải đúng câu mức nào thì lấy mức kế tiếp, mới giải từng bước thì lấy mức 2. Lịch ôn từng câu đã lưu từ trước được đổi sang lịch của dạng khi mở web. Bật dạng cho chương sau thì việc đổi này tự chạy.
 
 ### Hẹn gặp lại

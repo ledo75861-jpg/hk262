@@ -28,7 +28,8 @@ HK.daDung = id => tong(id, HK.cau[id].cuoi ? 'tu' : 'dung') > 0;
    xuong: vừa xuống mức; ke: câu đã xếp vào việc hôm nay; vi: vì sao hẹn sau 2 ngày; vung: đã vững, không hẹn nữa; luc: lúc vừa làm */
 const DANG = HK.dang || {}, dangCua = id => Object.keys(DANG).find(d => DANG[d].cau.includes(goc(id)));
 const daGap = d => DANG[d].cau.some(x => HK.soLan(x)), mucCau = (d, q) => DANG[d].muc.findIndex(m => m.includes(q)) + 1, caoNhat = d => DANG[d].muc.length;
-const hocXong = q => !HK.veBai?.[q] || S.bai[HK.veBai[q]] === 'xong', lucLam = q => Math.max(...nhom(q).map(x => S.cau[x]?.luc || S.cau[x]?.ngay || 0));
+/* đã học một bài giảng: đã đánh dấu học xong, hoặc đã làm xong câu luyện ở cuối bài đó (phòng khi quên đánh dấu) */
+const daHoc = b => S.bai[b] === 'xong' || !!S.cau[HK.bai[b]?.khoi.at(-1).cau]?.lan, hocXong = q => !HK.veBai?.[q] || daHoc(HK.veBai[q]), lucLam = q => Math.max(...nhom(q).map(x => S.cau[x]?.luc || S.cau[x]?.ngay || 0));
 /* tiến độ lưu từ lúc chưa có mức: đã tự giải đúng câu mức nào thì lần sau lấy mức kế tiếp, mới giải từng bước thì mức 2 */
 const mucDang = d => S.dg[d]?.muc ?? (daGap(d) ? Math.min(caoNhat(d), Math.max(1, ...DANG[d].cau.filter(HK.daDung).map(q => mucCau(d, q))) + 1) : 1), vuaDung = x => x?.dung ?? !!(x && !x.vi && (x.nac || x.vung));
 /* câu kế tiếp của một dạng. Câu mới thì chỉ lấy khi đã học xong bài giảng cần cho câu đó. Dạng chưa gặp mà chưa học tới thì trả về '' */
@@ -154,7 +155,9 @@ const cauLuyen = c => {
   return q.find(x => !S.vd || dangCua(x) !== S.vd) || q[0] || '';
 };
 const chuaLam = c => hienSan(c).filter(q => !HK.soLan(q));
-const canLuyen = (m, b) => m.chuong.find((c, i) => c.luyen && c.bai.every(x => S.bai[x] === 'xong') && chuaLam(c).length && !(b && m.chuong.findIndex(x => x.bai?.includes(b)) <= i));
+/* số dạng chưa gặp mà đã học đủ bài giảng. Có dạng như vậy thì nhắc luyện tập ngay, không đợi học xong cả chương */
+const dangMo = c => dangTrong(c).filter(d => !daGap(d) && chonCau(d)).length, hetBai = c => c.bai.every(x => S.bai[x] === 'xong');
+const canLuyen = (m, b) => m.chuong.find((c, i) => c.luyen && (dangMo(c) || hetBai(c) && chuaLam(c).length && !(b && m.chuong.findIndex(x => x.bai?.includes(b)) <= i)));
 /* câu hỏi của một bước rút thành cụm ngắn: “Lấy mô men quanh A. Phản lực B bằng bao nhiêu?” → “Phản lực B”. Câu hỏi kiểu khác thì để nguyên trong ngoặc kép */
 const gonHoi = h => { const c = h.split(/\. (?=\p{Lu}|\*)/u).find(x => x.includes('?')) || h, m = c.match(/^(.*?),? (?:có độ lớn )?bằng bao nhiêu/); return m ? m[1].replace(/^\p{Lu}(?=\p{Ll})/u, x => x.toLowerCase()) : `“${c.slice(0, c.indexOf('?') + 1) || c}”`; };
 /* tên câu trắc nghiệm là cả câu hỏi, nên cắt ở chỗ ngắt từ, không cắt giữa một ký hiệu */
@@ -177,10 +180,10 @@ function viecHoc() {
   const khi = k => { const x = kes.filter(y => y.mon === k).sort((a, c) => a.toi - c.toi)[0]; if (!x) return ''; const l = luc(x.toi); return ` Đọc trước cho buổi ${l ? `${x.gio} ${l}` : `${THU[x.thu].toLowerCase()} lúc ${x.gio}`}, khoảng`; };
   return Object.entries(ds).filter(([k, v]) => k.startsWith('luyen') ? theo(k.split(':')[1])?.chuong.some(c => c.id === v && c.luyen) : HK.bai[v]).map(([k, v]) => {
     const [loai, mon] = k.split(':'), x = theo(mon);
-    if (loai === 'luyen') { const c = x.chuong.find(y => y.id === v), i = x.chuong.indexOf(c) + 1, con = chuaLam(c).length; return { tt: 1, loai: 'Luyện tập', ten: `Luyện tập chương ${i}`, lyDo: con ? `Bạn đã học xong các bài của chương này, còn ${con}/${hienSan(c).length} câu chưa làm.` : 'Bạn đã làm hết các câu cần làm lúc này.', nut: 'Luyện tập', href: `${mon}-${v}-luyen`, xong: !con }; }
+    if (loai === 'luyen') { const c = x.chuong.find(y => y.id === v), i = x.chuong.indexOf(c) + 1, mo = dangMo(c), het = hetBai(c), con = het ? chuaLam(c).length : mo; return { tt: 1, loai: 'Luyện tập', ten: `Luyện tập chương ${i}`, lyDo: con && !het ? `Bài vừa học mở thêm ${mo} dạng mới.` : con ? `Bạn đã học xong các bài của chương này, còn ${con}/${hienSan(c).length} câu chưa làm.` : 'Bạn đã làm hết các câu cần làm lúc này.', nut: 'Luyện tập', href: `${mon}-${v}-luyen`, xong: !con }; }
     const ch = chuongCua(v).ten, ten = HK.bai[v].ten, phut = HK.bai[v].phut;
     if (loai === 'tron') return { tt: 0, loai: 'Học tiếp', ten, lyDo: `${ch} Lớp vừa học, bạn đọc trọn bài rồi làm bài tập cuối bài.`, nut: 'Mở bài', href: v, xong: S.bai[v] === 'xong' };
-    return { tt: 2, loai: 'Bài mới', ten, lyDo: S.bai[v] ? `${ch} Bạn đã đọc trước bài này.` : `${ch}${khi(mon) || ' Khoảng'} ${phut} phút.`, nut: khi(mon) ? 'Đọc trước' : 'Mở bài', href: v, xong: !!S.bai[v] };
+    return { tt: 2, loai: 'Bài mới', ten, lyDo: S.bai[v] ? `${ch} Bạn đã ${S.bai[v] === 'xong' ? 'học xong' : 'đọc trước'} bài này.` : `${ch}${khi(mon) || ' Khoảng'} ${phut} phút.`, nut: khi(mon) ? 'Đọc trước' : 'Mở bài', href: v, xong: !!S.bai[v] };
   }).sort((a, c) => a.tt - c.tt);
 }
 function duLieuNha() {
@@ -233,10 +236,10 @@ function trangLuyen(m, c) {
   $.append(the('section', `<h1>Luyện tập: ${c.ten[0].toLowerCase() + c.ten.slice(1)}</h1><p>${theoDang ? 'Gặp một dạng bài lần đầu thì bạn giải từng bước một câu dễ. Các lần sau web đưa câu khác cùng dạng, khó dần tới cỡ đề thi, chỉ có đề và ô đáp số cuối. Bạn giải ra giấy như lúc đi thi rồi nhập đáp số.' : cuoi ? 'Lần đầu, mỗi bài tính được giải theo từng bước. Từ lần thứ hai chỉ còn đề và ô đáp số cuối, bạn giải ra giấy như lúc đi thi rồi nhập đáp số.' : 'Làm sai một bước thì web dừng ở đúng bước đó, nói vì sao, rồi bạn làm tiếp.'}</p>${xong ? `<p class="phu">Bạn đã làm đúng ${xong}/${c.luyen.length} bài.${cuoi ? ' Bài tính chỉ được đếm khi bạn tự ra đáp số.' : ''}</p>` : ''}`));
   if (!theoDang) san.forEach(q => $.append(HK.oCau(q, { veBai: 1 })));
   else {
-    const ke = cauLuyen(c), dau = $.lastElementChild, chuaHoc = c.bai.find(b => S.bai[b] !== 'xong'), i = c.bai.indexOf(chuaHoc) + 1;
+    const ke = cauLuyen(c), dau = $.lastElementChild, chuaHoc = c.bai.find(b => !daHoc(b)), i = c.bai.indexOf(chuaHoc) + 1;
     dau.append(the('div', ke ? `<a class="nut chinh" href="#on-lai/${ke}">${S.dang[ke] ? 'Làm tiếp câu đang dở' : 'Lấy câu kế tiếp'}</a>` : `<a class="nut chinh" href="#${chuaHoc}">Mở bài ${i}</a>`, 'hang'));
     if (!ke) dau.append(the('p', 'Web chỉ đưa câu của những bài giảng bạn đã đánh dấu học xong. Bạn học xong bài đầu tiên thì quay lại đây.', 'phu'));
-    const tt = d => { const x = S.dg[d]; if (!daGap(d)) return chonCau(d) ? 'Chưa gặp' : `Học xong bài ${c.bai.indexOf(HK.veBai[DANG[d].muc[0][0]]) + 1} thì có câu`; return x?.vung ? 'Đã vững' : `Mức ${mucDang(d)}/${caoNhat(d)}`; };
+    const tt = d => { const x = S.dg[d]; if (!daGap(d)) return chonCau(d) ? 'Chưa gặp' : `Học xong bài ${c.bai.indexOf(HK.veBai[DANG[d].muc[0][0]]) + 1} thì có câu`; return x?.vung ? 'Đã vững' : `Câu tới: mức ${mucDang(d)}/${caoNhat(d)}`; };
     $.append(the('section', `<h2>Mức của từng dạng</h2><p>Mức 1 là áp dụng thẳng cách giải, mức 2 thêm một điều mới, mức 3 là cỡ đề thi. Mỗi lần tự giải đúng thì mức tăng dần.</p><div class="dong hai">${dangTrong(c).map(d => `<div><span class="ten">${md(DANG[d].ten)}</span><span class="tt">${tt(d)}</span></div>`).join('')}</div>`));
     /* danh sách đủ câu: ghi trạng thái, không ghi dạng */
     const dong = ds => `<div class="dong hai">${ds.map(q => `<a href="#on-lai/${q}"><span class="ten">${md(gonTen(HK.cau[q].ten || HK.cau[q].hoi || HK.cau[q].de))}</span><span class="tt">${HK.daDung(q) ? HK.cau[q].cuoi ? 'Đã tự giải đúng' : 'Đã làm đúng' : HK.soLan(q) ? 'Đã làm' : S.dang[q] ? 'Đang làm dở' : ''}</span></a>`).join('')}</div>`;
