@@ -2,8 +2,12 @@
 (() => {
 const md = HK.md, LOAI = { buoc: 'Giải từng bước', cuoi: 'Tự giải trọn', do: 'Bài làm dở, điền tiếp', chon: 'Chọn phương án', timsai: 'Tìm bước sai' };
 /* số nhỏ hơn 0.01 giữ 3 chữ số có nghĩa, để biến dạng như 0.000312 không bị làm tròn mất */
-HK.soViet = v => { const a = Math.abs(v); if (a > 0 && a < .01) return String(+v.toPrecision(3)).replace('-', '−'); const d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : 5; return String(+v.toFixed(d)).replace('-', '−'); };
-const doc = s => { s = s.trim().replace(/\s/g, '').replace('−', '-').replace(',', '.'); return /^-?\d*\.?\d+(e-?\d+)?$/i.test(s) ? +s : NaN; };
+/* số nguyên từ 10 000 trở lên mới có khoảng trắng ngăn hàng nghìn, như trong sách. Khoảng trắng này không xuống dòng */
+HK.ng = x => { const s = String(Math.round(x)); return Math.abs(x) < 9999.5 ? s : s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); };
+HK.soViet = v => { const a = Math.abs(v); if (a >= 9999.5) return HK.ng(v).replace('-', '−'); if (a > 0 && a < .01) return String(+v.toPrecision(3)).replace('-', '−'); const d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 10 ? 2 : a >= 1 ? 3 : 5; return String(+v.toFixed(d)).replace('-', '−'); };
+/* đọc số người học gõ: 12.5, 12,5, 12 500, 3.99e-4, và kiểu của máy tính cầm tay như 3.99x10^-4, 3.99 × 10^-4, 3.99·10^-4, 3.99.10^-4 */
+const doc = s => { s = s.trim().replace(/\s/g, '').replace(/[−–]/g, '-').replace(',', '.').replace(/[x×*·⋅.]10\^?\(?([-+]?\d+)\)?$/i, (m, e, i) => /\^|[-+]/.test(m) ? 'e' + e : m).replace(/^([-+]?)10\^\(?([-+]?\d+)\)?$/, '$11e$2'); return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? +s : NaN; };
+HK.docSo = doc; const VIDU = 'ví dụ 12.5. Số rất nhỏ thì gõ 0.000399 hoặc 3.99e-4';
 const gan = (a, b, t = .012) => Math.abs(a - b) <= Math.max(Math.abs(b) * t, 1e-9);
 HK.gan = gan;
 // vì sao con số vừa nhập sai: so với các lỗi hay gặp, rồi tới lỗi đơn vị
@@ -56,7 +60,7 @@ function tungBuoc(q, el, san) {
   const moBuoc = tin => { t = { bo: t.bo, i: 0, goc: 0, cuoi: false, hong: 1, tin }; bao = ''; luu(); ve(); vao(); toi(tin ? '.bao' : 'form'); };
   const nopCuoi = () => {
     const raw = [...el.querySelectorAll('input')].map(x => x.value), v = raw.map(doc);
-    if (v.some(Number.isNaN)) { bao = `<div class="bao">${raw.length > 1 ? 'Bạn nhập số vào đủ các ô nhé' : 'Bạn nhập một con số nhé'}, ví dụ 12.5</div>`; return ve(raw); }
+    if (v.some(Number.isNaN)) { bao = `<div class="bao">${raw.length > 1 ? 'Bạn nhập số vào đủ các ô nhé' : 'Bạn nhập một con số nhé'}, ${VIDU}.</div>`; return ve(raw); }
     /* bấm lại mà chưa sửa số nào thì không tính là một lần nữa */
     if (t.thu && raw.every((x, k) => x === t.thu[k])) { bao = suaLai(); ve(raw); return toi('.bao'); }
     const ds = q.cuoi.map(([j, ten], k) => ({ ten, dung: gan(v[k], q.buoc[j].dap(b)), vi: lyDo(b, q.buoc[j], v[k]) })), sai = ds.filter(x => !x.dung), dung = ds.filter(x => x.dung);
@@ -67,7 +71,7 @@ function tungBuoc(q, el, san) {
   el.onsubmit = e => {
     e.preventDefault(); if (t.cuoi) return nopCuoi();
     const s = q.buoc[t.i], raw = el.querySelector('input').value, v = doc(raw);
-    if (Number.isNaN(v)) { bao = '<div class="bao">Bạn nhập một con số nhé, ví dụ 12.5</div>'; return ve(raw); }
+    if (Number.isNaN(v)) { bao = `<div class="bao">Bạn nhập một con số nhé, ${VIDU}.</div>`; return ve(raw); }
     bao = '';
     if (gan(v, s.dap(b))) { if (!muc()) HK.dung(q.id, t.i, t.bo); t.i++; t.lan = t.muc = 0; delete t.tin; if (t.i >= N) return xong(); luu(); ve(); return el.querySelector('input').focus(); }
     t.lan = (t.lan || 0) + 1; t.sai = 1; kem(); HK.sai(q.id, t.i, t.bo); luu();

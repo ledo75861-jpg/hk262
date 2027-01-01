@@ -127,6 +127,7 @@ Soát lại trước khi xong bài: liệt kê mọi thuật ngữ và ký hiệ
 - Cả chương dùng một quy ước dấu, nói bằng điều nhìn thấy được (quay xuôi chiều kim đồng hồ thì chấm nằm phía trên). Số trong đề theo quy ước khác thì nói rõ và có hình so hai bên. Mẫu: Hình 5.2 chương 7.
 - Một chữ cái mang hai nghĩa ở hai chương (như *q*, *ρ*, *Q*) thì công thức dùng sau có một dòng nhắc trong phần nghĩa ký hiệu.
 - Nói về lực dọc và ứng suất thì dùng chữ "nén" như sách và đề thi, không dùng chữ "ép".
+- Số nguyên từ 10 000 trở lên mới có khoảng trắng ngăn hàng nghìn: 2000, 12 619. Trong code dùng `HK.ng` cho số nguyên và `HK.soViet` cho số khác, `kiem.py` báo chỗ viết khác.
 - Tránh chữ dễ hiểu lầm về vị trí như "sát", và chữ "phải" theo nghĩa bắt buộc khi đang nói về trái, phải.
 
 ## Hình
@@ -207,7 +208,7 @@ Bật cách này cho một chương thì khai báo ở mọi bài tính của ch
 - `cuoi`: các đáp số đề hỏi, mỗi đáp số gồm thứ tự bước (tính từ 0) và tên ghi cạnh ô. Tên không để lộ cách giải.
 - `de` có câu hỏi, chỉ hỏi kết quả cuối, không kể các bước ở giữa. Đáp số cuối dễ đoán (như chọn cỡ có sẵn) thì hỏi thêm con số tính ra ngay trước đó.
 - `nhac`: câu dạy cách giải, chỉ hiện khi giải từng bước. Câu mô tả vật thì để trong `de`, vì thiếu câu đó thì không giải được.
-- `viSao` ở từng bước: một câu nói vì sao dùng công thức đó, hiện trước công thức khi bấm "Mình chưa biết làm". Chỉ thêm ở bước mà công thức chưa tự nói được.
+- `viSao` ở từng bước: một câu nói vì sao dùng công thức đó, hiện trước công thức khi bấm "Mình chưa biết làm". Câu mức 1, câu luyện một bước và câu cuối bài giảng thì bước nào cũng có. Câu khác thì thêm ở bước mà công thức chưa tự nói được.
 - `nhac` hiện thành một đoạn riêng dưới đề.
 - `chung`: ghi ở câu cuối bài giảng khi đề trùng với một câu ở trang luyện tập, giá trị là mã câu luyện tập. Hai câu tính là một bài: chung số lần làm, chung một lịch gặp lại. Bỏ hết số trong đề rồi so hai đề thì tìm ra các cặp này, `kiem.py` báo nếu chương đã bật mà còn cặp chưa khai báo.
 - `onO`: ghi ở bài mà các bước đã nằm đủ trong một bài khác của chương, giá trị là mã bài kia. Lần đầu vẫn làm đủ, nhưng chỉ hẹn ôn bài kia. Ở bài này chỉ hẹn lại bước từng sai. Mẫu: c1-b1, c1-do1, c1-do2 ôn chung ở c1-thanh.
@@ -255,7 +256,7 @@ Mẫu để đối chiếu: c1-d2 lần nào cũng đúng thì gặp c1-d2-3, c1
 - Làm sớm trước ngày hẹn: mức vẫn đổi theo kết quả. Đúng thì lịch giữ nguyên, sai thì về 2 ngày.
 - Vững dạng: qua mốc 25 ngày, đã tự giải đúng ít nhất một câu ở mức cao nhất, và dạng có `kieu` thì kiểu nào cũng tự giải đúng một câu. Chưa đủ thì cứ 25 ngày lại gặp một câu. Vững rồi thì không hẹn nữa.
 - Câu luyện một bước (c1-b1, c1-b2, c2-b1), bài làm dở, tìm bước sai và trắc nghiệm phụ không thuộc dạng nào, không tính là một lần gặp dạng.
-- Lúc đang làm không hiện tên dạng, không ghi câu lấy từ nguồn nào. Làm xong thì hiện dòng "Nhận ra khi" (`nhan`).
+- Lúc đang làm không hiện tên dạng, không ghi câu lấy từ nguồn nào. Làm xong thì hiện dòng "Nhận ra khi" (`nhan`). Dạng có câu hỏi ngược thì dòng này nói cả câu hỏi ngược, bắt đầu bằng "Hoặc hỏi ngược:".
 - Trang luyện tập có nút "Lấy câu kế tiếp", mỗi lần một câu: câu tới hạn hôm nay, dạng chưa gặp, câu phụ chưa làm, rồi ôn sớm dạng lâu chưa gặp nhất. Bên dưới là mức của từng dạng (`ten`) và danh sách đủ câu, bấm mới mở.
 - Trang chủ nhắc luyện tập ngay khi có dạng chưa gặp mà đã học đủ bài giảng, lời nhắc ghi số dạng vừa mở. Câu phụ chưa làm thì đợi học xong cả chương mới nhắc.
 - Tiến độ lưu ở mục `dg`. Tiến độ cũ chưa có mức thì suy ra từ các câu đã làm: đã tự giải đúng câu mức nào thì lấy mức kế tiếp, mới giải từng bước thì lấy mức 2. Lịch ôn từng câu đã lưu từ trước được đổi sang lịch của dạng khi mở web. Bật dạng cho chương sau thì việc đổi này tự chạy.

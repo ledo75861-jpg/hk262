@@ -1,6 +1,6 @@
 /* Luyện tập chương 4. bo: các bộ số đã kiểm bằng kiem/kiem.py. nham: đáp số của từng cách làm sai hay gặp */
 (() => {
-const { tru, mom, tuong, tuong2, ung, puli, rang, J, bon, trucABC } = HK.c4, P = Math.PI, so = HK.soViet, ng = x => Math.abs(x) < 9999.5 ? String(Math.round(x)) : String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), am = x => String(x).replace('-', '−'), c = HK.cau, them = q => { c[q.id] = q; };
+const { tru, mom, tuong, tuong2, ung, puli, rang, J, bon, trucABC } = HK.c4, P = Math.PI, so = HK.soViet, ng = HK.ng, am = x => String(x).replace('-', '−'), c = HK.cau, them = q => { c[q.id] = q; };
 const rieng = (id, goc, bo, moi = {}) => them({ ...c[goc], ...moi, id, bo }), NM = x => am(ng(x * 1e3)), tau = (T, d, t = 0) => T * 1e3 * d / 2 / J(d, t), goc = (T, L, d, G) => T * 1e3 * L / (G * 1e3 * J(d));
 const DK = 'Bạn thế đường kính vào *c*. Trong công thức này *c* là bán kính, bằng một nửa đường kính.', CONG = 'Bạn cộng hai độ lớn. Hai mô men quay ngược chiều nên một cái lấy dấu cộng, một cái lấy dấu trừ.';
 /* trục bậc ABC gắn tường: mô men ở B có ngón cái chỉ sang trái, ở C chỉ sang phải */
