@@ -1,5 +1,6 @@
 """Giải lại mọi bài từ đề, bằng công thức viết riêng, rồi so với đáp số trong web."""
 import importlib.util, json, math, os, re, subprocess, sys
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP
 D = json.loads(subprocess.check_output(['node', 'kiem/xuat.mjs'])); loi = []; dem = 0
 # TR2005 giải lại ngay trong file này. Môn khác mỗi môn một file kiem/<môn>.py, gồm giai(q, b) trả về đáp số từng bước, và SO = [(tên, số tính lại, số ghi trong bài)].
 # Ghi thêm tên môn thì chỉ kiểm môn đó: python3 kiem/kiem.py ee2011
@@ -663,6 +664,30 @@ def giai9(q, b):
     if 'w' in b: M = lambda x: -b['w'] * (L - x) ** 2 / 2
     y, t = vong9(M, L, EI); x, g = y(L), t(L); return [-Ma, -L, x * EI, x * 1e3] if q == 'c9-xa' else [x * EI, x * 1e3, g * EI, g]
 gan = lambda a, b, t=.012: abs(a - b) <= max(abs(b) * t, 1e-9)
+def viet(v, so, lam=''):
+    """Môn khai báo so: số sau khi làm tròn, một đơn vị ở chữ số cuối, chữ hiện ra. Tính bằng số thập phân, không theo cách của web."""
+    x = Decimal(repr(float(v))); x = x.quantize(Decimal(1).scaleb(x.adjusted() - 9)) if x else x  # bỏ phần lẻ do máy tính
+    tron = {'len': ROUND_CEILING, 'xuong': ROUND_FLOOR}.get(lam, ROUND_HALF_UP); dau = '−' if x < 0 else ''
+    if lam == 'nguyen': n = x.quantize(Decimal(1), ROUND_HALF_UP); return n, Decimal(1), ('−' if n < 0 else '') + viet_ng(int(abs(n)))
+    if x and abs(x) < Decimal('.001'):
+        dv = Decimal(1).scaleb(x.adjusted() - 2); n = x.quantize(dv, tron); mu = n.adjusted()
+        return n, dv, f"{dau}{abs(n).scaleb(-mu):.2f}·10{str(mu).translate(str.maketrans('-0123456789', '⁻⁰¹²³⁴⁵⁶⁷⁸⁹'))}"
+    dv = Decimal(1).scaleb(-so['le']); n = x.quantize(dv, tron); a, b = f"{abs(n):f}".split('.'); return n, dv, ('−' if n < 0 else '') + viet_ng(int(a)) + '.' + b
+viet_ng = lambda n: f'{n:,}'.replace(',', '\u00a0') if n >= 10000 else str(n)
+def du_xa(a, b, so, lam=''):
+    """Hai đáp án có đủ xa nhau không: số nguyên chỉ cần khác, số thập phân lệch ít nhất so['cach'] đơn vị ở chữ số cuối."""
+    x, y = viet(a, so, lam), viet(b, so, lam); return x[0] != y[0] if lam == 'nguyen' else abs(x[0] - y[0]) >= so['cach'] * max(x[1], y[1])
+# cách viết số và bộ lọc đáp án gần nhau: môn nào có so thì theo so, môn khác theo mức 3%
+for m in D['thuSo']:
+    for r in m['ra']:
+        for v, chu in r['so']:
+            dem += 1
+            if m.get('so') and chu != viet(v, m['so'], r['lam'])[2]: loi.append((m['mon'], 'viết số', r['lam'], v, chu, viet(v, m['so'], r['lam'])[2]))
+        for a, b, giu in r['cap']:
+            dem += 1; nen = du_xa(a, b, m['so'], r['lam']) if m.get('so') else abs(a - b) > .03 * max(a, b)
+            if bool(giu) != nen: loi.append((m['mon'], 'bộ lọc đáp án gần nhau', r['lam'], a, b, giu))
+if D['thieuDuoi']: loi.append(('câu thiếu dòng dặn cách làm tròn dưới đề (duoi)', D['thieuDuoi']))
+trung = lambda a, b, so, lam: not du_xa(a, b, so, lam) if so else gan(a, b)
 for q in D['cau']:
     if q['loai'] == 'buoc':
         for x in q['bo']:
@@ -673,9 +698,9 @@ for q in D['cau']:
                 if not gan(s['dap'], d, .008 if q['id'] in ('c1-d7-2', 'c1-d7-3') else .002): loi.append((q['id'], x['b'], i + 1, s['dap'], d))
                 s['nham'] = [n for n in s['nham'] if n[0] is not None]  # cách nhầm chỉ có ở vài bộ số thì web trả về NaN
                 for j, (v, vi) in enumerate(s['nham']):
-                    if gan(v, s['dap']): loi.append((q['id'], x['b'], i + 1, 'cách nhầm trùng đáp số', v, vi[:40]))
+                    if trung(v, s['dap'], q.get('so'), s.get('lam', '')): loi.append((q['id'], x['b'], i + 1, 'cách nhầm trùng đáp số', v, vi[:40]))
                     for v2, vi2 in s['nham'][:j]:
-                        if gan(v, v2) and vi != vi2: loi.append((q['id'], x['b'], i + 1, 'hai cách nhầm trùng số', v, vi[:40], vi2[:40]))
+                        if trung(v, v2, q.get('so'), s.get('lam', '')) and vi != vi2: loi.append((q['id'], x['b'], i + 1, 'hai cách nhầm trùng số', v, vi[:40], vi2[:40]))
     else:
         dem += 1
         if sum(a['d'] for a in q['pa']) != 1: loi.append((q['id'], 'số phương án đúng khác 1'))

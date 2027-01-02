@@ -1,4 +1,5 @@
-/* Năm môn, chương và thứ tự bài. Thêm bài mới: thêm mã bài vào đây và thêm thẻ script trong index.html */
+/* Năm môn, chương và thứ tự bài. Thêm bài mới: thêm mã bài vào đây và thêm thẻ script trong index.html.
+   so: cách viết số và khoảng cách giữa các đáp án của riêng môn đó, xem js/luyen.js. Không ghi thì theo cách chung */
 HK.mon = [
   { id: 'tr2005', ma: 'TR2005', ten: 'Cơ học vật rắn biến dạng', gioi: 'Thanh thép bị kéo thì dài ra, dầm bị ấn thì cong đi. Môn này tính xem một vật chịu được lực lớn tới đâu, và vật đó biến dạng bao nhiêu.', thi: 'Sách chính: Hibbeler, Mechanics of Materials, bản 10. Quá trình 20%, bài tập lớn 10%, giữa kỳ 20%, cuối kỳ 50%, thi viết.', chuong: [
     { id: 'c1', ten: 'Ứng suất và biến dạng', bai: [1, 2, 3, 4, 5, 6].map(i => `tr2005-c1-b${i}`), luyen: ['c1-do2', 'c1-thanh', 'c1-ts1', 'c1-chbd', 'c1-den', 'c1-don', 'c1-doi', 'c1-ts2', 'c1-chot', 'c1-dk', 'c1-ts3', 'c1-d5-1', 'c1-day', 'c1-goc', 'c1-ch1', 'c1-ch2', 'c1-ch3', 'c1-ch4', 'c1-ch5', 'c1-ch6', 'c1-d1-2', 'c1-d1-3', 'c1-d1-4', 'c1-d2-3', 'c1-d2-4', 'c1-d3-3', 'c1-d3-4', 'c1-d3-5', 'c1-d4-2', 'c1-d4-3', 'c1-d4-4', 'c1-d5-2', 'c1-d5-3', 'c1-d5-4', 'c1-d6-2', 'c1-d6-3', 'c1-d6-4', 'c1-d7-2', 'c1-d7-3'] },
@@ -26,7 +27,7 @@ HK.mon = [
     { id: 'c9', ten: 'Diode, chỉnh lưu, ổn áp zener' },
     { id: 'c10', ten: 'Transistor' },
     { id: 'c11', ten: 'Opamp' }] },
-  { id: 'mt1009', ma: 'MT1009', ten: 'Phương pháp tính', gioi: 'Tính gần đúng khi không giải được ra công thức gọn: phương trình, hệ phương trình, nội suy, tích phân, phương trình vi phân.', thi: 'Sách chính: Lê Thái Thanh, 2017. Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ điểm.', chuong: [
+  { id: 'mt1009', ma: 'MT1009', ten: 'Phương pháp tính', so: { le: 4, cach: 2 }, gioi: 'Tính gần đúng khi không giải được ra công thức gọn: phương trình, hệ phương trình, nội suy, tích phân, phương trình vi phân.', thi: 'Sách chính: Lê Thái Thanh, 2017. Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ điểm.', chuong: [
     { id: 'c1', ten: 'Số gần đúng và sai số' },
     { id: 'c2', ten: 'Giải phương trình một ẩn' },
     { id: 'c3', ten: 'Hệ phương trình tuyến tính' },

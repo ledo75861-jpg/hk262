@@ -221,8 +221,8 @@ function duLieuNha() {
 function trangChu() { cho(); $.className = 'rong bai'; $.append(HK.trangChu(duLieuNha())); HK.veTuan($.querySelector('.tuan'), true); }
 /* ---------- môn, bài, luyện, sổ ---------- */
 const NHAN = { doc: 'Đã đọc trước', xong: 'Đã học xong' };
-/* môn không có công thức thì đặt tên khác cho sổ, khai báo so: [tên, câu giới thiệu] trong noidung/mon.js */
-const tenSo = m => m.so || ['Sổ công thức', 'Mỗi dòng ghi công thức, nghĩa từng ký hiệu và lúc nào thì dùng.'];
+/* môn không có công thức thì đặt tên khác cho sổ, khai báo soTay: [tên, câu giới thiệu] trong noidung/mon.js */
+const tenSo = m => m.soTay || ['Sổ công thức', 'Mỗi dòng ghi công thức, nghĩa từng ký hiệu và lúc nào thì dùng.'];
 function trangMon(m, den) {
   cho('', '', m.id); $.className = 'rong bai';
   $.append(the('section', `<h1>${m.ten}</h1><p>${md(m.gioi)}</p><p class="phu">${md(m.thi)}</p>${HK.so.some(s => s.mon === m.id) ? `<div><a class="nut" href="#${m.id}-so">${tenSo(m)[0]}</a></div>` : ''}`));
