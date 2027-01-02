@@ -1,0 +1,41 @@
+/* Đáp án nhiễu của câu luyện tập chương 3. Cách khai báo: xem HK.tn trong js/luyen.js */
+(() => {
+const L = HK.loi, t = HK.tn, cuoi = (b, s) => s.at(-1).dap(b);
+for (const id of ['c3-do2', 'c3-thanh']) t(id, { sai: [[L.dau, 0], [L.sot, 1], [L.sot, (b, s) => s[2].dap(b), 'Đây mới là phần của đoạn *AB*. Đoạn *BC* dài ra cũng làm điểm *C* dời đi.'], [L.de, (b, s) => s[3].dap(b) + s[2].dap(b) * s[1].nham[1].gt(b) / s[1].dap(b), 'Bạn lấy lực ở *B* làm lực dọc trong đoạn *AB*. Đoạn này còn chịu cả lực ở *C*.']] });
+t('c3-cap', { hoi: '', sai: [[L.maxluc, [2, 0]], [L.sot, [2, 1]], [L.hinhthang, [2, 2]], [L.dt2, [2, 3]]] });
+t('c3-treo', { hoi: '', sai: [['Lấy trung bình hai đầu', 0], [L.saidau, 1], [L.sot, 2], [L.cong, 3]] });
+t('c3-hai', { hoi: 'Ứng suất nén trong đoạn *BC* có độ lớn bằng bao nhiêu?', bot: [3], sai: [[L.kt, 0], [L.luc, 1], [L.de, b => b.F * 1e3 / b.A2, 'Bạn lấy cả lực ở *B*. Hai đoạn cùng giữ điểm *B*, nên mỗi đoạn chỉ chịu một phần.'], [L.doi, [1, 2]]] });
+t('c3-b3', { hoi: 'Điểm *B* dời sang phải bao nhiêu?', sai: [[L.de, 0], [L.dai, 2], [L.doi, (b, s) => s[3].dap(b) * b.F / 2 / s[2].dap(b), 'Bạn chia đôi lực *F*. Khi đó hai đoạn không dài ra và ngắn lại bằng nhau.'], [L.luc, (b, s) => s[3].dap(b) * s[1].dap(b) / s[2].dap(b), 'Bạn dùng *R*_{C}. Lực dọc trong đoạn *AB* bằng *R*_{A}.'], [L.donvi, 1]] });
+t('c3-cot', { bot: [3], sai: [[L.de, 0], [L.cho, (b, s) => s[3].dap(b), 'Đây là ứng suất trong cốt thép. Đề hỏi bê tông.'], [L.doi, b => b.P * 500 / b.Ac, 'Bạn chia đôi lực cho hai vật liệu. Vật liệu nào có *AE* lớn hơn thì chịu lực lớn hơn.'], [L.luc, (b, s) => s[1].dap(b) * 1e3 / b.Ac, 'Bạn dùng lực nén của cốt thép. Bê tông chịu phần lực còn lại.']] });
+t('c3-tc', { sai: [[L.luc, 0], ['Coi hai dây chịu lực bằng nhau', (b, s) => s[1].nham[0].gt(b) * 1e3 / b.A, 'Bạn coi hai dây chịu lực bằng nhau. Thanh cứng quay quanh *A* nên dây ở *C* giãn nhiều hơn và chịu lực lớn hơn.'], [L.sot, b => b.P * b.L / b.c * 1e3 / b.A, 'Bạn bỏ qua dây ở *B*. Hai dây cùng giữ thanh cứng.'], [L.nguoc, [2, 1]]] });
+t('c3-nhiet', { hoi: '', sai: [[L.khe, 0], [L.dau, [1, 0]], ['Lấy khe hở làm đoạn bị ép', [1, 2]]] });
+t('c3-lo', { hoi: '', sai: [[L.nhanchia, 0], [L.cong, 1], [L.lo, [0, 0, -1]], [L.k, (b, s) => s[1].dap(b), 'Đây là ứng suất trung bình. Ở mép lỗ, ứng suất lớn gấp *K* lần.']] });
+t('c3-tai', { hoi: '', sai: [[L.lo, 0], [L.k, 1], [L.fs, (b, s) => cuoi(b, s) * b.fs, 'Ứng suất ở mép lỗ chỉ được lên tới mức cho phép, không lên tới giới hạn chảy.'], [L.nhanchia, [1, 0]]] });
+/* câu soạn theo dạng */
+t('c3-d1-4', { sai: [[L.dau, 0], [L.sot, 1], [L.sot, 2], [L.rong, 3]] });
+t('c3-d1-3', { sai: [[L.dau, 0], [L.sot, 1], [L.e, 2], [L.dau, 3]] });
+t('c3-d1-2', { sai: [[L.sot, 0], [L.sot, 1], [L.sot, 2], [L.sot, 3]] });
+t('c3-d2-4', { bot: [2], sai: [[L.sot, 0], ['Lấy lực trung bình', 1], [L.sot, 2], [L.binh, (b, s) => (b.P + s[0].nham[0].gt(b) * b.L) * 1e3 / b.a ** 2, 'Khi tính trọng lượng mỗi mét trụ, bạn nhân *γ* với *a*. Đáy trụ rộng *a* × *a* nên nhân với *a*².']] });
+t('c3-d2-3', { bot: [2, 3, 4], sai: [[L.sot, 0], [L.kt, 1], [L.nguy, 2], [L.cong, (b, s) => s[1].dap(b) * 1e3 / b.A1 + s[0].dap(b) * 1e3 / b.A2, 'Bạn cộng ứng suất ở *A* với ứng suất ở *B*. Hai số này nằm ở hai chỗ khác nhau, chỉ lấy số lớn hơn.']] });
+t('c3-d2-2', { sai: [[L.maxluc, 0], [L.hinhthang, 1], [L.minluc, 2], ['Nhầm phần đất đỡ quanh cọc với phần đỡ ở mũi cọc', 3]] });
+t('c3-d3-2', { sai: [[L.doan, 0], [L.nguoc, 1], [L.cho, 2], [L.de, 3], [L.tay, 4]] });
+t('c3-d3-4', { sai: [[L.sot, 0], [L.doi, 1], [L.doiluc, 2], [L.cong, (b, s) => b.s / (s[2].dap(b) + s[3].dap(b)), 'Bạn cộng độ ngắn lại của hai trụ. Điểm *C* nằm giữa hai đầu dầm, nên đoạn hạ xuống của *C* nằm giữa hai số đó.']] });
+t('c3-d3-3', { sai: [[L.sot, 0], [L.sot, 1], [L.doi, 2], [L.doiluc, 3]] });
+t('c3-d4-4', { sai: [[L.doi, 0], [L.phanluc, 1], [L.nguy, 2], [L.nguy, (b, s) => -s[1].dap(b) * 1e3 / b.A, 'Đây là ứng suất trong đoạn *CD*. Bạn so độ lớn của cả ba đoạn.'], [L.nguy, (b, s) => s[2].dap(b) * 1e3 / b.A, 'Đây là ứng suất trong đoạn *AB*. Bạn so độ lớn của cả ba đoạn.']] });
+t('c3-d4-3', { bot: [2, 3], sai: [[L.khe, 0], [L.sot, 1], [L.luc, 2], [L.de, b => b.F * 1e3 / b.A2, 'Bạn lấy cả lực *F*. Tường bên trái cũng giữ một phần.']] });
+t('c3-d4-2', { bot: [2, 3], sai: [[L.doi, 0], [L.e, 1], [L.luc, 2], [L.de, (b, s) => s[4].dap(b) * b.F / s[1].dap(b), 'Bạn lấy cả lực *F*. Tường bên trái cũng giữ một phần.']] });
+t('c3-d5-4', { bot: [3], sai: [[L.chiadeu, 0], [L.sot, 1], [L.ungbang, 2], [L.de, (b, s) => s[4].dap(b) * b.P / s[2].dap(b), 'Bạn lấy cả tải *P*. Hai trụ nhôm cũng đỡ một phần.']] });
+t('c3-d5-3', { sai: [[L.nho, 0], [L.cung, 1], [L.sot, 2], [L.ungbang, 3]] });
+t('c3-d5-5', { bot: [3, 4], sai: [['Coi hai thanh thay đổi chiều dài bằng nhau', 0], ['Bỏ qua chiều dài, diện tích và vật liệu của hai thanh', 1], [L.sot, 2], [L.dau, [2, 1]]] });
+t('c3-d6-2', { bot: [3], sai: [[L.khe, 0], [L.ct, 1], [L.kt, 2], [L.sot, [2, 0]]] });
+t('c3-d6-3', { sai: [[L.ct, 0], [L.nguy, 1], [L.sot, 2], [L.dai, 3]] });
+t('c3-d6-4', { bot: [3], sai: [[L.sot, 0], [L.rong, 1], [L.ct, 2], [L.sot, [2, 1]]] });
+t('c3-d7-3', { sai: [[L.k, 0], [L.nguy, 1], [L.de, 2], [L.tay, 3], [L.lo, 4]] });
+t('c3-ch1', { ten: [L.sot, '', L.sot, L.nguoc] });
+t('c3-ch2', { ten: [L.saidau, L.cho, ''], them: ['Như nhau ở mọi chỗ', 'Chỉ như nhau khi bỏ qua trọng lượng cột. Chỗ càng thấp thì càng đỡ thêm phần gạch bên trên.', L.sot] });
+t('c3-ch3', { ten: [L.sot, L.sot, L.saidau, ''] });
+t('c3-ch4', { ten: [L.nguoc, '', L.doi], them: ['Chưa biết được, vì đề chưa cho diện tích', 'Hai đoạn có cùng diện tích nên diện tích không ảnh hưởng. Chỉ cần so chiều dài hai đoạn.', 'Tưởng cần thêm số liệu'] });
+t('c3-ch5', { ten: ['Coi hai vật liệu có ứng suất bằng nhau', L.doi, ''], them: ['Tổng độ ngắn lại của hai vật liệu bằng 0', 'Đó là điều kiện của thanh gắn vào hai tường, khi các đoạn nối tiếp nhau. Ở đây hai vật liệu nằm song song và cùng ngắn lại.', L.ct] });
+t('c3-ch6', { ten: [L.dau, '', 'Tưởng không đổi chiều dài thì không có ứng suất'], them: ['Ứng suất cắt', 'Ứng suất cắt sinh ra khi hai phần của thanh muốn trượt lên nhau. Ở đây thanh chỉ muốn ngắn lại.', L.phapcat] });
+t('c3-ch7', { ten: ['Làm tăng tập trung ứng suất', '', 'Làm tăng tập trung ứng suất'], them: ['Thay bằng loại thép có giới hạn chảy cao hơn', 'Thép tốt hơn thì chịu được nhiều hơn. Ứng suất ở góc đó vẫn như cũ, vì hình dạng không đổi.', L.muc] });
+})();

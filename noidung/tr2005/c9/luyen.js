@@ -20,7 +20,7 @@ const nangLuong = [bNx, bNd,
   { viSao: 'Chỉ có một tải và hỏi ngay tại tải, nên công của tải bằng năng lượng của cả giàn.', hoi: 'Nút *D* hạ xuống bao nhiêu?', dap: b => 2 * U(b) / b.P, dv: 'mm', ct: '[[*Pδ*_{D}|2]] = *U*', the: b => `*δ*_{D} = [[2 · ${so(U(b))}|${b.P}]]`, nham: [{ gt: b => U(b) / b.P, vi: () => 'Bạn quên số 2. Tải tăng dần từ 0 nên công là *Pδ*/2.' }, { gt: b => U(b) / b.P / 2, vi: () => 'Bạn chia cho 2 thay vì nhân 2. Từ *Pδ*/2 = *U* thì *δ* = 2*U*/*P*.' }] }];
 const nl = (id, ten, san, bo) => them({ id, loai: 'buoc', ...(id === 'c9-b3' && { chung: 'c9-do1' }), ...(san && { onO: 'c9-do1' }), cuoi: [[4, 'Nút *D* hạ xuống']], ten, san, bo, hinh: hinhTam(), buoc: nangLuong, de: b => DE(b) + VL(b) + ` Tải {p:${b.P} kN} ấn xuống ở *D*. Nút *D* hạ xuống bao nhiêu?` });
 nl('c9-do1', 'Nút *D* hạ xuống bao nhiêu', 0, [{ P: 36, s: 3, h: 4, l: 5, A: 500 }, { P: 50, s: 2, h: 1.5, l: 2.5, A: 800 }, { P: 30, s: 6, h: 2.5, l: 6.5, A: 900 }]);
-nl('c9-do2', 'Còn thiếu hai bước cuối', 3, [{ P: 45, s: 2.4, h: 1.8, l: 3, A: 600 }, { P: 64, s: 1.5, h: 2, l: 2.5, A: 800 }, { P: 40, s: 3.6, h: 1.5, l: 3.9, A: 1200 }]);
+nl('c9-do2', 'Giàn chịu một tải ở giữa', 3, [{ P: 45, s: 2.4, h: 1.8, l: 3, A: 600 }, { P: 64, s: 1.5, h: 2, l: 2.5, A: 800 }, { P: 40, s: 3.6, h: 1.5, l: 3.9, A: 1200 }]);
 nl('c9-b3', 'Nút *D* hạ xuống bao nhiêu', 0, [{ P: 72, s: 3, h: 4, l: 5, A: 1200 }, { P: 24, s: 2, h: 1.5, l: 2.5, A: 500 }, { P: 60, s: 2.4, h: 3.2, l: 4, A: 750 }]);
 /* thanh bậc, năng lượng */
 const T1 = b => b.F1 + b.F2, u1 = b => T1(b) ** 2 * b.L1 / (400 * b.A1), u2 = b => b.F2 ** 2 * b.L2 / (400 * b.A2);

@@ -1,0 +1,23 @@
+/* Tên các lỗi hay gặp, dùng chung cho đáp án nhiễu của cả môn. Cuối mỗi lượt luyện tập, web đếm lỗi theo tên này,
+   nên cùng một lỗi ở hai câu khác nhau thì dùng cùng một tên. Thêm tên mới khi không có tên nào ở đây đúng. */
+HK.loi = {
+  /* hình học của mặt cắt */
+  dk: 'Dùng đường kính thay cho bán kính', bk: 'Lấy bán kính làm đáp số', vuong: 'Dùng công thức của mặt cắt vuông', rong: 'Quên trừ phần rỗng', lo: 'Quên trừ lỗ', hieu: 'Trừ trước rồi mới lũy thừa',
+  binh: 'Quên bình phương', matcat: 'Lấy nhầm mặt bị cắt', cat: 'Đếm sai số chỗ bị cắt', tam: 'Đếm số tấm thay cho số chỗ bị cắt', dan: 'Đếm sai số mặt dán', khe: 'Quên khe hở', khekeo: 'Tính cả khe hở vào mặt dán',
+  cao: 'Thế cả chiều cao vào *c*', rongcao: 'Nhầm bề rộng với chiều cao', trth: 'Coi trục trung hòa nằm giữa chiều cao', doitruc: 'Quên dời trục khi tính *I*', doq: 'Đo sai khoảng cách khi tính *Q*', canh: 'Dùng sai cạnh của tam giác', phan: 'Lấy sai phần nằm ngoài chỗ đang xét',
+  /* lực */
+  luc: 'Dùng lực của chỗ khác', mx: 'Dùng mô men của chỗ khác', kt: 'Dùng kích thước của chỗ khác', cho: 'Tính cho chỗ khác', de: 'Dùng lực đề cho thay cho lực trong thanh', phanluc: 'Dùng tải thay cho phản lực', mngoai: 'Dùng mô men ngoài thay cho mô men trong vật',
+  sot: 'Bỏ sót một phần', catai: 'Lấy tải trên cả dầm', ngoai: 'Tính cả lực nằm ngoài phần giữ lại', dau: 'Nhầm dấu hoặc chiều', doi: 'Chia đôi dù hai bên không như nhau', haigoi: 'Quên hai gối chia nhau tải', chia: 'Quên chia cho số chỗ cùng chịu lực', cong: 'Cộng hai số không cộng được',
+  tay: 'Đo khoảng cách từ sai điểm', saidau: 'Đo từ sai đầu thanh', sin: 'Nhầm sin với cos', xien: 'Quên dây hoặc thanh nằm xiên', ngangdoc: 'Nhầm cạnh ngang với cạnh đứng', pyta: 'Cộng thẳng thay cho dùng Pythagore', maxluc: 'Lấy lực lớn nhất cho cả thanh', minluc: 'Lấy lực nhỏ nhất cho cả thanh', doiluc: 'Đổi chỗ hai lực', chiadeu: 'Chia đều dù các thanh không như nhau', goi0: 'Tưởng mô men uốn bằng 0 ở gối', nhay: 'Quên bước nhảy do mô men tập trung',
+  /* độ bền */
+  fs: 'Quên hệ số an toàn', ben: 'Lấy nhầm giới hạn của vật liệu', nguy: 'Chọn nhầm chỗ nguy hiểm nhất', nho: 'Chọn nhầm điều kiện', cung: 'Coi hai chỗ cùng chạm mức cho phép', k: 'Quên hệ số tập trung ứng suất', chuan: 'Dùng chuẩn bền của vật liệu khác', tb: 'Lấy ứng suất cắt trung bình', phapcat: 'Nhầm ứng suất pháp với ứng suất cắt', muc: 'Nhầm ứng suất đang có với mức chịu được',
+  /* biến dạng */
+  dai: 'Nhân hoặc chia với sai chiều dài', sau: 'Chia cho chiều dài lúc sau', doan: 'Dùng đoạn dời của chỗ khác', lech: 'Lấy đoạn kéo lệch làm độ giãn', gian: 'Nhầm độ giãn với biến dạng dài', daigoc: 'Nhầm biến dạng dài với biến dạng góc', conlai: 'Lấy góc còn lại thay cho phần góc thay đổi', cung1: 'Nhầm ứng suất với độ giãn', e: 'Dùng *E* của chỗ khác', ungbang: 'Coi hai vật liệu có ứng suất bằng nhau',
+  co: 'Quên phần co lại khi thả', layco: 'Lấy phần co lại thay cho phần còn dài', chay: 'Dùng giới hạn chảy thay cho ứng suất đang có', poat: 'Quên hệ số Poisson', poat2: 'Nhân hệ số Poisson thêm một lần', docngang: 'Nhầm biến dạng dọc với biến dạng ngang', g: 'Quên *G* trong công thức', gk: 'Dùng *G* của chỗ khác', trunu: 'Trừ *ν* thay cho cộng *ν*',
+  /* công thức và phép tính */
+  nguoc: 'Lộn ngược tử và mẫu', nhanchia: 'Nhầm nhân với chia', ct: 'Dùng công thức của trường hợp khác', hs: 'Nhớ sai hệ số trong công thức', giua: 'Dừng ở kết quả giữa chừng', donvi: 'Nhầm đơn vị', radian: 'Để nguyên radian', do: 'Để nguyên đơn vị độ', nang: 'Nhầm trọng lượng với khối lượng', dt2: 'Quên chia 2 khi tính diện tích', hinhthang: 'Nhầm hình thang với tam giác', pi2: 'Quên 2π khi đổi tốc độ', rads: 'Để nguyên rad/s', vong: 'Để nguyên vòng/phút',
+  /* vòng tròn Mohr */
+  mohr: 'Lấy đường kính vòng tròn làm bán kính', nuamohr: 'Lấy bán kính thay cho đường kính vòng tròn', nuahieu: 'Quên chia đôi hiệu hai ứng suất', tam1: 'Lấy nhầm tâm vòng tròn', tam0: 'Quên cộng tâm vòng tròn', goc2: 'Quên gấp đôi góc trên vòng tròn', nghieng: 'Quên đổi sang mặt nghiêng', catmax: 'Lấy giá trị lớn nhất cho mọi mặt cắt', de1: 'Dùng ứng suất đề cho thay cho ứng suất chính', haiso: 'Cộng thẳng hai ứng suất khác phương', so4: 'Quên số 4 trước *τ*²', motchinh: 'Chỉ lấy một ứng suất chính', gocsai: 'Đo góc từ sai mốc', gocx: 'Quên góc ban đầu của chấm *X*', chuan2: 'Nhầm chuẩn Tresca với chuẩn von Mises',
+  /* độ võng và năng lượng */
+  hangso: 'Quên hằng số tích phân', tp: 'Quên chia khi lấy tích phân', goigiua: 'Quên gối ở giữa dầm', cong2: 'Quên số 2 trong công của tải', chia2: 'Chia thêm cho 2 sau khi lấy đạo hàm', dh0: 'Cộng cả thanh có đạo hàm bằng 0', dh: 'Quên nhân với đạo hàm', saidh: 'Lấy đạo hàm theo sai lực', dattai: 'Đặt tải sai chỗ', xoay: 'Quên dầm còn xoay tại gối'
+};
