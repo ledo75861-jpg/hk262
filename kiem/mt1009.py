@@ -41,6 +41,17 @@ def xa_nhat(a, d, le):
 def giai(q, b):
     if q == 'mt-c1-b1':
         d = b['a'] * (1 + b['d'] / 100) - b['a']; t, x = xa_nhat(b['a'], d, 1); return [d, x - d, x, 100 - 100 * (t - x) / t]
+    if q == 'mt-c1-b2':
+        d = Decimal(str(b['a'])) * Decimal(str(b['d'])) / 100; chu = str(b['a']); n, nua = 0, Decimal(0)
+        for c, h in [(c, i) for i, c in enumerate(chu) if c != '.']:  # xét từng chữ số từ trái sang
+            k = chu.index('.') - 1 - h + (h > chu.index('.')); w = Decimal(5).scaleb(k - 1)
+            if d > w: break
+            n, nua = n + 1, w
+        return [float(d), float(nua), n]
+    if q == 'mt-c1-b3':
+        f = lambda x: x ** 3; m = doc(f, b['x']); return [m, m * b['e'], 100 * m * b['e'] / f(b['x'])]
+    if q == 'mt-c1-b4':
+        p = lambda u, r: u * u / r; x = doc(lambda u: p(u, b['r']), b['u']) * b['du']; y = doc(lambda r: p(b['u'], r), b['r']) * b['dr']; return [x, y, x + y, 100 * (x + y) / p(b['u'], b['r'])]
     if q == 'mt-c2-b1':
         r = nghiem(lambda x: x ** 3 + b['p'] * x - b['q'], b['a'], b['b']); return [chia_doi(r, b['a'], b['b'], n) for n in range(4)]
     if q == 'mt-c2-b2':
@@ -95,6 +106,8 @@ _cau = 2 / 6000 * sum(_c(2 * (k + .5) / 1000 + d) * w for k in range(1000) for d
 SO += [('tích phân', _cau, 3.2413), ('2 hình thang', _I(2), 3.4142), ('4 hình thang', _I(4), 3.2833), ('quên chia 2', _I(4) + .25 * (_c(0) + _c(2)), 4.2833)] + [('f tại mốc', _c(x), v) for x, v in zip(_x(4), (1, 1.0607, 1.4142, 2.0917, 3))]
 _t, _d = xa_nhat(13.46, .15, 1)
 SO += [('a đã làm tròn', _t, 13.5), ('sai số sau khi làm tròn', _d, .19), ('tương đối, %', _len(100 * _d / _t), 1.4075), ('viên bi, %', 100 * .19 / .4, 47.5), ('ba lần bấm cách số thật không quá 0.15', max(abs(v - 13.43) for v in (13.39, 13.46, 13.58)) <= .1501, True)]
+_vt = lambda s, t: s / t; _ps = doc(lambda s: _vt(s, 13.46), 100) * 2; _pt = doc(lambda t: _vt(100, t), 13.46) * .15; _vv = _vt(100, 13.46)
+SO += [('0.5% của 13.462', _len(.005 * 13.462), .0674), ('vận tốc', _vv, 7.4294), ('dốc theo t', _pt / .15, .5520), ('dốc theo s', _ps / 2, .0743), ('phần của s', _ps, .1486), ('phần của t', _pt, .0828), ('δ một số đo, %', _len(100 * _pt / _vv), 1.1145), ('sai số hai số đo', _len(_ps + _pt), .2314), ('δ hai số đo, %', _len(100 * (_ps + _pt) / _vv), 3.1145), ('trừ nhau', _ps - _pt, .0658)]
 _g1 = lambda x: 2 * (x + 1) ** -.5; _g2 = lambda x: (4 - x ** 3) ** .5; _p = lap(_g1, 1.5, 9); _h = lap(_g2, 1.5, 2)
 SO += [('|f(1.3)|', abs(_f(1.3)), .113), ('m', min(doc(_f, 1 + k / 500) for k in range(501)), 5), ('dốc lớn nhất', doc(_f, 2), 16), ('sai số x*', _len(abs(_f(1.3)) / 5), .0226), ('chia cho 16', _len(abs(_f(1.3)) / 16), .0071), ('nghiệm trong 0.0226', .0071 < _r - 1.3 < .0226, True)]
 SO += [(f'lặp từ 1.5, lần {k}', _p[k], v) for k, v in ((1, 1.2649), (2, 1.3289), (3, 1.3105), (4, 1.3157), (7, 1.3146), (8, 1.3146), (9, 1.3146))] + [('lần 6 chưa đứng yên', round(_p[6], 4) != 1.3146, True)] + [(f'lặp từ 1, lần {k}', v, w) for k, (v, w) in enumerate(zip(lap(_g1, 1, 3)[1:], (1.4142, 1.2872, 1.3224)))]
