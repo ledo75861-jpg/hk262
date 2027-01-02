@@ -87,11 +87,19 @@ Trước khi gửi một bài, nhờ một Claude khác chưa biết gì về b�
 2. Liệt kê câu, hình, ký hiệu nào không dùng tới khi giải, và câu nào nói điều hiển nhiên. Xét bỏ theo mục "Bố cục và câu chữ của các môn mới".
 3. Đọc riêng từng câu như đang nghe giảng. Câu nào nghe lạ, thiếu chủ ngữ hoặc đọc lại mới hiểu thì viết lại.
 
+Làm xong ba việc, Claude đọc thử viết thêm một câu: học xong bài này làm được việc gì mà trước đó chưa làm được. Không viết được câu đó thì sửa bài rồi mới gửi.
+
 Chương mà ngân hàng đề chưa kiểm xong thì viết bài giảng trước, trang luyện tập thêm sau: chưa khai báo `luyen` thì chương đó không có mục luyện tập.
 
 ## Bố cục và câu chữ của các môn mới
 
 Áp dụng cho EE2011, MT1009, SP1031, EN1003. Chỗ nào khác với các mục bên dưới thì theo mục này. Giọng văn chuẩn: bài 1 và bài 2 chương 1 của TR2005.
+
+**Trước khi viết bài**, trả lời ba câu. Thiếu một câu thì chưa viết:
+
+1. Trước bài này, người đọc chưa làm được việc gì?
+2. Học xong thì làm được câu nào trong ngân hàng đề?
+3. Điều nêu ở câu mở bài được giải thích ở đâu trong bài?
 
 **Bố cục**
 
@@ -101,6 +109,10 @@ Chương mà ngân hàng đề chưa kiểm xong thì viết bài giảng trư�
 4. Mỗi ý chỉ nói một lần. Lời của hình đã nói thì đoạn chữ dưới hình chỉ gọi tên và đưa công thức.
 5. Câu nào mà bài mẫu và câu luyện tập không dùng tới thì bỏ, hoặc chuyển sang bài dùng tới nó. Trừ câu mở đầu, định nghĩa, lời giải thích vì sao, và điều kiện dùng của công thức.
 6. MT1009 không cần vẽ vật thật bên cạnh trục số hay đồ thị, vì đồ thị chính là vật đang xét.
+7. Kiến thức phổ thông thì nhắc một câu ở bài cần dùng. Nhiều ý cần ôn thì gom vào một bài, không tách mỗi ý một bài.
+8. Tính xong một lần bằng số rồi mới đưa công thức tổng quát.
+9. Các số trong bài mẫu khác nhau, bước chia khác 1, để bỏ sót bước nào cũng ra đáp số khác.
+10. Hình "Chỗ dễ nhầm" dùng lại cách vẽ của bài, không đổi sang hình khác.
 
 **Câu chữ**
 
