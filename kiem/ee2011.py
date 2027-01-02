@@ -7,9 +7,22 @@ def hai_den(E, U2, I):
     Vb = 0 + U2; return [Vb, (E * I - U2 * I) / I, I]
 
 
-def doi_ac_quy(U1, I1, U2, I3):
-    # dùng độ dẫn G = I/U thay cho điện trở
-    G = I1 / U1; return [1 / G, G * U2, I3 / G]
+def sac(E1, E2, R1, R2):
+    # cân bằng công suất: bộ sạc phát = mất trên R1 + đèn + ắc quy nhận, tìm dòng bộ sạc bằng chia đôi khoảng theo điện thế ở b
+    a, c = 0, E1 / R1
+    for _ in range(100):
+        m = (a + c) / 2; a, c = (m, c) if E1 - R1 * m > E2 else (a, m)
+    P = E1 * a - R1 * a * a - E2 ** 2 / R2; return [a, E2 / R2, P / E2, P]
+
+
+def chong_chat(E1, E2, R1, R2, R3):
+    # cho từng nguồn tác động riêng rồi cộng lại, không viết phương trình nút
+    ss = lambda x, y: x * y / (x + y); V = E1 * ss(R2, R3) / (R1 + ss(R2, R3)) + E2 * ss(R1, R3) / (R2 + ss(R1, R3)); return [V, (E1 - V) / R1, (E2 - V) / R2]
+
+
+def mat_luoi(E1, E2, R1, R2, R3):
+    # giải bằng điện thế nút (nguồn 2 có cực dương ở dưới nên là −E2), rồi đọc ra dòng hai nhánh ngoài và nhánh giữa
+    V, I1, Ic = chong_chat(E1, -E2, R1, R3, R2); return [I1, -Ic, V / R2]
 
 
 def noi_tiep(U, R1, R2):
@@ -45,8 +58,10 @@ def mot_diode(Vm, R):
 
 def giai(q, b):
     if q == 'ee-c1-b1': return hai_den(b['E'], b['U2'], b['I'])
-    if q == 'ee-c1-b2': return doi_ac_quy(b['U1'], b['I1'], b['U2'], b['I3'])
-    if q == 'ee-c1-b3': return noi_tiep(b['U'], b['R1'], b['R2'])
+    if q == 'ee-c1-b3': return sac(b['E1'], b['E2'], b['R1'], b['R2'])
+    if q == 'ee-c1-b4': return chong_chat(b['E1'], b['E2'], b['R1'], b['R2'], b['R3'])
+    if q == 'ee-c1-b5': return mat_luoi(b['E1'], b['E2'], b['R1'], b['R2'], b['R3'])
+    if q == 'ee-c1-b2': return noi_tiep(b['U'], b['R1'], b['R2'])
     if q == 'ee-c7-b1': return quay_tb(b['N'], b['B'], b['S'], b['t'])
     if q == 'ee-c7-b2': p, f, e = khung_quay(b['n'], b['N'], b['B'], b['S']); return [p, f, 60000 / b['n'], e]
     if q == 'ee-c9-b1': return pin_diode(b['E'], b['R'])
@@ -55,8 +70,10 @@ def giai(q, b):
 
 
 SO = [('c1 b1 Ubc', (12 * 2 - 4 * 2) / 2, 8), ('c1 b1 Vb', hai_den(12, 8, 2)[0], 8), ('c1 b1 Uab', hai_den(12, 8, 2)[1], 4),
-      *[(f'c1 b2 {t}', x, y) for t, x, y in zip('RIU', doi_ac_quy(12, 2, 9, .5), (6, 1.5, 3))],
-      *[(f'c1 b3 {t}', x, y) for t, x, y in zip(('I', 'U2', 'P1'), noi_tiep(12, 2, 4), (2, 8, 8))], ('c1 b3 P2', 12 * 2 - 8, 16),
+      *zip(('c1 b2 I', 'c1 b2 U2', 'c1 b2 P1'), noi_tiep(12, 3, 5), (1.5, 7.5, 6.75)), ('c1 b2 P2', 12 * 1.5 - 6.75, 11.25),
+      *zip(('c1 b3 Iab', 'c1 b3 Id', 'c1 b3 In', 'c1 b3 P'), sac(15, 12, .3, 4.8), (10, 2.5, 7.5, 90)),
+      *zip(('c1 b4 Vb', 'c1 b4 Iab', 'c1 b4 Icb'), chong_chat(24, 12, 2, 5, 10), (18, 3, -1.2)),
+      *zip(('c1 b5 I1', 'c1 b5 I2', 'c1 b5 I'), mat_luoi(21, 11, 3, 6, 8), (4, 2.5, 1.5)), ('c1 b5 chưa nối nguồn 2', mat_luoi(21, 0, 3, 6, 1e12)[2], 2.33),
       *zip(('c7 b1 Φm', 'c7 b1 e tb'), quay_tb(100, .5, .1 * .2, 5), (.01, 200)),
       *zip(('c7 b2 Φm', 'c7 b2 f', 'c7 b2 Em', 'c7 b2 chu kỳ ms'), (*(_k := khung_quay(3000, 100, .5, .1 * .2)), 1000 / _k[1]), (.01, 50, 314, 20)),
       *zip(('c9 b1 VR', 'c9 b1 i', 'c9 b1 đảo'), pin_diode(3, 10), (2.3, .23, 3)),

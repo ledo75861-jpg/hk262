@@ -1,25 +1,38 @@
 (() => {
-const ee = HK.ee, n1 = x => x.toFixed(1), H = 128, K = [0, 0, 600, 302];
-const so = { so: '3.1', chuThich: 'Hai bóng đèn khác nhau mắc nối tiếp.', khung: [0, 0, 600, 254], p0: {}, ve(b) { ee.haiDen(b, { R1: '2 Ω', R2: '4 Ω' }); } };
-const ve = (b, R2, t1, t2, cs) => { const I = 12 / (2 + R2), u1 = 2 / (2 + R2); ee.vong(b, { cao: H, u1, s1: Math.min(1, I * I * 2 / 20), s2: Math.min(1, I * I * R2 / 20) }); ee.ten(b, H, 1, u1); ee.ap(b, H, u1, t1, t2); b.chu(238, 32, '12 V', { c: 'v', a: 'giua' }).chu(250, 292, '0 V', { c: 'v', a: 'giua' }); };
-const chia = { so: '3.2', chuThich: 'Điện thế dọc theo mạch khi đổi điện trở của đèn 2.', khung: K, p0: { R2: 2 }, ve(b, p) { const I = 12 / (2 + p.R2); ve(b, p.R2, `*U*_{1} = ${n1(2 * I)} V`, `*U*_{2} = ${n1(p.R2 * I)} V`); }, canh: [
-  { ten: 'Tăng điện trở của đèn 2', chu: 'Lúc đầu đèn 2 cũng có điện trở 2 Ω như đèn 1, rồi tăng dần tới 4 Ω. Hai đèn luôn có cùng dòng điện, nên đèn nào có điện trở lớn hơn thì có điện áp lớn hơn.', buoc: [[1800, { R2: 4 }, 1]], keo: { ten: 'Điện trở của đèn 2', k: 'R2', min: 1, max: 8, buoc: .5, so: p => `<span>*R*_{2} = ${n1(p.R2)} Ω</span>` } }] };
-const nham = sai => b => { ee.haiDen(b, { w: 190, Id: sai ? 6 : 2, R1: '2 Ω', R2: '4 Ω' }); };
-HK.bai['ee2011-c1-b3'] = { mon: 'ee2011', ten: 'Hai điện trở nối tiếp', phut: 6, moi: ['nối tiếp', 'điện trở tương đương', 'công suất'], khoi: [
-  'Hai bóng đèn nằm trên cùng một mạch kín không rẽ nhánh nên có cùng dòng điện, nhưng đèn 2 lại sáng hơn đèn 1.', { hinh: so },
-  'Hai đèn nối liền nhau, ở giữa không có nhánh rẽ, gọi là mắc **nối tiếp**. Ắc quy có điện áp 12 V, đèn 1 có điện trở {p:*R*_{1}} = 2 Ω, đèn 2 có điện trở {p:*R*_{2}} = 4 Ω. Để biết vì sao đèn 2 sáng hơn, ta cần tính dòng điện và điện áp của từng đèn.',
-  { h: 'Dòng điện trong mạch' },
-  'Gọi {m:*I*} là dòng điện chung của hai đèn, {v:*U*_{1}} và {v:*U*_{2}} là điện áp giữa hai đầu đèn 1 và đèn 2. Theo định luật Ôm, {v:*U*_{1}} = {p:*R*_{1}}{m:*I*} và {v:*U*_{2}} = {p:*R*_{2}}{m:*I*}. Từ cực dương tới cực âm, điện thế giảm {v:*U*_{1}} ở đèn 1 rồi giảm {v:*U*_{2}} ở đèn 2, tổng cộng đúng bằng điện áp {v:*U*} của ắc quy.',
-  { ct: '{v:*U*} = {v:*U*_{1}} + {v:*U*_{2}} = ({p:*R*_{1}} + {p:*R*_{2}}){m:*I*}', khi: ['{v:*U*}: điện áp của ắc quy, là tổng điện áp của hai đèn (V).', 'Dùng được khi hai đèn mắc nối tiếp.'] },
-  'Công thức này giống định luật Ôm của một bóng đèn duy nhất có điện trở {p:*R*_{tđ}} = {p:*R*_{1}} + {p:*R*_{2}}. Thay hai đèn bằng bóng đèn đó thì dòng điện trong mạch không đổi, nên {p:*R*_{tđ}} gọi là {p:điện trở tương đương} của hai đèn.',
-  { h: 'Điện áp của từng đèn' }, { hinh: chia },
-  { h: 'Vì sao đèn 2 sáng hơn' },
-  'Dòng điện {m:*I*} ampe nghĩa là mỗi giây có {m:*I*} culông điện tích đi qua đèn. Điện áp giữa hai đầu đèn là {v:*U*} vôn nghĩa là mỗi culông truyền cho đèn {v:*U*} jun. Vậy mỗi giây đèn nhận được {v:*U*} nhân {m:*I*} jun. Năng lượng đèn nhận được trong mỗi giây gọi là {c:công suất *P*}, đơn vị là oát (W).', 'Hai bóng đèn cùng kiểu dây tóc thì đèn nào có công suất lớn hơn sẽ sáng hơn.',
-  { ct: '{c:*P*} = {v:*U*}{m:*I*}', khi: ['{v:*U*}: điện áp giữa hai đầu đèn đang xét, không phải của ắc quy (V). {m:*I*}: dòng điện qua đèn đó (A).'] }, { moc: 1 },
-  { h: 'Bài mẫu' }, 'Tính dòng điện, điện áp và công suất của từng đèn trong mạch ở Hình 3.1.',
-  { mau: [['Dòng điện trong mạch', '*R*_{tđ} = 2 + 4 = 6 Ω, *I* = 12 / 6 = 2 A', 'Điện áp 12 V là tổng điện áp của hai đèn nên chia cho tổng điện trở của hai đèn.'], ['Điện áp của từng đèn', '*U*_{1} = 2 × 2 = 4 V, *U*_{2} = 4 × 2 = 8 V', 'Dùng định luật Ôm cho từng đèn. Tổng 4 + 8 đúng bằng 12 V.'], ['Công suất của từng đèn', '*P*_{1} = 4 × 2 = 8 W, *P*_{2} = 8 × 2 = 16 W', 'Đèn 2 nhận công suất gấp đôi nên sáng hơn.']] },
-  { h: 'Chỗ dễ nhầm' }, 'Dòng điện qua đèn 1 bằng bao nhiêu?', { doi: [{ khung: [100, 4, 380, 250], hinh: nham(0), t: 'Lấy tổng điện áp chia cho tổng điện trở: 12 / 6 = 2 A. Lấy điện áp của đèn 1 chia cho điện trở của đèn 1 cũng ra 4 / 2 = 2 A.' }, { khung: [100, 4, 380, 250], hinh: nham(1), t: 'Lấy 12 V chia cho 2 Ω ra 6 A. Điện áp 12 V là tổng của hai đèn, còn 2 Ω chỉ là của đèn 1.' }] },
+const ee = HK.ee, f = HK.f, K = [0, 0, 600, 262];
+const sac = { so: '3.1', chuThich: 'Bộ sạc nối với ắc quy và bóng đèn.', khung: K, p0: { ho: 1, s: 0, n: 0, d: 0 }, ve(b, p) { ee.haiO(b, { loai: ['E', 'den'], tren: [1, 0], ho: p.ho, sang: p.s, nhan: ['Bộ sạc', 'Ắc quy', 'Đèn'], nut: [] }); ee.dong(b, 't', 64 * Math.min(1, p.n * 2), ''); ee.dong(b, 'g', 64 * p.n, ''); b.ten(432, 147 - 32 * p.d, 432, 147 + 32 * p.d, 'm', 4, 16); }, canh: [
+  { ten: 'Tắt đèn', chu: 'Dòng điện từ bộ sạc chạy hết vào ắc quy.', buoc: [[1000, { n: 1 }]] },
+  { ten: 'Bật đèn', chu: 'Bộ sạc vẫn cấp dòng điện như cũ, nhưng một phần rẽ sang đèn.', buoc: [[500, { ho: 0 }], [1100, { s: .7, n: .7, d: .3 }]] }] };
+const N = ['*E*_{1}', '*E*_{2}', '*R*_{2}', '*R*_{1}'];
+const mach = { so: '3.2', chuThich: 'Sơ đồ mạch với ba dòng điện cần tìm.', khung: K, p0: {}, ve(b) { ee.haiO(b, { loai: ['E', 'R'], tren: [1, 0], nhan: N, nut: ['a', 'b', '', 'c'] }); ee.dong(b, 't', 60, '*I*_{ab}'); ee.dong(b, 'g', 44, '*I*_{n}'); ee.dong(b, 'r', 44, '*I*_{đ}'); } };
+/* đi một vòng c, a, b, c: bên trái là vòng mạch, bên phải là điện thế dọc đường đi. t: từ 0 tới 4, mỗi cạnh dài 1 */
+const the = t => t < 1 ? 15 * Math.max(0, Math.min(1, (t - .3) / .4)) : t < 2 ? 15 - 3 * Math.max(0, Math.min(1, (t - 1.3) / .4)) : t < 3 ? 12 - 12 * Math.max(0, Math.min(1, (t - 2.3) / .4)) : 0;
+const vong = { so: '3.3', chuThich: 'Điện thế khi đi một vòng qua bộ sạc, dây nối và ắc quy.', khung: [0, 0, 600, 262], p0: { t: 0 }, ve(b, p) {
+  const x = 70, X = 210, y = 60, Y = 214, g = 137; ee.day(b, `M${x} ${y}H${X}V${Y}H${x}Z`); ee.nguon(b, x, g); ee.nguon(b, X, g); ee.tro(b, 140, y); b.chu(x - 32, g + 7, '*E*_{1}', { a: 'phai' }).chu(140, y - 22, '*R*_{1}', { a: 'giua' }).chu(X - 32, g + 7, '*E*_{2}', { a: 'phai' }); ee.nut(b, x, y, 'a', -12, -8); ee.nut(b, X, y, 'b', 12, -8); ee.nut(b, 140, Y, 'c', 0, 26);
+  const t = p.t, q = t < .3 ? [140 - 70 * t / .3, Y] : t < 1 ? [x, Y - (Y - y) * (t - .3) / .7] : t < 2 ? [x + (X - x) * (t - 1), y] : t < 3 ? [X, y + (Y - y) * (t - 2)] : [X - 70 * Math.min(1, t - 3), Y]; b.tron(q[0], q[1], 9, { f: 'm' });
+  const gx = 310, w = 80, h = 9.6, px = u => gx + w * u, py = u => Y - h * the(u); let d = `M${px(0)} ${Y}`; const n = 120; for (let i = 0; i <= n; i++) { const u = Math.min(t, 3) * i / n; d += `L${f(px(u))} ${f(py(u))}`; }
+  b.duong(`${d}V${Y}Z`, { f: 'vt', o: .8 }).duong(d, { c: 'v', w: 3 }).duong(`M${gx - 10} ${Y}H${px(3) + 12}`, { c: 'mut', w: 1.4, da: '6 5' }); b.ten(gx, Y, gx, 30, 'ink', 1.6, 10).chu(gx + 10, 34, 'Điện thế', {}).chu(gx - 8, Y + 6, '0', { a: 'phai' });
+  for (const [u, s, k] of [[.02, 'c', 0], [1, 'a', 1], [2, 'b', 2], [3, 'c', 3]]) b.chu(px(u), Y + 26, `*${s}*`, { a: 'giua', o: t >= k ? 1 : 0 });
+  b.chu(px(.56), 180, '+15 V', { c: 'v', o: t > .75 ? 1 : 0 }).chu(px(1.44), 56, '−*R*_{1}*I*_{ab}', { c: 'v', o: t > 1.75 ? 1 : 0 }).chu(px(2.56), 130, '−12 V', { c: 'v', o: t > 2.75 ? 1 : 0 }); }, canh: [
+  { ten: 'Đi theo chiều c, a, b rồi về c', chu: 'Điện thế tăng 15 V ở bộ sạc, giảm *R*_{1}*I*_{ab} ở dây nối, rồi giảm tiếp 12 V ở ắc quy.', buoc: [[4000, { t: 4 }, 1]] }] };
+const nham = sai => b => { ee.haiO(b, { loai: ['E', 'R'], tren: [1, 0], nhan: ['15 V', '12 V', '', '0.3 Ω'], nut: ['a', 'b', '', 'c'] }); ee.dong(b, 't', sai ? 110 : 60, sai ? '50 A' : '10 A'); };
+HK.bai['ee2011-c1-b3'] = { mon: 'ee2011', ten: 'Định luật Kirchhoff', phut: 7, moi: ['nút', 'vòng', 'định luật Kirchhoff về dòng điện', 'định luật Kirchhoff về áp'], khoi: [
+  'Bộ sạc đang nạp điện cho một ắc quy. Nếu bật bóng đèn mắc vào hai cực của ắc quy thì dòng điện nạp vào ắc quy giảm xuống.', { hinh: sac },
+  'Bộ sạc có điện áp {v:*E*_{1}} = 15 V, ắc quy có điện áp {v:*E*_{2}} = 12 V. Dây nối từ bộ sạc tới ắc quy có điện trở {p:*R*_{1}} = 0.3 Ω, đèn có điện trở {p:*R*_{2}} = 4.8 Ω. Khi bật đèn, dòng điện nạp vào ắc quy là bao nhiêu?', { hinh: mach },
+  'Gọi {m:*I*_{ab}} là dòng điện từ *a* sang *b*, {m:*I*_{n}} là dòng điện nạp vào ắc quy, {m:*I*_{đ}} là dòng điện qua đèn. Mạch này rẽ nhánh và có hai nguồn, nên không thể cộng hai điện trở như ở bài trước.',
+  { h: 'Dòng điện ở chỗ rẽ nhánh' },
+  'Điểm nối của từ ba nhánh trở lên gọi là **nút**. Điện tích không đọng lại ở nút, nên mỗi giây có bao nhiêu điện tích chạy tới *b* thì có bấy nhiêu rời khỏi *b*. Vì vậy {m:*I*_{ab}} = {m:*I*_{n}} + {m:*I*_{đ}}. Đây là **định luật Kirchhoff về dòng điện**, viết tắt là ĐKD.',
+  { ct: 'Tổng dòng điện đến nút = Tổng dòng điện rời nút', khi: ['Dùng được cho mọi nút.'] },
+  'Phương trình này có ba dòng điện chưa biết, nên ta cần thêm phương trình khác.',
+  { h: 'Điện thế khi đi hết một vòng' },
+  'Một đường đi khép kín trong mạch gọi là **vòng**. Ta xét vòng gồm bộ sạc, *R*_{1} và ắc quy, vì vòng này chỉ có {m:*I*_{ab}} là chưa biết.', { hinh: vong },
+  'Khi về lại *c*, điện thế trở về giá trị ban đầu, nên tổng các phần tăng bằng tổng các phần giảm: 15 = 0.3{m:*I*_{ab}} + 12. Đây là **định luật Kirchhoff về áp**, viết tắt là ĐKA.',
+  { ct: 'Đi hết một vòng: Tổng điện thế tăng = Tổng điện thế giảm', khi: ['Qua nguồn từ cực âm sang cực dương thì điện thế tăng, đi ngược lại thì giảm.', 'Qua điện trở *R* theo chiều dòng điện *I* thì điện thế giảm *RI*, đi ngược lại thì tăng *RI*.'] },
+  'Ta tìm nút hoặc vòng chỉ còn một đại lượng chưa biết, giải ở đó trước, rồi sang chỗ bên cạnh.', { moc: 1 },
+  { h: 'Bài mẫu' }, 'Tính dòng điện nạp vào ắc quy và công suất ắc quy nhận được khi bật đèn.',
+  { mau: [['Dòng điện từ bộ sạc tới', '15 = 0.3*I*_{ab} + 12, *I*_{ab} = [[15 − 12|0.3]] = 10 A', 'Viết ĐKA cho vòng bên trái.'], ['Dòng điện qua đèn', '*I*_{đ} = [[12|4.8]] = 2.5 A', 'Hai đầu đèn nối thẳng vào hai cực ắc quy nên điện áp của đèn là 12 V.'], ['Dòng điện nạp vào ắc quy', '*I*_{n} = 10 − 2.5 = 7.5 A', 'Bây giờ nút *b* chỉ còn *I*_{n} chưa biết. Khi tắt đèn, cả 10 A chạy vào ắc quy.'], ['Công suất ắc quy nhận', '*P* = 12 × 7.5 = 90 W', 'Dòng điện đi vào cực dương nên ắc quy nhận công suất.']] },
+  { h: 'Chỗ dễ nhầm' }, 'Dòng điện qua {p:*R*_{1}} bằng bao nhiêu?', { doi: [{ khung: [40, 20, 490, 236], hinh: nham(0), t: 'Điện thế ở *a* là 15 V, ở *b* là 12 V, nên *R*_{1} có điện áp 3 V: 3 / 0.3 = 10 A.' }, { khung: [40, 20, 490, 236], hinh: nham(1), t: 'Lấy 15 / 0.3 = 50 A. Cách này coi *b* ở 0 V, trong khi ắc quy giữ *b* ở 12 V.' }] },
   { h: 'Luyện tập' }, { cau: 'ee-c1-b3' }
 ] };
-HK.so.push({ mon: 'ee2011', chuong: 'c1', ct: '{p:*R*_{tđ}} = {p:*R*_{1}} + {p:*R*_{2}}', khi: ['*R*_{tđ}: điện trở tương đương (Ω).', 'Dùng được khi hai điện trở mắc nối tiếp, tức là nằm trên cùng một mạch không rẽ nhánh.'] }, { mon: 'ee2011', chuong: 'c1', ct: '{c:*P*} = {v:*U*}{m:*I*}', khi: ['*P*: công suất (W). *U*: điện áp giữa hai đầu phần tử đang xét (V). *I*: dòng điện qua phần tử đó (A).'] });
+HK.so.push({ mon: 'ee2011', chuong: 'c1', ct: 'ĐKD: Tổng dòng điện đến nút = Tổng dòng điện rời nút', khi: ['Nút là điểm nối của từ ba nhánh trở lên. Dùng được cho mọi nút.'] }, { mon: 'ee2011', chuong: 'c1', ct: 'ĐKA: Tổng điện thế tăng = Tổng điện thế giảm', khi: ['Dùng khi đi hết một vòng khép kín, về lại điểm xuất phát.', 'Qua nguồn từ cực âm sang cực dương thì tăng *E*. Qua điện trở theo chiều dòng điện thì giảm *RI*.'] });
 })();
