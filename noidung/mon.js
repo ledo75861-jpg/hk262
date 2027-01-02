@@ -22,9 +22,9 @@ HK.mon = [
     { id: 'c4', ten: 'Mạch ba pha' },
     { id: 'c5', ten: 'Máy biến áp một pha' },
     { id: 'c6', ten: 'Động cơ không đồng bộ ba pha' },
-    { id: 'c7', ten: 'Máy phát đồng bộ ba pha', bai: ['ee2011-c7-b1'] },
+    { id: 'c7', ten: 'Máy phát đồng bộ ba pha' },
     { id: 'c8', ten: 'Máy phát và động cơ một chiều' },
-    { id: 'c9', ten: 'Diode, chỉnh lưu, ổn áp zener', bai: ['ee2011-c9-b1'] },
+    { id: 'c9', ten: 'Diode, chỉnh lưu, ổn áp zener' },
     { id: 'c10', ten: 'Transistor' },
     { id: 'c11', ten: 'Opamp' }] },
   { id: 'mt1009', ma: 'MT1009', ten: 'Phương pháp tính', so: { le: 4, cach: 2 }, gioi: 'Tính gần đúng khi không giải được ra công thức gọn: phương trình, hệ phương trình, nội suy, tích phân, phương trình vi phân.', thi: 'Sách chính: Lê Thái Thanh, 2017. Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ điểm.', chuong: [
