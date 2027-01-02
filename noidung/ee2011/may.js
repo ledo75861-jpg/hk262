@@ -1,4 +1,4 @@
-/* Nét vẽ dùng chung cho phần máy điện của EE2011. Màu: đường sức từ, từ thông dùng n (tím); sức điện động dùng v (xanh) */
+/* Nét vẽ dùng chung cho phần máy điện của EE2011. Màu: đường sức từ, từ thông dùng n (tím); suất điện động dùng v (xanh) */
 (() => {
 const f = HK.f, ee = HK.ee, R = Math.PI / 180;
 /* Khung dây quay giữa hai cực nam châm: x từ cực N sang cực S, y dọc trục quay (càng lớn càng xa), z hướng lên.

@@ -31,9 +31,9 @@ def noi_tiep(U, R1, R2):
 
 
 def quay_tb(N, B, S, t):
-    # cộng dồn sức điện động tức thời trong một phần tư vòng rồi lấy trung bình theo thời gian
+    # cộng dồn suất điện động tức thời trong một phần tư vòng rồi lấy trung bình theo thời gian
     n = 20000; w = math.pi / 2 / (t / 1000); dt = t / 1000 / n
-    return [B * S, sum(N * B * S * w * math.sin(w * (i + .5) * dt) * dt for i in range(n)) / (t / 1000)]
+    return [-B * S, sum(N * B * S * w * math.sin(w * (i + .5) * dt) * dt for i in range(n)) / (t / 1000)]
 
 
 def khung_quay(n, N, B, S):
@@ -86,7 +86,7 @@ SO = [('c1 b1 Ubc', (12 * 2 - 4 * 2) / 2, 8), ('c1 b1 Vb', hai_den(12, 8, 2)[0],
       *zip(('c1 b5 I1', 'c1 b5 I2', 'c1 b5 I'), mat_luoi(21, 11, 3, 6, 8), (4, 2.5, 1.5)), ('c1 b5 chưa nối nguồn 2', mat_luoi(21, 0, 3, 6, 1e12)[2], 2.33),
       *zip(('c1 b6 Uab', 'c1 b6 U', 'c1 b6 Id', 'c1 b6 In'), pin_sac(12, 5, .8, 4), (4, 16, 3, 2)),
       *zip(('c1 b7 tối U', 'c1 b7 tối In'), pin_sac(12, 1, .8, 4)[1::2], (12.8, -2)), ('c1 b7 tổng trưa', .8 * 5 ** 2 + 4 * 3 ** 2 + 12 * 2, 80), ('c1 b7 tổng tối', .8 + 36, 12.8 + 24),
-      *zip(('c7 b1 Φm', 'c7 b1 e tb'), quay_tb(100, .4, .1 * .2, 5), (.008, 160)),
+      *zip(('c7 b1 Φm', 'c7 b1 e tb'), quay_tb(100, .4, .1 * .2, 5), (-.008, 160)),
       *zip(('c7 b2 Φm', 'c7 b2 f', 'c7 b2 Em', 'c7 b2 chu kỳ ms'), (*(_k := khung_quay(3000, 100, .4, .1 * .2)), 1000 / _k[1]), (.008, 50, 251, 20)),
       *zip(('c9 b1 VR', 'c9 b1 i', 'c9 b1 đảo'), pin_diode(3, 10), (2.3, .23, 3)),
       *zip(('c9 b2 Vp', 'c9 b2 Vdc', 'c9 b2 Idc'), mot_diode(10, 100), (9.3, 2.96, 29.6))]
