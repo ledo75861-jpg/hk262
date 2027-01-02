@@ -15,6 +15,7 @@ Mở `index.html` bằng trình duyệt là dùng được, không cần cài g�
 - Chương 7 của TR2005: 8 bài giảng, 19 câu trên trang luyện tập, sổ công thức.
 - Chương 8 của TR2005: 7 bài giảng, 16 câu trên trang luyện tập, sổ công thức.
 - Chương 9 của TR2005: 7 bài giảng, 17 câu trên trang luyện tập, sổ công thức.
+- SP1031: bài mẫu "Duy vật và duy tâm" của chương 1, chưa có trang luyện tập.
 - Thời khóa biểu và tiến độ, lưu trong trình duyệt của người dùng. Chuyển sang máy khác bằng file hoặc mã.
 
 Nội dung các chương này soạn theo đề cương, chưa khớp với slide của lớp.
