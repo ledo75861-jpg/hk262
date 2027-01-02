@@ -41,7 +41,7 @@ const NB = '\u00a0', DAU = '\ue000', CUOI = '\ue001', tran = c => c.replace(/\[\
 const ham = s => s.replace(/([*}\])\d²]) (?=(?:sin|cos|tan)²? [*\d(])/g, '$1\u202f').replace(/((?:sin|cos|tan)²?) (?=[*\d(])/g, `${DAU}$1${CUOI}\u202f`), th = a => a.replace(/θ/g, '<span class="th">θ</span>');
 /* phép tính dài hơn 24 chữ thì xuống dòng trước dấu bằng; đoạn nào vẫn còn quá dài thì xuống dòng thêm trước dấu cộng, trừ */
 const dai = c => { const d = c.replace(/ (?![=<>≈≥≤] )/g, NB).split(' '); if (d[1] && tran(d[0]) < 7 && tran(d[0] + d[1]) < 27) d.splice(0, 2, d[0] + NB + d[1]); return d.map(x => tran(x) > 28 ? x.replace(/\u00a0(?=[+−]\u00a0)/g, ' ') : x).join(' '); };
-const dinh = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/(\d) (?=(?:mm²|mm|MPa|GPa|kN|N|m|rad|lần|V|A|Ω|kΩ|W|kW|Hz|Wb|T|ms)(?![\p{L}\d]))/gu, '$1' + NB)
+const dinh = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/(\d) (?=(?:mm²|mm|MPa|GPa|kN|N|m|rad|lần|V|mA|A|Ω|kΩ|W|kW|Hz|Wb|T|ms)(?![\p{L}\d]))/gu, '$1' + NB)
   .replace(/(?:\[\[.+?\]\]|[^ ])+(?: [=·+−<>≈≥≤×:/] (?:\[\[.+?\]\]|[^ ])+)+/g, c => tran(c) <= 24 ? c.replace(/ /g, NB) : dai(c));
 HK.md = s => dinh(ham(String(s))).replace(/\ue000/g, '<span class="fn">').replace(/\ue001/g, '</span>')
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
