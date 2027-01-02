@@ -29,7 +29,7 @@ HK.mon = [
     { id: 'c11', ten: 'Opamp' }] },
   { id: 'mt1009', ma: 'MT1009', ten: 'Phương pháp tính', so: { le: 4, cach: 2 }, gioi: 'Tính gần đúng khi không giải được ra công thức gọn: phương trình, hệ phương trình, nội suy, tích phân, phương trình vi phân.', thi: 'Sách chính: Lê Thái Thanh, 2017. Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ điểm.', chuong: [
     { id: 'c1', ten: 'Số gần đúng và sai số' },
-    { id: 'c2', ten: 'Giải phương trình một ẩn' },
+    { id: 'c2', ten: 'Giải phương trình một ẩn', bai: ['mt1009-c2-b1'] },
     { id: 'c3', ten: 'Hệ phương trình tuyến tính' },
     { id: 'c4', ten: 'Nội suy và xấp xỉ hàm' },
     { id: 'c5', ten: 'Đạo hàm và tích phân số' },
