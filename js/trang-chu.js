@@ -63,7 +63,7 @@ HK.veTuan = (svg, dau) => {
    viec: [{ mon, tenMon, ten, tre, lyDo, nut, href, xong }], theo thứ tự nên làm. mon là mã môn viết thường, để lấy tone
    tuan: 7 ngày từ thứ 2, mỗi ngày { ten, nay, mai, sau, lop: [{ mon, ma, gio, qua }], lai: số câu cần ôn, laiMon: mã môn của từng câu }
    coLich: đã nhập thời khóa biểu chưa
-   mon: [{ href, ten, xong, tong, loi, chuong: [{ so, href, tong, xong, dang }] }], môn chưa có bài thì chuong trống, loi trống thì không hiện
+   mon: [{ href, ten, xong, tong, loi, chuong: [{ so, href, tong, dai, xong, dang }] }], dai là độ dài đoạn trên thanh, môn chưa có bài thì chuong trống, loi trống thì không hiện
    nhac, luuNhac: xem HK.oNhac, không có thì không hiện dòng nhắc */
 HK.trangChu = o => {
   const g = document.createDocumentFragment(), dau = o.viec.findIndex(v => !v.xong), tua = (t, phai, h = 'h2') => `<div class="tua"><${h}>${t}</${h}>${phai}</div>`;
@@ -72,7 +72,7 @@ HK.trangChu = o => {
   const sau = o.tuan.filter(n => n.sau && (n.lop.length || n.lai));
   const t = the('section', `${tua('Tuần này', `<a href="#lich">${o.coLich ? 'Sửa' : 'Thêm'} thời khóa biểu</a>`)}<svg class="tuan" role="img" aria-label="Tuần học vẽ thành cây dầm: mũi tên là buổi học, mỗi khối là một câu cần ôn"></svg>${sau.length ? `<div class="ngay">${sau.map(n => `<div><strong>${n.mai ? 'Ngày mai' : n.ten}</strong><div>${n.lop.map(l => `<span class="tm" data-mon="${l.mon}">${l.ma} lúc ${l.gio}</span>`).join('')}${n.lai ? `<span>${n.lai} câu cần ôn</span>` : ''}</div></div>`).join('')}</div>` : ''}`, 'nha');
   t.querySelector('.tuan').duLieu = o.tuan; g.append(t);
-  g.append(the('section', `${tua('Môn học', '')}<div class="mon">${o.mon.map(m => m.chuong.length ? `<div data-mon="${m.href}"><div class="dau3"><a href="#${m.href}"><strong>${m.ten}</strong></a><span class="tt">${m.xong}/${m.tong} bài</span></div><div class="thanh">${m.chuong.map(c => `<a href="#${c.href}" style="flex-grow:${c.tong}"${c.dang ? ' class="dang"' : ''} aria-label="Chương ${c.so}: đã học ${c.xong} trên ${c.tong} bài"><i><i style="width:${Math.round(c.xong / c.tong * 100)}%"></i></i>${c.so}</a>`).join('')}</div>${m.loi ? `<p class="phu">${m.loi}</p>` : ''}</div>` : `<div data-mon="${m.href}"><div class="dau3"><a href="#${m.href}">${m.ten}</a><span class="tt">Sắp có</span></div></div>`).join('')}</div>`, 'nha'));
+  g.append(the('section', `${tua('Môn học', '')}<div class="mon">${o.mon.map(m => m.chuong.length ? `<div data-mon="${m.href}"><div class="dau3"><a href="#${m.href}"><strong>${m.ten}</strong></a><span class="tt">${m.xong}/${m.tong} bài</span></div><div class="thanh">${m.chuong.map(c => `<a href="#${c.href}" style="flex-grow:${c.dai}"${c.dang ? ' class="dang"' : ''} aria-label="Chương ${c.so}: đã học ${c.xong} trên ${c.tong} bài"><i><i style="width:${Math.round(c.xong / c.tong * 100)}%"></i></i>${c.so}</a>`).join('')}</div>${m.loi ? `<p class="phu">${m.loi}</p>` : ''}</div>` : `<div data-mon="${m.href}"><div class="dau3"><a href="#${m.href}">${m.ten}</a><span class="tt">Sắp có</span></div></div>`).join('')}</div>`, 'nha'));
   return g;
 };
 })();

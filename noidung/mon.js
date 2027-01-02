@@ -38,3 +38,12 @@ HK.mon = [
     { id: 'c8', ten: 'Phương trình đạo hàm riêng và truyền nhiệt' }] },
   { id: 'en1003', ma: 'EN1003', ten: 'Con người và môi trường', gioi: 'Con người và phát triển, sinh thái và tài nguyên, tác động qua lại, chính sách và công cụ quản lý.', thi: 'Báo cáo nhóm và thi cuối kỳ. Chưa rõ tỉ lệ điểm.', chuong: [{ id: 'c1', ten: 'Nội dung theo giáo trình' }] }
 ];
+/* Độ dài từng đoạn trên thanh tiến trình ở trang chủ: [số giờ, độ khó].
+   Số giờ là ước lượng thời gian học hết bài giảng và làm đủ câu để vững các dạng của chương.
+   Độ khó: 1 dễ, 2 vừa, 3 khó, lần lượt nhân số giờ với 1, 1.25, 1.5. Chỉ so các chương trong cùng một môn. */
+HK.doDai = {
+  tr2005: { c1: [6.5, 1], c2: [6.5, 1], c3: [7.5, 2], c4: [6.5, 2], c5: [6.5, 2], c6: [8, 2], c7: [7.5, 3], c8: [7, 3], c9: [8, 3] },
+  sp1031: { c1: [7, 1], c2: [12.5, 2], c3: [9.5, 2] },
+  ee2011: { c1: [6.5, 2], c2: [8, 3], c3: [6.5, 2], c4: [6.5, 2], c5: [7.5, 2], c6: [7.5, 2], c7: [7, 2], c8: [7, 2], c9: [7.5, 2], c10: [5, 3], c11: [5.5, 1] },
+  mt1009: { c1: [3.5, 1], c2: [7, 1], c3: [9.5, 2], c4: [9.5, 3], c5: [7, 1], c6: [6.5, 2], c7: [2.5, 3], c8: [4, 3] }
+};

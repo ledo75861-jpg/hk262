@@ -470,7 +470,7 @@ Ba phần dùng cùng một kiểu tiêu đề: bên trái là nhãn ("Hôm nay"
    - Câu có bước sai ở cuối bài giảng thì lý do chỉ ghi "lần trước sai một bước", không ghi nội dung bước, để khỏi lộ cách giải.
    - Bấm "Làm bài" thì mở đúng bài đó (`#on-lai/<mã câu>`), cuối bài có nút sang bài tiếp theo.
 2. **Tuần này.** Cây dầm chịu các việc còn lại từ thứ 2 tới chủ nhật: mũi tên là buổi học, mỗi khối là một câu cần ôn, đều theo tone của môn. Thân dầm màu xám. Dầm võng tối đa 24 px, màn hình hẹp 14 px, để không chạm tên các ngày. Việc đã qua thì mờ đi và không còn đè lên dầm. Làm xong bài rồi quay về thì dầm nhẹ bớt từ từ. Màn hình rộng từ 997 px trở xuống thì dầm không ghi tên buổi học, tên buổi nằm ở danh sách theo ngày bên dưới.
-3. **Môn học.** Môn đã có bài thì có thanh chia theo chương, mỗi đoạn dài theo số bài, phần tô đậm là phần đã học, phần tô nhạt là phần chưa học. Môn chưa có bài thì ghi "Sắp có". Khi đã học, dòng chữ bên dưới ghi chương đang học và số câu luyện tập đã đúng ("Luyện tập chương 1: 14/39 câu"). Chưa học bài nào thì không có dòng này.
+3. **Môn học.** Môn đã có bài thì có thanh chia theo chương, mỗi đoạn dài theo số giờ cần để vững chương nhân với độ khó của chương, khai báo ở `HK.doDai` trong `noidung/mon.js`, phần tô đậm là phần đã học, phần tô nhạt là phần chưa học. Môn chưa có bài thì ghi "Sắp có". Khi đã học, dòng chữ bên dưới ghi chương đang học và số câu luyện tập đã đúng ("Luyện tập chương 1: 14/39 câu"). Chưa học bài nào thì không có dòng này.
 
 Nhắc trên điện thoại: web tĩnh không tự gửi thông báo khi đã đóng, nên nút "Thêm vào lịch" tạo lời nhắc hằng ngày trong ứng dụng lịch, kèm link về trang chủ. iPhone, iPad và máy Mac dùng file lịch, máy khác mở Google Lịch.
 

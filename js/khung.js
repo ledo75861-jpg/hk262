@@ -205,6 +205,8 @@ function viecHoc() {
     return { tt: 2, mon, tenMon: x.ten, ten, lyDo: S.bai[v] ? `Bài mới, ${ch}, ${S.bai[v] === 'xong' ? 'đã học xong' : 'đã đọc trước'}` : `${khi(mon) || 'Bài mới'}, ${ch}, ${phut} phút`, nut: khi(mon) ? 'Đọc trước' : 'Vào học', href: v, xong: !!S.bai[v] };
   }).sort((a, c) => a.tt - c.tt);
 }
+/* độ dài đoạn của chương trên thanh tiến trình, khai báo ở HK.doDai trong noidung/mon.js. Môn chưa khai báo thì các đoạn bằng nhau */
+const dai = (m, c) => { const [gio, kho] = HK.doDai[m.id]?.[c.id] || [1, 1]; return gio * [1, 1.25, 1.5][kho - 1]; };
 function duLieuNha() {
   const con = toiHan(), lai = S.nay.ds.filter(id => HK.cau[id]).map(id => viecLai(id, !con.includes(id))), hoc = viecHoc(), viec = [...lai, ...hoc], n = viec.filter(v => !v.xong).length, t = (new Date().getDay() + 6) % 7, p = new Date().getHours() * 60 + new Date().getMinutes(), dauTuan = new Date(homNay()); dauTuan.setDate(dauTuan.getDate() - t);
   const moi = !S.lich.length && !Object.keys(S.bai).length && !Object.keys(S.cau).length && !lai.length, mai = new Date(homNay()); mai.setDate(mai.getDate() + 1);
@@ -220,7 +222,7 @@ function duLieuNha() {
     tua: moi ? 'Bắt đầu học' : 'Hôm nay', ngay: moi ? hom : `${hom}, ${!viec.length ? 'không có việc' : n ? `còn ${n} việc` : 'đã xong'}`,
     phu: moi ? '' : [con.length && du ? `Còn ${du} câu dời sang ngày mai.` : '', !con.length && ngayGan ? `Lần ôn tới: ${ngayGan}.` : '', !n && ke ? `Học tiếp: <a href="#${ke}">${md(HK.bai[ke].ten)}</a>` : ''].filter(Boolean).join(' '),
     mon: HK.mon.map(m => { const ds = baiCua(m), het = b => S.bai[b] === 'xong', co = m.chuong.map((c, i) => ({ c, i })).filter(x => x.c.bai), dang = co.find(x => x.c.bai.some(b => !het(b))), lt = co.filter(x => x.c.luyen?.some(q => HK.soLan(q))).map(x => ({ so: x.i + 1, n: x.c.luyen.length, d: x.c.luyen.filter(q => HK.daDung(q)).length })), xl = lt.filter(x => x.d === x.n).map(x => x.so), dl = lt.filter(x => x.d < x.n), x = ds.filter(het).length;
-      return { href: m.id, ten: m.ten, xong: x, tong: ds.length, chuong: co.map(({ c, i }) => ({ so: i + 1, href: `${m.id}-${c.id}`, tong: c.bai.length, xong: c.bai.filter(het).length, dang: x > 0 && dang?.i === i })), loi: [x ? dang ? `Chương ${dang.i + 1}: ${dang.c.ten}.` : 'Đã học xong mọi bài.' : '', xl.length ? `Luyện tập xong chương ${xl.join(', ').replace(/, (\d+)$/, ' và $1')}.` : '', dl.length ? `Luyện tập ${dl.map(x => `chương ${x.so}: ${x.d}/${x.n} câu`).join(', ')}.` : ''].filter(Boolean).join(' ') }; })
+      return { href: m.id, ten: m.ten, xong: x, tong: ds.length, chuong: co.map(({ c, i }) => ({ so: i + 1, href: `${m.id}-${c.id}`, tong: c.bai.length, dai: dai(m, c), xong: c.bai.filter(het).length, dang: x > 0 && dang?.i === i })), loi: [x ? dang ? `Chương ${dang.i + 1}: ${dang.c.ten}.` : 'Đã học xong mọi bài.' : '', xl.length ? `Luyện tập xong chương ${xl.join(', ').replace(/, (\d+)$/, ' và $1')}.` : '', dl.length ? `Luyện tập ${dl.map(x => `chương ${x.so}: ${x.d}/${x.n} câu`).join(', ')}.` : ''].filter(Boolean).join(' ') }; })
   };
 }
 function trangChu() { cho(); $.className = 'rong bai'; $.append(HK.trangChu(duLieuNha())); HK.veTuan($.querySelector('.tuan'), true); }
