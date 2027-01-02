@@ -6,6 +6,6 @@ for (const [, f] of html.matchAll(/<script src="([^"]+)"/g)) if (!f.endsWith('kh
 const HK = g.HK, chu = s => HK.md(String(s ?? '')).replace(/<[^>]+>/g, ''), chon = process.argv.slice(2);
 for (const id of Object.keys(HK.dsTN)) {
   if (chon.length && !chon.some(x => id === x || id.startsWith(x + '-'))) continue; const q = HK.cau[id], d = HK.dsTN[id];
-  if (q.loai === 'buoc') { const k = d.b ?? (q.cuoi ? q.cuoi.at(-1)[0] : q.buoc.length - 1), dv = chu(d.dv ?? q.buoc[k].dv); console.log(`\n${id}  ${chu(q.de(q.bo[0]))}\n  hỏi: ${chu(HK.hoiTN(q)) || '(hỏi trong đề)'}\n  đúng: ${q.bo.map(b => HK.soViet(q.buoc[k].dap(b))).join(' / ')} ${dv}`); HK.nhieu(q, q.bo[0]).forEach(x => console.log(`  sai: ${HK.soViet(x.v)}  {${chu(x.ten)}}  ${chu(x.vi)}`)); }
+  if (q.loai === 'buoc') { const k = d.b ?? (q.cuoi ? q.cuoi.at(-1)[0] : q.buoc.length - 1), dv = chu(d.dv ?? q.buoc[k].dv); console.log(`\n${id}  ${chu(q.de(q.bo[0]))}\n  hỏi: ${chu(HK.hoiTN(q)) || '(hỏi trong đề)'}\n  đúng: ${q.bo.map(b => HK.soCau(q, q.buoc[k], q.buoc[k].dap(b))).join(' / ')} ${dv}`); HK.nhieu(q, q.bo[0]).forEach(x => console.log(`  sai: ${HK.soCau(q, q.buoc[k], x.v)}  {${chu(x.ten)}}  ${chu(x.vi)}`)); }
   else { const b = q.bo?.[0], pa = b ? q.pa(b) : q.pa; console.log(`\n${id}  ${chu(b ? q.hoi(b) : q.hoi)}`); pa.forEach((p, i) => console.log(`  ${p.dung ? 'đúng' : 'sai'}: ${chu(p.moTa || p.t)}  ${p.dung ? '' : `{${chu(typeof d.ten === 'function' ? d.ten(p) : d.ten[i])}}  ${chu(p.vi)}`}`)); if (d.them) console.log(`  sai: ${chu(d.them[0])}  {${chu(d.them[2])}}  ${chu(d.them[1])}`); }
 }
