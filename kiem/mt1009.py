@@ -1,5 +1,6 @@
 """Giải lại bài MT1009 bằng cách khác với web. giai(q, b): đáp số từng bước. SO: (tên, số tính lại, số ghi trong bài)."""
 import math
+from decimal import Decimal, ROUND_HALF_UP
 
 
 def nghiem(f, a, b):
@@ -20,7 +21,14 @@ def chia_doi(r, a, b, n):
     return a + (math.floor((r - a) / h) + .5) * h
 
 
+def xa_nhat(a, d, le):
+    """Khoảng cách xa nhất từ số đã làm tròn tới hai đầu đoạn chứa số thật. Trả về (số đã làm tròn, khoảng cách)."""
+    t = float(Decimal(str(a)).quantize(Decimal(1).scaleb(-le), ROUND_HALF_UP)); return t, max(abs(t - (a - d)), abs(t - (a + d)))
+
+
 def giai(q, b):
+    if q == 'mt-c1-b1':
+        d = b['a'] * (1 + b['d'] / 100) - b['a']; t, x = xa_nhat(b['a'], d, 1); return [d, x - d, x, 100 - 100 * (t - x) / t]
     if q == 'mt-c2-b1':
         r = nghiem(lambda x: x ** 3 + b['p'] * x - b['q'], b['a'], b['b']); return [chia_doi(r, b['a'], b['b'], n) for n in range(4)]
     if q == 'mt-c2-b2':
@@ -57,3 +65,5 @@ SO += [('M2', cong_nhat(_g, 1, 3), 2), ('cong ở 3', cong_nhat(_g, 2.9999, 3), 
 _c = lambda x: math.sqrt(1 + x ** 3); _x = lambda n: [2 * k / n for k in range(n + 1)]; _I = lambda n: da_giac(_x(n), [_c(x) for x in _x(n)])
 _cau = 2 / 6000 * sum(_c(2 * (k + .5) / 1000 + d) * w for k in range(1000) for d, w in ((-.001, 1), (0, 4), (.001, 1)))  # tích phân bằng công thức Simpson, khác với hình thang
 SO += [('tích phân', _cau, 3.2413), ('2 hình thang', _I(2), 3.4142), ('4 hình thang', _I(4), 3.2833), ('quên chia 2', _I(4) + .25 * (_c(0) + _c(2)), 4.2833)] + [('f tại mốc', _c(x), v) for x, v in zip(_x(4), (1, 1.0607, 1.4142, 2.0917, 3))]
+_t, _d = xa_nhat(3.476, .003, 2)
+SO += [('a đã làm tròn', _t, 3.48), ('sai số sau khi làm tròn', _d, .007), ('tương đối, %', _len(100 * _d / _t), .2012), ('bu lông, %', 100 * .007 / .028, 25)]
