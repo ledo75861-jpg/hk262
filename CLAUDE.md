@@ -307,6 +307,8 @@ Một lượt:
 - Trong `the` và `ket`, con số viết bằng `HK.soCau(q, bước, số)` để giống đáp số.
 - Câu thuộc một dạng (`dang.js`) cũng cần khai báo, kể cả khi đó là câu cuối bài giảng như c4-b4.
 - Khai báo trỏ vào `nham` theo thứ tự. Thêm, bớt, đổi chỗ bước hay `nham` của một câu thì chạy `node kiem/xem-trac-nghiem.mjs <mã câu>` rồi đọc lại: tên lỗi và lời giải thích ở mỗi dòng cần nói về cùng một lỗi. `cuoi` không kết thúc bằng bước đang hỏi thì ghi rõ `b`.
+- MT1009 khai báo câu lấy từ ngân hàng bằng `HK.mt.them` trong `noidung/mt1009/khuon.js`: mỗi lỗi ở bước cuối ghi mã lỗi trong `ten-loi.js`, phần `HK.tn` tự sinh ra. `trac-nghiem.js` của môn này chỉ khai báo câu cuối bài giảng.
+- Một đề có hai đáp số đều đủ đáp án nhiễu thì tách thành hai câu, câu sau thêm chữ `a`, `b` vào mã (`mt-c1-d1-2a`), xếp thứ tự bộ số khác câu gốc.
 - Ngân hàng đề của các môn khác soạn theo đúng quy tắc này: câu tính ghi từ 4 lỗi có tên trở lên kèm con số ra do lỗi đó, câu hiểu có 4 phương án.
 
 **Câu cuối bài giảng** thì vẫn giải từng bước, vì lúc đó người học vừa xem bài mẫu. Mỗi bước một ô nhập, sai thì nói vì sao sai rồi cho sửa. Nút "Mình chưa biết làm" bấm lần đầu hiện công thức dạng chữ, bấm lần nữa mới hiện phép thế số.

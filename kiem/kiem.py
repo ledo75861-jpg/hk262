@@ -711,7 +711,9 @@ for q in D['cau']:
 ch = [q for q in D['cau'] if q['loai'] == 'chon']; dai = [q['id'] for q in ch if max(q['pa'], key=lambda a: len(a['t']))['d']]
 if len(dai) > len(ch) / 2: loi.append(('phương án đúng dài nhất ở', dai))
 # câu cuối bài không trùng bộ số với câu khác cùng dạng
-bo = {q['id']: [json.dumps(x['b'], sort_keys=True) for x in q['bo']] for q in D['cau'] if q['loai'] == 'buoc'}; tat = [x for v in bo.values() for x in v]; dem += len(tat); loi += [('trùng bộ số', x) for x in set(tat) if tat.count(x) > 1]
+bo = {q['id']: [json.dumps(x['b'], sort_keys=True) for x in q['bo']] for q in D['cau'] if q['loai'] == 'buoc'}; 
+# câu có chữ a, b ở cuối mã (mt-c1-d1-2a) hỏi một đáp số khác của cùng một đề, nên được dùng chung bộ số với câu gốc
+tat = [x for k, v in bo.items() for x in v if not (re.search(r'-d\d+-\d+[a-z]$', k) and x in {y for k2, v2 in bo.items() if k2 != k and k2.startswith(k[:-1]) for y in v2})]; dem += len(tat); loi += [('trùng bộ số', x) for x in set(tat) if tat.count(x) > 1]
 # câu có ô đáp số cuối: hai bộ số bất kỳ của một bài lệch nhau trên 5% ở ít nhất một đáp số cuối, để nhập lại đáp số lần trước không được báo đúng.
 # Hai câu cùng đề, chỉ khác số thì tính là một bài (chung), nên so cả bộ số của câu này với câu kia
 bat = {q['id']: q for q in D['cau'] if q.get('cuoi')}; khuon = lambda q: {re.sub(r'\d+(\.\d+)?', '#', x['de']) for x in q['bo']}
