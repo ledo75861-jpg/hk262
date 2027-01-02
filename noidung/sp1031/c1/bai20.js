@@ -18,12 +18,12 @@ HK.bai['sp1031-c1-b20'] = { mon: 'sp1031', ten: 'Hai thái độ sai lầm với
   'Cả ba đều đã học triết học. Dùng triết học thế nào thì mới giúp được công việc?', { hinh: ba },
   '**Xem thường triết học** là cho rằng triết học quá chung nên không giúp gì cho công việc. Người nghĩ như vậy dễ mò mẫm, tùy tiện và mất phương hướng.',
   '**Tuyệt đối hóa triết học** là cho rằng chỉ cần nắm được triết học thì giải quyết được mọi vấn đề. Người nghĩ như vậy sa vào chủ nghĩa giáo điều, tức là áp dụng máy móc nguyên lý chung mà không xét tình hình cụ thể.',
-  'Triết học có **giá trị định hướng**: kết luận chung của triết học là cơ sở để tìm ra lời giải cho từng việc, chưa phải là lời giải đó. Muốn thành công thì cần kết hợp tri thức chung với tri thức thực tiễn.', { moc: 1 },
+  'Triết học có **giá trị định hướng**: kết luận chung của triết học là cơ sở để tìm ra lời giải cho từng việc, chưa phải là lời giải đó. Muốn thành công thì cần kết hợp tri thức chung với tri thức thực tiễn.', 'Khoa học cũng vậy: dù khoa học tiến nhanh tới đâu, nhà nghiên cứu vẫn cần thế giới quan và phương pháp luận. Khoa học có vấn đề mới thì triết học cũng cần phát triển theo.', { moc: 1 },
   { h: 'Bài mẫu' }, 'Những năm đầu đổi mới ở Việt Nam, nhiều chính sách cụ thể gặp vướng mắc vì những quan điểm lớn còn chưa rõ ràng, nhất quán. Một người nói: “Cứ sửa từng chính sách, bàn quan điểm lớn làm gì cho mất thời gian.” Người này mắc sai lầm nào?',
   { mau: [['Vướng mắc bắt nguồn từ đâu?', 'Từ những quan điểm lớn chưa rõ ràng, nhất quán', 'Các quan điểm lớn là cơ sở để giải quyết từng vấn đề cụ thể.'], ['Người này nghĩ gì về quan điểm lớn?', 'Cho là mất thời gian', 'Người này muốn sửa từng chính sách mà không có cơ sở chung.'], ['Kết luận', 'Xem thường triết học', 'Công cuộc đổi mới thực tế được mở đường bằng đổi mới tư duy lý luận.']] },
   { h: 'Chỗ dễ nhầm' }, 'Triết học nói rằng mọi vật liên hệ với nhau. Vậy triết học có cho biết mạch điện hỏng ở đâu không?',
   { doi: [{ khung: [0, 0, 340, 164], hinh: nham(0), t: 'Không. Triết học chỉ cho biết nên xét mối liên hệ giữa các phần của mạch. Muốn biết chỗ hỏng thì cần kiến thức về mạch điện và số đo.' }, { khung: [0, 0, 340, 164], hinh: nham(1), t: 'Coi nguyên lý triết học là “đơn thuốc vạn năng”, có sẵn lời giải cho từng việc.' }] },
-  sp.nguon('tr. 101, 102, 106 tới 110, 113'),
+  sp.nguon('tr. 101, 102, 106 tới 111, 113'),
   { h: 'Luyện tập' }, { cau: 'sp-c1-b20' }
 ] };
 HK.so.push({ mon: 'sp1031', chuong: 'c1', ct: '**Hai thái cực sai lầm với triết học**', khi: ['Xem thường triết học: mò mẫm, tùy tiện, mất phương hướng.', 'Tuyệt đối hóa triết học: giáo điều, áp dụng máy móc nguyên lý chung.', 'Cần kết hợp tri thức chung với tri thức thực tiễn.'] });

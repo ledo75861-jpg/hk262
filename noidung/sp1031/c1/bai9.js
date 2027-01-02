@@ -14,7 +14,7 @@ const ba = { so: '9.1', chuThich: 'Ba cách giải thích sự biến đổi c�
   canh: [
     { ten: 'Thời cổ đại', chu: 'Người xưa nhìn hạt thành cây, cây ra trái, và thấy vật nào cũng biến đổi. Nhưng chưa có khoa học để chứng minh điều đó.', buoc: [[800, { m: 1 }], [800, { n: 1 }]] },
     { ten: 'Triết học cổ điển Đức', chu: 'Theo Hegel, chính {n:ý niệm} tự vận động. Cây xoài lớn lên chỉ là phản ánh lại sự vận động của ý niệm.', buoc: [[500, { n: 0, m: 0 }], [800, { y: 1 }], [900, { d: 1, a: 1 }]] },
-    { ten: 'Triết học Mác', chu: 'Chính {c:cây xoài} vận động và biến đổi. Tư duy của con người phản ánh sự vận động đó.', buoc: [[600, { d: 0, a: 0, y: 0 }], [700, { m: 1 }], [1000, { y: 1, u: 1 }]] }] };
+    { ten: 'Triết học Mác', chu: 'Chính {c:cây xoài} vận động và biến đổi. Nguồn gốc của sự biến đổi là đấu tranh giữa các mặt đối lập bên trong cây. Tư duy của con người phản ánh sự vận động đó.', buoc: [[600, { d: 0, a: 0, y: 0 }], [700, { m: 1 }], [1000, { y: 1, u: 1 }]] }] };
 const nham = sai => b => {
   sp.bong(b, sai ? 170 : 78, 70, 46, 1, 0); if (sai) sp.cay(b, 170, 104, .48, 1, 1); else { hat(b, 78, 82, 1.1, 1); sp.bong(b, 256, 70, 46, 1, 0); sp.cay(b, 256, 104, .48, 1, 1); b.ten(152, 70, 184, 70, 'ink', 4, 16); }
   b.chu(170, 156, sai ? 'ý niệm đứng yên' : 'ý niệm vận động', { ...giua, c: sai ? 'p' : 'n' });
