@@ -22,7 +22,7 @@ HK.mon = [
     { id: 'c4', ten: 'Mạch ba pha' },
     { id: 'c5', ten: 'Máy biến áp một pha' },
     { id: 'c6', ten: 'Động cơ không đồng bộ ba pha' },
-    { id: 'c7', ten: 'Máy phát đồng bộ ba pha' },
+    { id: 'c7', ten: 'Máy phát đồng bộ ba pha', bai: ['ee2011-c7-b1', 'ee2011-c7-b2'] },
     { id: 'c8', ten: 'Máy phát và động cơ một chiều' },
     { id: 'c9', ten: 'Diode, chỉnh lưu, ổn áp zener', bai: ['ee2011-c9-b1', 'ee2011-c9-b2'] },
     { id: 'c10', ten: 'Transistor' },
