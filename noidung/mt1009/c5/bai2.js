@@ -1,49 +1,46 @@
 (() => {
-const { he, duong, cham } = HK.dt, f = HK.f;
-/* tường rộng 4 m, chiều cao đo cách nhau 1 m: 2.4; 3.5; 4.0; 3.5; 2.4. Mái vẽ bằng đường 4e^(−x²/8), đi qua đúng các số đo đã làm tròn */
-const mai = x => 4 * Math.exp(-((x - 2) ** 2) / 8), DO = [2.4, 3.5, 4, 3.5, 2.4];
-const mien = g => `${duong(g, mai, 0, 4)}L${g.X(4)} ${g.oy}L${g.X(0)} ${g.oy}Z`, vien = (b, g) => b.duong(`M${g.X(0)} ${g.oy}V${f(g.Y(mai(0)))}M${g.X(4)} ${g.oy}V${f(g.Y(mai(4)))}`, { c: 'ink', w: 2 }), vom = (b, g) => b.duong(duong(g, mai, 0, 4), { c: 'v', w: 3 });
-const dat = (b, g, u = 90, v = 510) => b.duong(`M${u} ${g.oy}H${v}`, { c: 'ink', w: 2 });
-/* hình 1.1: thước đo đi từ trái sang phải, tới vị trí nào thì để lại vạch đo ở đó */
-const A = he(0, 4, 140, 460, 334, 80), doTuong = { so: '1.1', chuThich: 'Đo chiều cao của bức tường ở năm vị trí.', khung: [0, 0, 600, 346], p0: { x: 0 }, ve(b, p) {
-  b.duong(mien(A), { f: 'vat2' }); vien(b, A); for (let k = 0; k < 5; k++) if (p.x >= k - .001) b.duong(`M${A.X(k)} 334V${f(A.Y(mai(k)))}`, { c: 'm', w: 3 }); vom(b, A); dat(b, A);
-  const x = A.X(p.x), y = A.Y(mai(p.x)); b.ten(x, (y + 334) / 2, x, y, 'm', 4, 15).ten(x, (y + 334) / 2, x, 334, 'm', 4, 15); },
-  canh: [{ ten: 'Đo từ mép trái sang mép phải', chu: 'Ta đo chiều cao của tường ở năm vị trí cách đều nhau, kể cả hai mép.', buoc: [[3600, { x: 4 }]] }] };
-/* hình 1.2: nối các đầu thước, khe hở, rồi đo dày gấp đôi */
-const B = he(0, 4, 140, 460, 344, 78), cao = (k, c) => { const x = k / 2; if (k % 2 === 0) return mai(x); const d = (mai(x - .5) + mai(x + .5)) / 2; return d + (mai(x) - d) * c; };
-const thay = { so: '1.2', chuThich: 'Thay bức tường bằng các hình thang.', khung: [0, -4, 600, 364], p0: { d: 0, to: 0, h: 0, c: 0 }, ve(b, p) {
-  const d = Array.from({ length: 9 }, (_, k) => [B.X(k / 2), B.Y(cao(k, p.c))]), P = d.map(([x, y]) => `${f(x)} ${f(y)}`), day = `L${B.X(4)} ${B.oy}L${B.X(0)} ${B.oy}Z`;
-  b.duong(mien(B), { f: 'vat2' }); if (p.h > .01) b.duong(`${duong(B, mai, 0, 4)}L${P.slice().reverse().join('L')}Z`, { f: 'e', o: p.h }); if (p.to > .01) b.duong(`M${P.join('L')}${day}`, { f: 'vt', o: p.to });
-  d.forEach(([x, y], k) => b.duong(`M${x} ${B.oy}V${f(y)}`, { c: 'm', w: 3, o: k % 2 ? p.c : 1 })); vom(b, B);
-  const m = p.d * 8, i = Math.floor(m); if (m > 0) { let s = `M${P.slice(0, i + 1).join('L')}`; if (i < 8) s += `L${f(d[i][0] + (d[i + 1][0] - d[i][0]) * (m - i))} ${f(d[i][1] + (d[i + 1][1] - d[i][1]) * (m - i))}`; b.duong(s, { c: 'ink', w: 2.5 }); } dat(b, B);
-  for (let k = 0; k < 5; k++) b.chu(B.X(k) + [-10, -10, 0, 10, 10][k], B.Y(mai(k)) - 10, `${DO[k].toFixed(1)} m`, { a: ['phai', 'phai', 'giua', 0, 0][k], c: 'm' }); if (p.h > .01) b.chi(470, 34, B.X(2.45), B.Y(3.84), 'Khe hở', { dx: 6, dy: 4, o: p.h }); },
-  canh: [{ ten: 'Nối đỉnh các vạch đo bằng đoạn thẳng', chu: 'Thay mái cong bằng bốn đoạn thẳng thì bức tường được chia thành bốn hình thang. Ta tính được diện tích từng hình thang rồi cộng lại.', buoc: [[1800, { d: 1 }], [700, { to: 1 }]] },
-    { ten: 'Phần diện tích bị thiếu', chu: 'Giữa mái cong và các đoạn thẳng còn khe hở, nên tổng diện tích bốn hình thang nhỏ hơn diện tích tường một chút.', buoc: [[800, { h: 1 }]] },
-    { ten: 'Đo thêm ở giữa', chu: 'Đo thêm một lần ở giữa mỗi đoạn thì khe hở mỏng đi nhiều, nên kết quả gần diện tích thật hơn.', buoc: [[1900, { c: 1 }]] }] };
-/* hình 1.3: tách rời bốn hình thang */
-const tach = { so: '1.3', chuThich: 'Bốn hình thang được tách rời.', khung: [0, 0, 600, 372], p0: { t: 0 }, ve(b, p) {
-  const g = he(0, 4, 152, 448, 330, 74); dat(b, g, 30, 570);
-  for (let k = 0; k < 4; k++) { const dx = (k - 1.5) * 42 * p.t, u = g.X(k) + dx, v = g.X(k + 1) + dx, yu = g.Y(DO[k]), yv = g.Y(DO[k + 1]); b.duong(`M${u} 330V${yu}L${v} ${yv}V330Z`, { f: 'vt', c: 'ink', w: 2 }).duong(`M${u} 330V${yu}M${v} 330V${yv}`, { c: 'm', w: 5 }).chu((u + v) / 2, 358, '*h*', { a: 'giua' }); }
-  for (let k = 0; k < 5; k++) b.chu(g.X(k) + (k - 2) * 42 * p.t + [-14, -8, 0, 8, 14][k], g.Y(DO[k]) - 12, `*y*_{${k}}`, { a: 'giua', c: 'm' }); },
-  canh: [{ ten: 'Tách rời bốn hình thang', chu: 'Mỗi chiều cao ở giữa là cạnh chung của hai hình thang, nên được tính hai lần. Chiều cao ở hai mép chỉ được tính một lần.', buoc: [[1900, { t: 1 }]] }] };
-/* chỗ dễ nhầm: mỗi y_k · h là một dải rộng h có vạch đo ở chính giữa */
-const Q = he(0, 4, 50, 290, 232, 54), dai = sai => b => { for (let k = 0; k < 5; k++) { const u = !sai && k === 0 ? 0 : k - .5, v = !sai && k === 4 ? 4 : k + .5; b.duong(`M${Q.X(u)} 232V${Q.Y(DO[k])}H${Q.X(v)}V232Z`, { f: 'vt', c: 'ink', w: 1.6 }); }
-  if (sai) [[-.5, 0], [4, 4.5]].forEach(([u, v]) => b.duong(`M${Q.X(u)} 232V${Q.Y(2.4)}H${Q.X(v)}V232Z`, { f: 'sait', c: 'sai', w: 2 })); vom(b, Q); dat(b, Q, 10, 330); for (let k = 0; k < 5; k++) b.duong(`M${Q.X(k)} 232V${Q.Y(DO[k])}`, { c: 'm', w: 2.5 }).chu(Q.X(k), 258, `*y*_{${k}}`, { a: 'giua', c: 'm' }); };
-HK.bai['mt1009-c5-b2'] = { mon: 'mt1009', ten: 'Tính diện tích bằng các hình thang', phut: 6, moi: ['bước chia', 'công thức hình thang mở rộng'], khoi: [
-  'Muốn mua đủ sơn cho một bức tường dưới mái vòm thì phải biết diện tích tường. Mái cong nên không có sẵn công thức tính diện tích, nhưng ta đo được chiều cao của tường.', { hinh: doTuong },
-  'Tường rộng 4 m. Cứ cách 1 m đo một lần, chiều cao từ trái sang phải là 2.4 m, 3.5 m, 4.0 m, 3.5 m và 2.4 m. Từ năm số đo này, làm sao tính được diện tích tường?',
-  { h: 'Thay mái cong bằng các đoạn thẳng' }, { hinh: thay },
-  { h: 'Cộng diện tích các hình thang' },
-  'Gọi {m:*y*_{0}}, {m:*y*_{1}}, …, {m:*y*_{4}} là các chiều cao từ trái sang phải. Khoảng cách *h* giữa hai lần đo liền nhau gọi là **bước chia**. Hình thang đầu tiên có hai cạnh song song là {m:*y*_{0}} và {m:*y*_{1}}, cách nhau một khoảng *h*, nên diện tích bằng *h* · [[*y*_{0} + *y*_{1}|2]].', { hinh: tach },
-  'Trong diện tích mỗi hình thang, chiều cao được chia cho 2. Vì vậy chiều cao ở giữa cộng lại đủ cả giá trị, còn chiều cao ở hai mép chỉ góp một nửa.',
-  'Chia bề rộng thành *n* đoạn bằng nhau thì tổng diện tích *n* hình thang, ký hiệu *I*_{n}, tính theo **công thức hình thang mở rộng**:',
-  { ct: '*I*_{n} = *h* · ([[{m:*y*_{0}}|2]] + {m:*y*_{1}} + {m:*y*_{2}} + … + {m:*y*_{n−1}} + [[{m:*y*_{n}}|2]])', khi: ['*h*: khoảng cách từ lần đo đầu tới lần đo cuối, chia cho *n*. Có *n* đoạn thì có *n* + 1 lần đo, vì phải đo ở cả hai đầu.', 'Dùng khi các lần đo cách đều nhau và đường cong không bị đứt.', 'Diện tích dưới đồ thị của hàm số *f* không âm chính là tích phân của *f*. Vì vậy công thức này cũng dùng để tính gần đúng tích phân, với *y*_{k} là giá trị của *f* tại điểm chia thứ *k*.'] }, { moc: 1 },
-  { h: 'Bài mẫu' }, 'Tính gần đúng diện tích bức tường từ năm số đo ở trên.',
-  { mau: [['Tính bước chia', '*h* = [[4|4]] = 1 m', 'Năm lần đo chia bề rộng 4 m thành bốn đoạn.'],
-    ['Cộng các chiều cao ở giữa', '3.5 + 4.0 + 3.5 = 11 m', 'Ba chiều cao này không chia 2, nên cộng riêng trước.'],
-    ['Tính tổng diện tích bốn hình thang', '*I*_{4} = 1 · ([[2.4|2]] + 11 + [[2.4|2]]) = 13.4 m²', 'Hai mép chia 2, rồi nhân tất cả với bước chia.']] },
-  { h: 'Chỗ dễ nhầm' }, 'Có thể xem mỗi số hạng *y*_{k} · *h* là diện tích của một dải chữ nhật rộng *h*, cao *y*_{k}, có vạch đo ở chính giữa.', { doi: [{ khung: [0, 0, 340, 268], hinh: dai(0), t: 'Ở hai mép chỉ lấy nửa dải, nên các dải phủ vừa hết bề rộng tường.' }, { khung: [0, 0, 340, 268], hinh: dai(1), t: 'Quên chia 2 ở *y*_{0} và *y*_{4} thì mỗi bên thừa nửa dải nằm ngoài tường. Kết quả là 15.8 m².' }] },
+const { he, duong, truc, moc } = HK.dt, f = HK.f;
+/* đồ thị √(1 + x³) trên [0, 2], dùng cho cả bài */
+const ham = x => Math.sqrt(1 + x ** 3), DUNG = 3.2413, Y = [0, .5, 1, 1.5, 2].map(ham), G = he(0, 2, 50, 372, 322, 98);
+const tp = (a, b) => `<span style="font-size:1.45em;line-height:0;vertical-align:-.12em">∫</span><span class="mu"><sup>${b}</sup><sub>${a}</sub></span> `, CAN = '#{1 + *x*³}';
+const duoi = (b, g, t) => b.duong(`${duong(g, ham, 0, 2)}L${g.X(2)} ${g.oy}L${g.X(0)} ${g.oy}Z`, { f: t }), vom = (b, g) => b.duong(duong(g, ham, 0, 2), { c: 'v', w: 3 });
+const khung = (b, g) => { truc(b, g, g.X(0) - 34, g.X(2) + 36); [0, 1, 2].forEach(x => moc(b, g, x, String(x))); };
+const dt = { so: '1.1', chuThich: 'Tích phân là diện tích dưới đồ thị.', khung: [0, 0, 600, 364], p0: {}, ve(b) { duoi(b, G, 'vat2'); b.duong(`M${G.X(0)} ${G.oy}V${G.Y(1)}M${G.X(2)} ${G.oy}V${G.Y(3)}`, { c: 'ink', w: 2 }); vom(b, G); khung(b, G); b.chu(G.X(1.5) - 12, G.Y(2.3), '*f*(*x*)', { a: 'phai', c: 'v' }).chi(440, 190, G.X(1.55), 232, 'Tích phân'); } };
+/* hình 1.2: nối 2 đoạn thẳng, tô khe hở, rồi chia thành 4 đoạn. c: 0 là hai hình thang, 1 là bốn hình thang */
+const gap = c => [0, 1, 2, 3, 4].map(k => { if (k % 2 === 0) return Y[k]; const d = (Y[k - 1] + Y[k + 1]) / 2; return d + (Y[k] - d) * c; });
+const thay = { so: '1.2', chuThich: 'Thay đồ thị bằng hai rồi bốn đoạn thẳng.', khung: [0, 0, 600, 364], p0: { d: 0, to: 0, h: 0, c: 0 }, ve(b, p) {
+  const D = gap(p.c).map((y, k) => [G.X(k / 2), G.Y(y)]), P = D.map(([x, y]) => `${f(x)} ${f(y)}`), day = `L${G.X(2)} ${G.oy}L${G.X(0)} ${G.oy}Z`; duoi(b, G, 'vat2');
+  if (p.to > .01) b.duong(`M${P.join('L')}${day}`, { f: 'vt', o: p.to }); if (p.h > .01) b.duong(`${duong(G, ham, 0, 2)}L${P.slice().reverse().join('L')}Z`, { f: 'e', o: p.h });
+  D.forEach(([x, y], k) => b.duong(`M${x} ${G.oy}V${f(y)}`, { c: 'm', w: 3, o: k % 2 ? p.c : Math.max(p.d, .0) })); vom(b, G);
+  const m = p.d * 4, i = Math.floor(m); if (m > 0) { let s = `M${P.slice(0, i + 1).join('L')}`; if (i < 4) s += `L${f(D[i][0] + (D[i + 1][0] - D[i][0]) * (m - i))} ${f(D[i][1] + (D[i + 1][1] - D[i][1]) * (m - i))}`; b.duong(s, { c: 'ink', w: 2.5 }); } khung(b, G);
+  b.chi(150, 130, G.X(.58), G.Y(1.19) + 4, 'Khe hở', { a: 'giua', dx: 0, dy: -10, o: p.h * (1 - p.c) });
+  [['Hai hình thang', '3.4142', p.h], ['Bốn hình thang', '3.2833', p.c], ['Tích phân', '3.2413', p.h]].forEach(([t, v, o], k) => b.chu(418, 110 + k * 62, t, { o }).chu(418, 136 + k * 62, v, { c: k < 2 ? 'ink' : 'v', dam: 1, o })); },
+  canh: [{ ten: 'Hai hình thang', chu: 'Chia đoạn [0, 2] thành hai đoạn bằng nhau, rồi nối ba điểm của đồ thị tại *x* = 0; 1; 2 bằng hai đoạn thẳng. Phần nằm dưới mỗi đoạn thẳng là một hình thang, nên tính được diện tích.', buoc: [[1700, { d: 1 }], [700, { to: 1 }]] },
+    { ten: 'Phần thừa', chu: 'Hai đoạn thẳng nằm phía trên đồ thị, nên tổng diện tích hai hình thang lớn hơn tích phân. Phần thừa là khe hở giữa đoạn thẳng và đồ thị.', buoc: [[900, { h: 1 }]] },
+    { ten: 'Bốn hình thang', chu: 'Chia đôi mỗi đoạn trên trục *x* thì khe hở mỏng đi nhiều, nên tổng diện tích bốn hình thang gần với tích phân hơn.', buoc: [[2000, { c: 1 }]] }] };
+/* hình 1.3: tách rời bốn hình thang, hình nào cũng ghi tên cả hai cạnh */
+const tach = { so: '1.3', chuThich: 'Bốn hình thang và các cạnh của từng hình.', khung: [0, 0, 600, 360], p0: { t: 0 }, ve(b, p) {
+  const g = he(0, 2, 110, 450, 322, 92); b.duong('M10 322H590', { c: 'ink', w: 2 });
+  for (let k = 0; k < 4; k++) { const dx = (k - 1.5) * 66 * p.t + 14, u = g.X(k / 2) + dx, v = g.X(k / 2 + .5) + dx, yu = g.Y(Y[k]), yv = g.Y(Y[k + 1]); b.duong(`M${u} 322V${f(yu)}L${v} ${f(yv)}V322Z`, { f: 'vt', c: 'ink', w: 2 }).duong(`M${u} 322V${f(yu)}M${v} 322V${f(yv)}`, { c: 'm', w: 4 }).chu((u + v) / 2, 350, '*h*', { a: 'giua' });
+    b.chu(u - (k ? 16 : 2), yu - 11, `*y*_{${k}}`, { a: 'giua', c: 'm', o: k ? p.t : 1 }).chu(v - (k < 3 ? 16 - 14 * p.t : 0), yv - 11, `*y*_{${k + 1}}`, { a: 'giua', c: 'm' }); } },
+  canh: [{ ten: 'Tách rời bốn hình thang', chu: 'Hai hình thang đứng cạnh nhau có chung một cạnh, nên *y*_{1}, *y*_{2}, *y*_{3} đều xuất hiện hai lần. Còn *y*_{0} và *y*_{4} chỉ xuất hiện một lần.', buoc: [[1900, { t: 1 }]] }] };
+/* chỗ dễ nhầm: cùng bốn hình thang, bên nhầm thừa hai dải rộng h/2 nằm ngoài đoạn */
+const Q = he(0, 2, 62, 262, 218, 60), nham = sai => b => { const P = Y.map((y, k) => `${f(Q.X(k / 2))} ${f(Q.Y(y))}`); b.duong(`M${P.join('L')}L${Q.X(2)} 218L${Q.X(0)} 218Z`, { f: 'vt', c: 'ink', w: 2 });
+  if (sai) [[-.25, 0, 1], [2, 2.25, 3]].forEach(([u, v, y]) => b.hcn(Q.X(u), Q.Y(y), Q.X(v) - Q.X(u), 218 - Q.Y(y), { f: 'sait', c: 'sai', w: 2 }).chu((Q.X(u) + Q.X(v)) / 2, Q.Y(y) - 10, '*h*/2', { a: 'giua', c: 'sai' })); Y.forEach((y, k) => b.duong(`M${Q.X(k / 2)} 218V${f(Q.Y(y))}`, { c: 'm', w: 2.5 }).chu(Q.X(k / 2), 244, `*y*_{${k}}`, { a: 'giua', c: 'm' })); b.duong('M14 218H322', { c: 'ink', w: 2 }); };
+HK.bai['mt1009-c5-b2'] = { mon: 'mt1009', ten: 'Tính gần đúng tích phân bằng hình thang', phut: 6, moi: ['bước chia', 'mốc', 'công thức hình thang mở rộng'], khoi: [
+  `Tích phân ${tp('0', '2')}${CAN} d*x* không tính được bằng nguyên hàm, vì nguyên hàm của {v:*f*(*x*)} = ${CAN} không viết được bằng các hàm đã học. Nhưng tích phân này là diện tích dưới đồ thị của *f*, nên ta vẫn ước lượng được.`, { hinh: dt },
+  { h: 'Thay đồ thị bằng các đoạn thẳng' }, 'Ta thay đồ thị cong bằng các đoạn thẳng để được những hình tính được diện tích. Để so sánh, máy tính chia đoạn [0, 2] thành hàng nghìn đoạn nhỏ và cho tích phân xấp xỉ 3.2413.', { hinh: thay },
+  { h: 'Cộng diện tích bốn hình thang' }, 'Các giá trị *x* dùng để chia đoạn gọi là **mốc**. Gọi {m:*y*_{0}}, {m:*y*_{1}}, …, {m:*y*_{4}} là giá trị của *f* tại năm mốc 0; 0.5; 1; 1.5; 2. Khoảng cách *h* = 0.5 giữa hai mốc liền nhau gọi là **bước chia**.', { hinh: tach },
+  'Diện tích hình thang bằng nửa tổng hai cạnh song song nhân với khoảng cách *h* giữa hai cạnh đó. Cộng diện tích bốn hình thang rồi gom các số hạng giống nhau:',
+  { ct: '*I*_{4} = *h* · [[{m:*y*_{0}} + {m:*y*_{1}}|2]] + *h* · [[{m:*y*_{1}} + {m:*y*_{2}}|2]] + *h* · [[{m:*y*_{2}} + {m:*y*_{3}}|2]] + *h* · [[{m:*y*_{3}} + {m:*y*_{4}}|2]], *I*_{4} = *h* · ([[{m:*y*_{0}}|2]] + {m:*y*_{1}} + {m:*y*_{2}} + {m:*y*_{3}} + [[{m:*y*_{4}}|2]])', khi: ['*I*_{4}: tổng diện tích bốn hình thang. Hai lần một nửa *y*_{1} gom lại thành một *y*_{1}, tương tự với *y*_{2} và *y*_{3}.'] }, { moc: 1 },
+  { h: 'Bài mẫu' }, `Tính gần đúng ${tp('0', '2')}${CAN} d*x* bằng bốn hình thang.`,
+  { mau: [['Tính bước chia', '*h* = [[2 − 0|4]] = 0.5', 'Lấy độ dài đoạn [0, 2] chia cho số đoạn.'],
+    ['Tính giá trị của *f* tại các mốc', '*y*_{0} = #{1 + 0³} = 1, *y*_{1} = #{1 + 0.5³} ≈ 1.0607, *y*_{2} = #{1 + 1³} ≈ 1.4142, *y*_{3} = #{1 + 1.5³} ≈ 2.0917, *y*_{4} = #{1 + 2³} = 3', 'Lưu đủ số lẻ trong máy tính, chỉ làm tròn ở đáp số.'],
+    ['Cộng lại', '*I*_{4} = 0.5 · ([[1|2]] + 1.0607 + 1.4142 + 2.0917 + [[3|2]]) ≈ 3.2833', 'Giá trị ở mốc đầu và mốc cuối chia 2, giá trị ở ba mốc giữa giữ nguyên.']] },
+  { h: 'Khi chia thành *n* đoạn' }, 'Chia đoạn [*a*, *b*] thành *n* đoạn bằng nhau thì ta vẫn cộng và gom như trên. Kết quả gọi là **công thức hình thang mở rộng**:',
+  { ct: `${tp('*a*', '*b*')}*f*(*x*) d*x* ≈ *I*_{n} = *h* · ([[{m:*y*_{0}}|2]] + {m:*y*_{1}} + {m:*y*_{2}} + … + {m:*y*_{n−1}} + [[{m:*y*_{n}}|2]])`, khi: ['*h* = [[*b* − *a*|*n*]]: bước chia. Có *n* + 1 mốc: *a*; *a* + *h*; *a* + 2*h*; …; *b*.', '*y*_{k}: giá trị của *f* tại mốc thứ *k*, tính từ 0. Đề chỉ cho số đo mà không cho hàm số thì lấy số đo làm *y*_{k}.', 'Dùng khi *f* liên tục trên [*a*, *b*] và các mốc cách đều nhau.'] },
+  { h: 'Chỗ dễ nhầm' }, { doi: [{ khung: [0, 0, 336, 254], hinh: nham(0), t: 'Chia 2 ở *y*_{0} và *y*_{4} thì tổng bằng đúng diện tích bốn hình thang, là 3.2833.' }, { khung: [0, 0, 336, 254], hinh: nham(1), t: 'Quên chia 2 thì thừa hai dải rộng [[*h*|2]], cao *y*_{0} và *y*_{4}, nằm ngoài đoạn [0, 2]. Kết quả thành 4.2833.' }] },
   { h: 'Luyện tập' }, { cau: 'mt-c5-b2' }
 ] };
-HK.so.push({ mon: 'mt1009', chuong: 'c5', ct: '*I*_{n} = *h* · ([[*y*_{0}|2]] + *y*_{1} + … + *y*_{n−1} + [[*y*_{n}|2]])', khi: ['Công thức hình thang mở rộng, tính gần đúng diện tích dưới đồ thị hoặc tích phân. *h*: bước chia, *n*: số đoạn.', '*y*_{k}: số đo hoặc giá trị của *f* tại điểm chia thứ *k*, tính từ 0.', 'Dùng khi các điểm chia cách đều nhau và *f* liên tục.'] });
+HK.so.push({ mon: 'mt1009', chuong: 'c5', ct: '*I*_{n} = *h* · ([[*y*_{0}|2]] + *y*_{1} + … + *y*_{n−1} + [[*y*_{n}|2]])', khi: ['Công thức hình thang mở rộng, tính gần đúng tích phân của *f* từ *a* tới *b*. *h* = (*b* − *a*)/*n*: bước chia, *n*: số đoạn.', '*y*_{k}: giá trị của *f* hoặc số đo tại mốc thứ *k*, tính từ 0.', 'Dùng khi *f* liên tục và các mốc cách đều nhau.'] });
 })();

@@ -52,6 +52,8 @@ def khe(M, h, n=2000):
 _f = lambda x: x * x * (x + 1) - 4; _r = nghiem(_f, 1, 2); _x = [chia_doi(_r, 1, 2, n) for n in range(4)]; _len = lambda v: math.ceil(v * 1e4 - 1e-6) / 1e4  # làm tròn lên
 SO = [('f(1)', _f(1), -2), ('f(2)', _f(2), 8), ('x0', _x[0], 1.5), ('x1', _x[1], 1.25), ('x2', _x[2], 1.375), ('x3', _x[3], 1.3125), ('nghiệm vẽ trong hình', _r, 1.314596), ('dấu ở x0', _f(1.5) > 0, True), ('dấu ở x1', _f(1.25) < 0, True), ('dấu ở x2', _f(1.375) > 0, True),
       ('sai số x3', abs(_x[3] - _x[2]), .0625), ('số lần chia', giai('mt-c2-b2', {'a': 1, 'b': 2, 'e': .001, 'k': 3})[2], 9), ('sai số sau 9 lần', giai('mt-c2-b2', {'a': 1, 'b': 2, 'e': .001, 'k': 9})[0], 1 / 1024)]
-_y = [2.4, 3.5, 4, 3.5, 2.4]; _g = lambda x: 1 / x; _t = lambda n: da_giac([1 + 2 * k / n for k in range(n + 1)], [_g(1 + 2 * k / n) for k in range(n + 1)])
-SO += [('tường', da_giac(range(5), _y), 13.4), ('quên chia 2', sum(_y), 15.8), ('M2', cong_nhat(_g, 1, 3), 2), ('cong ở 3', cong_nhat(_g, 2.9999, 3), .0741), ('sai số n = 4', _len(4 * khe(2, .5)), .0834), ('sai số khi lấy x = 3', 4 * khe(2 / 27, .5), .0031), ('khe 2 đoạn', _t(2) - math.log(3), .068), ('khe 4 đoạn', _t(4) - math.log(3), .018)]
-SO += [('mái vẽ trong hình', round(4 * math.exp(-(x - 2) ** 2 / 8), 1), v) for x, v in enumerate(_y)]
+_g = lambda x: 1 / x; _t = lambda n: da_giac([1 + 2 * k / n for k in range(n + 1)], [_g(1 + 2 * k / n) for k in range(n + 1)])
+SO += [('M2', cong_nhat(_g, 1, 3), 2), ('cong ở 3', cong_nhat(_g, 2.9999, 3), .0741), ('sai số n = 4', _len(4 * khe(2, .5)), .0834), ('sai số khi lấy x = 3', 4 * khe(2 / 27, .5), .0031), ('khe 2 đoạn', _t(2) - math.log(3), .068), ('khe 4 đoạn', _t(4) - math.log(3), .018)]
+_c = lambda x: math.sqrt(1 + x ** 3); _x = lambda n: [2 * k / n for k in range(n + 1)]; _I = lambda n: da_giac(_x(n), [_c(x) for x in _x(n)])
+_cau = 2 / 6000 * sum(_c(2 * (k + .5) / 1000 + d) * w for k in range(1000) for d, w in ((-.001, 1), (0, 4), (.001, 1)))  # tích phân bằng công thức Simpson, khác với hình thang
+SO += [('tích phân', _cau, 3.2413), ('2 hình thang', _I(2), 3.4142), ('4 hình thang', _I(4), 3.2833), ('quên chia 2', _I(4) + .25 * (_c(0) + _c(2)), 4.2833)] + [('f tại mốc', _c(x), v) for x, v in zip(_x(4), (1, 1.0607, 1.4142, 2.0917, 3))]
