@@ -2,11 +2,13 @@
 (() => {
 const f = HK.f, TRAI = [[-34, -74], [4, -62], [36, -78]];
 HK.sp = {
-  /* cây xoài, gốc ở (x, y), k: tỉ lệ, o: độ mờ, t: trái đã chín tới đâu (0 tới 1), ao: cây chỉ là cảm giác, vẽ nét đứt màu ý thức */
-  cay(b, x, y, k = 1, o = 1, t = 0, ao = 0) {
+  /* cây xoài, gốc ở (x, y), k: tỉ lệ, o: độ mờ, t: trái đã chín tới đâu (0 tới 1), ao: cây chỉ là cảm giác, vẽ nét đứt màu ý thức, heo: lá vàng tới đâu */
+  cay(b, x, y, k = 1, o = 1, t = 0, ao = 0, heo = 0) {
     const q = (dx, dy) => `${f(x + dx * k)} ${f(y + dy * k)}`, w = Math.max(1.2, 2 * Math.min(1, k * 1.2));
     b.duong(ao ? `M${q(-9, 0)}C${q(-5, -18)} ${q(-5, -30)} ${q(-6, -40)}M${q(9, 0)}C${q(5, -18)} ${q(5, -30)} ${q(6, -40)}` : `M${q(-9, 0)}C${q(-5, -20)} ${q(-6, -35)} ${q(-8, -60)}L${q(8, -60)}C${q(6, -35)} ${q(5, -20)} ${q(9, 0)}Z`, { f: ao ? 'none' : 'vat', c: ao ? 'n' : 'ink', w, o, da: ao && '7 5' });
-    b.duong(`M${q(-30, -48)}C${q(-66, -46)} ${q(-72, -88)} ${q(-46, -96)}C${q(-48, -130)} ${q(-8, -142)} ${q(6, -124)}C${q(34, -138)} ${q(58, -116)} ${q(50, -94)}C${q(74, -84)} ${q(64, -46)} ${q(32, -48)}C${q(16, -38)} ${q(-14, -38)} ${q(-30, -48)}Z`, { f: ao ? 'none' : 'ct', c: ao ? 'n' : 'c', w, o, da: ao && '7 5' });
+    const tan = `M${q(-30, -48)}C${q(-66, -46)} ${q(-72, -88)} ${q(-46, -96)}C${q(-48, -130)} ${q(-8, -142)} ${q(6, -124)}C${q(34, -138)} ${q(58, -116)} ${q(50, -94)}C${q(74, -84)} ${q(64, -46)} ${q(32, -48)}C${q(16, -38)} ${q(-14, -38)} ${q(-30, -48)}Z`;
+    b.duong(tan, { f: ao ? 'none' : 'ct', c: ao ? 'n' : 'c', w, o, da: ao && '7 5' });
+    if (heo > .01) b.duong(tan, { f: 'mt', c: 'm', w, o: o * heo });
     if (t > .01) TRAI.forEach(([dx, dy]) => b.duong(`M${q(dx, dy - 10)}V${f(y + (dy - 3) * k)}`, { c: 'ink', w: w * .7, o: o * t }).tron(x + dx * k, y + (dy + 5) * k, 8 * k * t, { f: ao ? 'none' : 'mt', c: ao ? 'n' : 'm', w, o: o * t }));
   },
   /* bong bóng ý thức, tâm (x, y), cao 2r; trong là hình ảnh của cây. i: hình ảnh hiện tới đâu, t: trái trong hình ảnh, vc: tô màu vật chất, dùng khi vẽ cách hiểu nhầm */
