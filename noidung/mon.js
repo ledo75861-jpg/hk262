@@ -16,7 +16,7 @@ HK.mon = [
     { id: 'c2', ten: 'Chủ nghĩa duy vật biện chứng' },
     { id: 'c3', ten: 'Chủ nghĩa duy vật lịch sử' }] },
   { id: 'ee2011', ma: 'EE2011', ten: 'Kỹ thuật điện - điện tử', gioi: 'Ba phần: mạch điện, máy điện, linh kiện và mạch điện tử.', thi: 'Giữa kỳ và cuối kỳ đều trắc nghiệm. Chưa rõ tỉ lệ điểm.', chuong: [
-    { id: 'c1', ten: 'Mạch một chiều', bai: ['ee2011-c1-b1', 'ee2011-c1-b2', 'ee2011-c1-b3', 'ee2011-c1-b4', 'ee2011-c1-b5'] },
+    { id: 'c1', ten: 'Mạch một chiều', bai: ['ee2011-c1-b1', 'ee2011-c1-b2', 'ee2011-c1-b3', 'ee2011-c1-b4', 'ee2011-c1-b5', 'ee2011-c1-b6', 'ee2011-c1-b7'] },
     { id: 'c2', ten: 'Mạch xoay chiều một pha' },
     { id: 'c3', ten: 'Công suất và hệ số công suất' },
     { id: 'c4', ten: 'Mạch ba pha' },
