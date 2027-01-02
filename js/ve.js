@@ -1,5 +1,5 @@
 /* Khung vẽ dùng chung: nét vẽ theo lối sách Munson, và sân khấu chạy từng bước */
-window.HK = window.HK || { mon: [], bai: {}, cau: {}, so: [] };
+window.HK = window.HK || { mon: [], bai: {}, cau: {}, so: [], dang: {}, veBai: {}, loi: {}, tenLoi: {} };
 (() => {
 const f = v => Math.round(v * 10) / 10, R = Math.PI / 180, SERIF = "'STIX Two Text',Tinos,'Times New Roman',serif";
 const mau = k => k === 'none' || k[0] === 'u' ? k : `var(--${k})`;

@@ -221,10 +221,15 @@ function duLieuNha() {
 function trangChu() { cho(); $.className = 'rong bai'; $.append(HK.trangChu(duLieuNha())); HK.veTuan($.querySelector('.tuan'), true); }
 /* ---------- môn, bài, luyện, sổ ---------- */
 const NHAN = { doc: 'Đã đọc trước', xong: 'Đã học xong' };
+/* môn không có công thức thì đặt tên khác cho sổ, khai báo soTay: [tên, câu giới thiệu] trong noidung/mon.js */
+const tenSo = m => m.soTay || ['Sổ công thức', 'Mỗi dòng ghi công thức, nghĩa từng ký hiệu và lúc nào thì dùng.'];
 function trangMon(m, den) {
   cho('', '', m.id); $.className = 'rong bai';
-  $.append(the('section', `<h1>${m.ten}</h1><p>${md(m.gioi)}</p><p class="phu">${md(m.thi)}</p>${HK.so.some(s => s.mon === m.id) ? `<div><a class="nut" href="#${m.id}-so">Sổ công thức</a></div>` : ''}`));
-  m.chuong.forEach((c, i) => $.append(the('section', `<h2${c === den ? ' data-den' : ''}>${m.chuong.length > 1 ? `Chương ${i + 1}. ` : ''}${c.ten}</h2>${c.bai ? `<div class="dong">${c.bai.map((b, j) => `<a href="#${b}"><span class="ma">Bài ${j + 1}</span><span class="ten">${md(HK.bai[b].ten)}</span><span class="tt">${NHAN[S.bai[b]] || ''}</span></a>`).join('')}${c.luyen ? `<a href="#${m.id}-${c.id}-luyen"><span class="ma">Luyện tập</span><span class="ten">${c.luyen.length} câu</span><span class="tt">Đúng ${c.luyen.filter(q => HK.daDung(q)).length}/${c.luyen.length}</span></a>` : ''}</div>` : '<p class="phu">Sắp có</p>'}`)));
+  $.append(the('section', `<h1>${m.ten}</h1><p>${md(m.gioi)}</p><p class="phu">${md(m.thi)}</p>${HK.so.some(s => s.mon === m.id) ? `<div><a class="nut" href="#${m.id}-so">${tenSo(m)[0]}</a></div>` : ''}`));
+  const co = m.chuong.some(c => c.bai);
+  m.chuong.forEach((c, i) => (c.bai || !co && m.chuong.length === 1) && $.append(the('section', `<h2${c === den ? ' data-den' : ''}>${m.chuong.length > 1 ? `Chương ${i + 1}. ` : ''}${c.ten}</h2>${c.bai ? `<div class="dong">${c.bai.map((b, j) => `<a href="#${b}"><span class="ma">Bài ${j + 1}</span><span class="ten">${md(HK.bai[b].ten)}</span><span class="tt">${NHAN[S.bai[b]] || ''}</span></a>`).join('')}${c.luyen ? `<a href="#${m.id}-${c.id}-luyen"><span class="ma">Luyện tập</span><span class="ten">${c.luyen.length} câu</span><span class="tt">Đúng ${c.luyen.filter(q => HK.daDung(q)).length}/${c.luyen.length}</span></a>` : ''}</div>` : '<p class="phu">Sắp có</p>'}`)));
+  /* chương chưa có bài thì gom vào một danh sách, để trang không dài ra vì các chương trống */
+  const trong = m.chuong.filter(c => !c.bai); if (trong.length && m.chuong.length > 1) $.append(the('section', `<h2>${co ? 'Chương sắp có' : 'Sắp có'}</h2><div class="dong hai">${trong.map(c => `<div><span class="ten">Chương ${m.chuong.indexOf(c) + 1}. ${c.ten}</span></div>`).join('')}</div>`));
 }
 const KHOI = {
   h: x => the('h2', md(x.h)), hinh: x => HK.hinh(x.hinh), ds: x => the('ol', x.ds.map(t => `<li>${md(t)}</li>`).join(''), 'y'),
@@ -283,7 +288,7 @@ function ketLuot(m, c) {
 }
 function trangSo(m) {
   cho(m.id, m.ten); $.className = 'bai'; const co = m.chuong.filter(c => HK.so.some(s => s.mon === m.id && s.chuong === c.id)), so = c => m.chuong.indexOf(c) + 1;
-  const dau = the('section', `<h1>Sổ công thức</h1><p>Mỗi dòng ghi công thức, nghĩa từng ký hiệu và lúc nào thì dùng.</p>${co.length > 1 ? `<div class="hang">${co.map(c => `<button type="button" class="nut nho" data-c="${so(c)}">Chương ${so(c)}</button>`).join('')}</div>` : ''}`); $.append(dau);
+  const dau = the('section', `<h1>${tenSo(m)[0]}</h1><p>${tenSo(m)[1]}</p>${co.length > 1 ? `<div class="hang">${co.map(c => `<button type="button" class="nut nho" data-c="${so(c)}">Chương ${so(c)}</button>`).join('')}</div>` : ''}`); $.append(dau);
   co.forEach(c => { const e = the('section', `<h2>Chương ${so(c)}. ${c.ten}</h2>`); e.id = 'so-' + so(c); HK.so.filter(s => s.mon === m.id && s.chuong === c.id).forEach(s => e.append(KHOI.ct(s))); $.append(e); });
   dau.onclick = e => { const b = e.target.closest('[data-c]'); if (b) document.getElementById('so-' + b.dataset.c).scrollIntoView(); };
 }
@@ -292,7 +297,7 @@ function trangOn(mot) {
   cho(); $.className = 'bai'; const h = toiHan(), gon = q => md(gonTen(HK.cau[q].ten || HK.cau[q].hoi || HK.cau[q].de));
   if (mot && HK.cau[mot]) {
     const m = monCau(mot), c = m.chuong.find(x => x.luyen?.includes(mot) || x.bai?.includes(HK.baiCuaCau(mot))), han = h.includes(mot), ke = han ? h.filter(x => x !== mot) : []; cho(m.id, m.ten);
-    const e = the('section', `<h1 class="nho">${han ? 'Ôn lại' : 'Luyện tập'}</h1>${ke.length ? `<p class="phu">Sau câu này còn ${ke.length} câu</p>` : ''}`), nut = han ? `${ke.length ? `<a class="nut chinh" href="#on-lai/${ke[0]}">Câu tiếp theo</a>` : ''}<a class="nut${ke.length ? '' : ' chinh'}" href="#trang-chu">Về trang chủ</a>` : `<a class="nut" href="#${maLuot(m, c)}-luyen">Về trang luyện tập</a>`;
+    const e = the('section', `<h1 class="nho">${han ? 'Ôn lại' : 'Luyện tập'}</h1>${ke.length ? `<p class="phu">Sau câu này còn ${ke.length} câu</p>` : ''}`), nut = han ? `${ke.length ? `<a class="nut chinh" href="#on-lai/${ke[0]}">Câu tiếp theo</a>` : ''}<a class="nut${ke.length ? '' : ' chinh'}" href="#trang-chu">Về trang chủ</a>` : `<a class="nut" href="#${c?.luyen ? maLuot(m, c) + '-luyen' : m.id}">${c?.luyen ? 'Về trang luyện tập' : 'Danh sách bài'}</a>`;
     e.append(HK.oTN(mot)); $.append(e, the('section', `<div class="hang">${nut}</div>`)); return;
   }
   const sau = moiHen().filter(x => !h.includes(x.id) || x.hen > Date.now()).sort((a, b) => a.hen - b.hen), mai = homNay() + NGAY;

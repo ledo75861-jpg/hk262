@@ -10,11 +10,26 @@ Nội dung bám theo sổ tay môn học: `https://hcmut.edu.vn/study/handbook/s
 | --- | --- | --- | --- |
 | TR2005 Cơ học vật rắn biến dạng | Hibbeler, Mechanics of Materials, bản 10, 2018 | Xem danh sách chương bên dưới | Quá trình 20%, bài tập lớn 10%, giữa kỳ 20%, cuối kỳ 50%. Bài viết |
 | SP1031 Triết học Mác - Lênin | Giáo trình của Bộ GD&ĐT, 2021 | 3 chương: khái luận, duy vật biện chứng, duy vật lịch sử | Quá trình 20%, bài tập lớn 30%, thi 50%. Trắc nghiệm, không dùng tài liệu |
-| EE2011 Kỹ thuật điện - điện tử | Robertson 2008, bài giảng Nguyễn Thế Kiệt 2009 | Mạch điện, máy điện, linh kiện và mạch điện tử | Giữa kỳ và cuối kỳ trắc nghiệm. Chưa rõ tỉ lệ điểm |
-| MT1009 Phương pháp tính | Lê Thái Thanh, 2017 | Sai số, phương trình phi tuyến, hệ tuyến tính, nội suy và xấp xỉ, đạo hàm và tích phân, phương trình vi phân, bài toán biên, phương trình đạo hàm riêng | Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ và hình thức |
+| EE2011 Kỹ thuật điện - điện tử | Sổ tay ghi Robertson 2008, bài giảng Nguyễn Thế Kiệt 2009. Sách đang có: Nguyễn Kim Đính, Nilsson, Boylestad, Nasar | 11 chương: mạch điện (1–4), máy điện (5–8), linh kiện và mạch điện tử (9–11) | Giữa kỳ và cuối kỳ trắc nghiệm. Chưa rõ tỉ lệ điểm |
+| MT1009 Phương pháp tính | Lê Thái Thanh, 2017 (chưa có). Ký hiệu, cách chọn điểm đầu, cách làm tròn theo slide và đề cũ | 8 chương: sai số, phương trình phi tuyến, hệ tuyến tính, nội suy và xấp xỉ, đạo hàm và tích phân, phương trình vi phân, bài toán biên, phương trình đạo hàm riêng | Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ và hình thức |
 | EN1003 Con người và môi trường | Lê Thị Thanh Mai, 2009 | Con người và phát triển, sinh thái và tài nguyên, tác động qua lại, chính sách và công cụ quản lý | Báo cáo nhóm và cuối kỳ. Chưa rõ tỉ lệ |
 
 Chỗ nào ghi "chưa rõ" thì hỏi, không tự đoán.
+
+Tài liệu từng môn nằm trong `D:\HK262` trên máy người dùng, chỉ để đọc. Thiếu tài liệu, hoặc trang không đọc được, thì báo người dùng, không viết theo trí nhớ. Mục "Bài giảng cần dạy trước" trong ngân hàng đề là danh sách ý mà bài giảng cần có.
+
+Chương của EE2011, MT1009, SP1031 chia theo danh sách dạng của môn, tên chương ghi trong `noidung/mon.js`.
+
+### Mã của từng môn
+
+| Môn | Bài giảng | Câu và dạng |
+| --- | --- | --- |
+| TR2005 | `tr2005-c1-b1` | `c1-d1-2`, `c1-d1` |
+| EE2011 | `ee2011-c1-b1` | `ee-c1-d1-1`, `ee-c1-d1` |
+| MT1009 | `mt1009-c1-b1` | `mt-c1-d1-1`, `mt-c1-d1` |
+| SP1031 | `sp1031-c1-b1` | `sp-c1-d1-1`, `sp-c1-d1` |
+
+Câu cuối bài giảng của môn mới là `ee-c1-b1`. Mã của TR2005 giữ nguyên.
 
 ### Chương của TR2005 (tạm, chờ slide)
 
@@ -54,6 +69,24 @@ Mỗi chương có một sổ công thức: công thức dạng chữ, nghĩa t�
 5. Nhờ một Claude khác chưa biết gì về bài đọc thử, rồi sửa.
 
 Kiểu bài giống chương trước thì làm luôn. Kiểu mới thì dừng hỏi trước khi làm.
+
+## Cách giảng riêng của từng môn
+
+Các quy tắc viết bài áp dụng cho mọi môn. Mỗi môn có thêm phần riêng:
+
+- **Mọi môn:** cả bài theo một vật để nhìn, như cây dầm của TR2005.
+- **EE2011:** số phức, đạo hàm hay tích phân thì giải thích ngay chỗ dùng, vừa đủ để làm bài.
+- **MT1009:** mở bài bằng một bài toán mà cách giải quen thuộc không ra được. Mỗi lần lặp nói trên đồ thị thấy gì trước, rồi mới thế số. Bài nào cũng có điều kiện dùng được và sai số.
+- **SP1031:** thuật ngữ đúng như giáo trình và ghi số trang, lời giảng viết bằng lời của mình, không chép đoạn sách. Khái niệm hay bị lẫn với nhau thì dạy thành cặp, chỉ ra đúng chỗ khác.
+
+Kiểu bài nào được duyệt thì ghi cách giảng vào `cach-giang/<môn>.md`, cùng với ký hiệu, quy ước dấu và màu của môn đó. Bài sau cùng kiểu thì viết tiếp, không cần hỏi lại. Kiểu bài mới thì dừng hỏi.
+
+Trước khi gửi một bài, nhờ một Claude khác chưa biết gì về bài, chỉ đưa bài giảng, làm hai việc:
+
+- Đọc và báo câu nào không hiểu, chữ hay ký hiệu nào dùng trước khi giải thích.
+- Giải câu dễ và câu hiểu của đúng phần đó, mỗi bước chỉ ra dựa vào câu nào trong bài. Bước nào không chỉ ra được là bài còn thiếu, sửa xong mới gửi.
+
+Chương mà ngân hàng đề chưa kiểm xong thì viết bài giảng trước, trang luyện tập thêm sau: chưa khai báo `luyen` thì chương đó không có mục luyện tập.
 
 ## Cách mở bài
 
@@ -213,7 +246,7 @@ Một lượt:
 | SP1031 | Hai khái niệm gần nhau, đảo nguyên nhân với kết quả, câu đúng nhưng không trả lời câu hỏi |
 | EN1003 | Đảo nguyên nhân với kết quả, nhầm hai hiện tượng, nhầm chất gây ra hiện tượng |
 
-- Tên lỗi để trong một từ điển chung của môn (`noidung/tr2005/ten-loi.js`). Cùng một lỗi ở hai câu thì dùng cùng một tên, vì cuối lượt web đếm lỗi theo tên. Tên lỗi là một cụm ngắn bắt đầu bằng việc đã làm sai: "Quên hệ số an toàn".
+- Tên lỗi để trong một từ điển chung của môn (`noidung/<môn>/ten-loi.js`). TR2005 dùng `HK.loi`, môn khác dùng `HK.tenLoi.<môn>`. Cùng một lỗi ở hai câu thì dùng cùng một tên, vì cuối lượt web đếm lỗi theo tên. Tên lỗi là một cụm ngắn bắt đầu bằng việc đã làm sai: "Quên hệ số an toàn".
 - Lời giải thích nói người học đã làm gì để ra con số đó và vì sao không đúng, không nhắc tới bước mấy.
 - Câu tính cần ít nhất 3 đáp án nhiễu ở mọi bộ số, nên khai báo từ 4 trở lên. Câu hiểu cần 4 phương án, trong đó 3 phương án sai.
 - Hai đáp án cách nhau ít nhất 3%. Riêng MT1009 thì số thập phân lệch nhau ít nhất 2 đơn vị ở chữ số cuối đang hiện, số nguyên chỉ cần khác nhau. `kiem.py` báo câu thiếu đáp án nhiễu, thiếu tên lỗi hoặc thiếu lời giải thích.
@@ -403,9 +436,10 @@ Nhắc trên điện thoại: web tĩnh không tự gửi thông báo khi đã �
 - HTML, CSS và JavaScript thường, không có bước đóng gói. Mở `index.html` bằng trình duyệt là chạy.
 - `js/ve.js` vẽ hình và chạy từng bước, `js/luyen.js` làm phần luyện tập, `js/khung.js` làm điều hướng, thời khóa biểu và tiến độ, `js/trang-chu.js` vẽ trang chủ từ số liệu do `duLieuNha` trong `js/khung.js` đưa sang. Bài mới chỉ thêm file trong `noidung/`, không sửa bốn file này nếu không cần.
 - Thêm bài: tạo file trong `noidung/<môn>/<chương>/`, ghi mã bài vào `noidung/mon.js`, thêm một dòng `<script>` vào `index.html`. Lấy các bài của chương 1 làm khuôn. Câu soạn thêm theo dạng thì để trong `cau-moi.js`, thêm mã vào `luyen` của chương, `ve-bai.js` và `dang.js`.
+- Thẻ `<script>` của mỗi môn nằm giữa hai dòng ghi tên môn đó trong `index.html`. `dang.js` và `ve-bai.js` thêm vào `HK.dang`, `HK.veBai` bằng `Object.assign`, không gán đè, vì các môn dùng chung.
 - Tiến độ lưu thêm mục mới thì thêm giá trị trống vào `TRONG` trong `js/khung.js`, không đổi nghĩa mục cũ, để tiến độ đã lưu vẫn đọc được.
 - Không đổi mã bài và mã câu luyện tập đã có, vì tiến độ lưu theo các mã đó.
-- Trước khi báo xong thì chạy `python3 kiem/kiem.py` và `python3 kiem/tuong_phan.py`. Câu luyện tập mới thì viết thêm cách giải riêng trong `kiem.py`, không chép lại công thức của web.
+- Trước khi báo xong thì chạy `python3 kiem/kiem.py` và `python3 kiem/tuong_phan.py`. Câu luyện tập mới thì viết thêm cách giải riêng, không chép lại công thức của web: TR2005 ghi trong `kiem.py`, môn khác ghi trong `kiem/<môn>.py`. Lúc đang sửa một môn thì chạy `python3 kiem/kiem.py <môn>` cho nhanh.
 - Nội dung tách khỏi giao diện, mỗi chương một thư mục. Ký hiệu và quy ước dấu của mỗi môn để trong một file riêng.
 - Mỗi bài gắn nhãn "theo đề cương" hoặc "đã khớp slide".
 - CI kiểm tra đáp số và độ tương phản. Chỉ gộp PR khi CI qua. Tràn ngang thì mở trang ở bề rộng 390 px để xem trước khi gộp.
@@ -415,7 +449,7 @@ Nhắc trên điện thoại: web tĩnh không tự gửi thông báo khi đã �
 - Không đưa slide, giáo trình hay ảnh đề thi lên repo.
 - Không bắt tự vẽ biểu đồ trên web.
 - Không dựng thi thử khi chưa biết cấu trúc đề. TR2005 tạm luyện theo dạng đề 2022-2023, ghi rõ là đề cũ.
-- Không soạn trọn 4 môn còn lại khi TR2005 chưa được học thử xong.
+- Chưa soạn EN1003 khi chưa có giáo trình.
 
 ## Thứ tự làm
 
@@ -423,8 +457,11 @@ Nhắc trên điện thoại: web tĩnh không tự gửi thông báo khi đã �
 2. Khung web: trang chủ, đủ 5 môn, xuất và nhập tiến độ.
 3. Chương 1 của TR2005 làm chương mẫu, chờ duyệt.
 4. Các chương TR2005 còn lại theo đúng thứ tự, xong trước 13/01/2027.
-5. Một bài mẫu cho mỗi môn còn lại.
-6. Có slide thì khớp lại ký hiệu, thứ tự bài, rồi đổi nhãn.
+5. Sáu bài mẫu của ba môn EE2011, MT1009, SP1031, mỗi kiểu bài một mẫu. Gửi người dùng đọc từng bài, duyệt rồi mới gộp.
+   - Làm trước: mạch một nguồn hai điện trở (EE2011), chia đôi (MT1009), duy vật và duy tâm (SP1031).
+   - Làm sau: khung dây quay, diode chỉnh lưu (EE2011), tích phân hình thang (MT1009).
+6. Trước 11/01/2027: xong chương 1 của cả ba môn, rồi chương 2 của EE2011 và MT1009. Các chương sau viết trước buổi học trên lớp 1 tới 2 tuần.
+7. Có slide thì khớp lại ký hiệu, thứ tự bài, rồi đổi nhãn.
 
 TR2005 xong khi:
 
