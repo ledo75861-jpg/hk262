@@ -10,8 +10,30 @@ HK.mon = [
     { id: 'c7', ten: 'Trạng thái ứng suất, vòng tròn Mohr và chuẩn bền', bai: [1, 2, 3, 4, 5, 6, 7, 8].map(i => `tr2005-c7-b${i}`), luyen: ['c7-do1', 'c7-tho', 'c7-nen', 'c7-ts2', 'c7-ch7', 'c7-ch1', 'c7-ts1', 'c7-xoan', 'c7-fs', 'c7-gang', 'c7-do2', 'c7-ts3', 'c7-tai', 'c7-ch8', 'c7-ch2', 'c7-ch3', 'c7-ch4', 'c7-ch5', 'c7-ch6', 'c7-d1-5', 'c7-d2-2', 'c7-d2-3', 'c7-d2-4', 'c7-d3-1', 'c7-d3-2', 'c7-d3-3', 'c7-d3-4', 'c7-d4-1', 'c7-d4-2', 'c7-d4-3', 'c7-d4-4', 'c7-d5-5', 'c7-d6-3', 'c7-d6-4'] },
     { id: 'c8', ten: 'Độ võng của dầm', bai: [1, 2, 3, 4, 5, 6, 7].map(i => `tr2005-c8-b${i}`), luyen: ['c8-do1', 'c8-do2', 'c8-ghep', 'c8-ts1', 'c8-tai', 'c8-duong', 'c8-ts2', 'c8-chong', 'c8-treo', 'c8-ts3', 'c8-giua', 'c8-ch1', 'c8-ch2', 'c8-ch3', 'c8-ch4', 'c8-ch5', 'c8-d1-2', 'c8-d1-3', 'c8-d2-2', 'c8-d2-3', 'c8-d2-4', 'c8-d3-4', 'c8-d4-1', 'c8-d4-2', 'c8-d4-3', 'c8-d4-4', 'c8-d4-5', 'c8-d5-5', 'c8-d6-3', 'c8-d6-4'] },
     { id: 'c9', ten: 'Năng lượng và nguyên lý Castigliano', bai: [1, 2, 3, 4, 5, 6, 7].map(i => `tr2005-c9-b${i}`), luyen: ['c9-do1', 'c9-ts1', 'c9-tuong', 'c9-dinh', 'c9-ts2', 'c9-ao', 'c9-chia', 'c9-rai', 'c9-ts3', 'c9-xa', 'c9-ch1', 'c9-ch2', 'c9-ch3', 'c9-ch4', 'c9-ch5', 'c9-ch6', 'c9-ch7', 'c9-d1-2', 'c9-d1-3', 'c9-d1-4', 'c9-d2-2', 'c9-d2-3', 'c9-d2-4', 'c9-d3-4', 'c9-d4-3', 'c9-d4-4', 'c9-d4-5', 'c9-d5-3', 'c9-d5-4', 'c9-d6-4', 'c9-d6-5', 'c9-d6-6'] }] },
-  { id: 'sp1031', ma: 'SP1031', ten: 'Triết học Mác - Lênin', gioi: 'Ba chương: khái luận về triết học, duy vật biện chứng, duy vật lịch sử.', thi: 'Giáo trình của Bộ Giáo dục và Đào tạo, 2021. Quá trình 20%, bài tập lớn 30%, thi 50%, trắc nghiệm, không dùng tài liệu.', chuong: [{ id: 'c1', ten: 'Khái luận về triết học' }, { id: 'c2', ten: 'Chủ nghĩa duy vật biện chứng' }, { id: 'c3', ten: 'Chủ nghĩa duy vật lịch sử' }] },
-  { id: 'ee2011', ma: 'EE2011', ten: 'Kỹ thuật điện - điện tử', gioi: 'Ba phần: mạch điện, máy điện, linh kiện và mạch điện tử.', thi: 'Giữa kỳ và cuối kỳ đều trắc nghiệm. Chưa rõ tỉ lệ điểm.', chuong: [{ id: 'c1', ten: 'Mạch điện' }, { id: 'c2', ten: 'Máy điện' }, { id: 'c3', ten: 'Linh kiện và mạch điện tử' }] },
-  { id: 'mt1009', ma: 'MT1009', ten: 'Phương pháp tính', gioi: 'Tính gần đúng khi không giải được ra công thức gọn: phương trình, hệ phương trình, nội suy, tích phân, phương trình vi phân.', thi: 'Sách chính: Lê Thái Thanh, 2017. Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ điểm.', chuong: [{ id: 'c1', ten: 'Nội dung theo giáo trình' }] },
+  { id: 'sp1031', ma: 'SP1031', ten: 'Triết học Mác - Lênin', gioi: 'Ba chương: khái luận về triết học, duy vật biện chứng, duy vật lịch sử.', thi: 'Giáo trình của Bộ Giáo dục và Đào tạo, 2021. Quá trình 20%, bài tập lớn 30%, thi 50%, trắc nghiệm, không dùng tài liệu.', chuong: [
+    { id: 'c1', ten: 'Khái luận về triết học' },
+    { id: 'c2', ten: 'Chủ nghĩa duy vật biện chứng' },
+    { id: 'c3', ten: 'Chủ nghĩa duy vật lịch sử' }] },
+  { id: 'ee2011', ma: 'EE2011', ten: 'Kỹ thuật điện - điện tử', gioi: 'Ba phần: mạch điện, máy điện, linh kiện và mạch điện tử.', thi: 'Giữa kỳ và cuối kỳ đều trắc nghiệm. Chưa rõ tỉ lệ điểm.', chuong: [
+    { id: 'c1', ten: 'Mạch một chiều' },
+    { id: 'c2', ten: 'Mạch xoay chiều một pha' },
+    { id: 'c3', ten: 'Công suất và hệ số công suất' },
+    { id: 'c4', ten: 'Mạch ba pha' },
+    { id: 'c5', ten: 'Máy biến áp một pha' },
+    { id: 'c6', ten: 'Động cơ không đồng bộ ba pha' },
+    { id: 'c7', ten: 'Máy phát đồng bộ ba pha' },
+    { id: 'c8', ten: 'Máy phát và động cơ một chiều' },
+    { id: 'c9', ten: 'Diode, chỉnh lưu, ổn áp zener' },
+    { id: 'c10', ten: 'Transistor' },
+    { id: 'c11', ten: 'Opamp' }] },
+  { id: 'mt1009', ma: 'MT1009', ten: 'Phương pháp tính', gioi: 'Tính gần đúng khi không giải được ra công thức gọn: phương trình, hệ phương trình, nội suy, tích phân, phương trình vi phân.', thi: 'Sách chính: Lê Thái Thanh, 2017. Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ điểm.', chuong: [
+    { id: 'c1', ten: 'Số gần đúng và sai số' },
+    { id: 'c2', ten: 'Giải phương trình một ẩn' },
+    { id: 'c3', ten: 'Hệ phương trình tuyến tính' },
+    { id: 'c4', ten: 'Nội suy và xấp xỉ hàm' },
+    { id: 'c5', ten: 'Đạo hàm và tích phân số' },
+    { id: 'c6', ten: 'Phương trình vi phân với điều kiện đầu' },
+    { id: 'c7', ten: 'Bài toán biên của phương trình vi phân cấp hai' },
+    { id: 'c8', ten: 'Phương trình đạo hàm riêng và truyền nhiệt' }] },
   { id: 'en1003', ma: 'EN1003', ten: 'Con người và môi trường', gioi: 'Con người và phát triển, sinh thái và tài nguyên, tác động qua lại, chính sách và công cụ quản lý.', thi: 'Báo cáo nhóm và thi cuối kỳ. Chưa rõ tỉ lệ điểm.', chuong: [{ id: 'c1', ten: 'Nội dung theo giáo trình' }] }
 ];

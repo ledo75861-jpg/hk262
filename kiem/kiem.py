@@ -1,6 +1,12 @@
 """Giải lại mọi bài từ đề, bằng công thức viết riêng, rồi so với đáp số trong web."""
-import json, math, re, subprocess, sys
+import importlib.util, json, math, os, re, subprocess, sys
 D = json.loads(subprocess.check_output(['node', 'kiem/xuat.mjs'])); loi = []; dem = 0
+# TR2005 giải lại ngay trong file này. Môn khác mỗi môn một file kiem/<môn>.py, gồm giai(q, b) trả về đáp số từng bước, và SO = [(tên, số tính lại, số ghi trong bài)].
+# Ghi thêm tên môn thì chỉ kiểm môn đó: python3 kiem/kiem.py ee2011
+MON = {'ee': 'ee2011', 'mt': 'mt1009', 'sp': 'sp1031'}; CHI = sys.argv[1] if len(sys.argv) > 1 else ''; maMon = lambda q: MON.get(q.split('-')[0], 'tr2005'); RIENG = {}
+for m in MON.values():
+    if os.path.exists(f'kiem/{m}.py') and CHI in ('', m): s = importlib.util.spec_from_file_location(m, f'kiem/{m}.py'); RIENG[m] = importlib.util.module_from_spec(s); s.loader.exec_module(RIENG[m])
+if CHI: D['cau'] = [q for q in D['cau'] if maMon(q['id']) == CHI]
 CO = [16, 18, 20, 22, 25, 28, 32]
 def r2(d): return math.pi * (d / 2) ** 2
 GOC = {'c1-b3': 'c1-doi', 'c1-b4': 'c1-dk', 'c1-b5': 'c1-day', 'c1-b6': 'c1-goc', 'c2-b3': 'c2-du', 'c2-b4': 'c2-cp', 'c2-b5': 'c2-poat', 'c2-b6': 'c2-dem', 'c3-b2': 'c3-cap', 'c3-b4': 'c3-cot', 'c3-b5': 'c3-nhiet', 'c3-b6': 'c3-lo'}  # câu cuối bài cùng dạng, khác bộ số
@@ -660,7 +666,7 @@ gan = lambda a, b, t=.012: abs(a - b) <= max(abs(b) * t, 1e-9)
 for q in D['cau']:
     if q['loai'] == 'buoc':
         for x in q['bo']:
-            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c4': giai4, 'c5': giai5, 'c6': giai6, 'c7': giai7, 'c8': giai8, 'c9': giai9}[q['id'][:2]](q['id'], x['b'])
+            dung = {'c1': giai, 'c2': giai2, 'c3': giai3, 'c4': giai4, 'c5': giai5, 'c6': giai6, 'c7': giai7, 'c8': giai8, 'c9': giai9}[q['id'][:2]](q['id'], x['b']) if maMon(q['id']) == 'tr2005' else RIENG[maMon(q['id'])].giai(q['id'], x['b'])
             if len(dung) != len(x['buoc']): loi.append((q['id'], 'số bước'))
             for i, (s, d) in enumerate(zip(x['buoc'], dung)):
                 dem += 1
@@ -711,6 +717,12 @@ if D['thieuLink']: loi.append(('câu luyện tập thiếu link về bài giản
 if D['cuoiLoi']: loi.append(('câu có ô đáp số cuối bị khai báo sai, hoặc đề không có câu hỏi', D['cuoiLoi']))
 dem += D['soChu']
 if D['sot']: loi.append(('chữ còn sót ký hiệu đánh dấu', D['sot'][:6]))
+# số trong bài giảng của các môn khác: so tới chữ số cuối cùng được ghi
+for m, r in RIENG.items():
+    for ten, a, b in r.SO:
+        dem += 1
+        if abs(a - b) > 10 ** -(len(str(b).split('.')[1]) if '.' in str(b) else 0) * .51: loi.append((m, ten, a, b))
+if CHI and CHI != 'tr2005': print(f'{CHI}: {dem} phép kiểm, {len(loi)} lỗi'); [print(' ', x) for x in loi]; sys.exit(bool(loi))
 # số trong bài mẫu và phần dễ nhầm
 P = math.pi
 # chương 5: bài giảng, giải bằng cách chia nhỏ
