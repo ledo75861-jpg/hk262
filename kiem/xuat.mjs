@@ -2,7 +2,7 @@
 import fs from 'node:fs'; import vm from 'node:vm';
 const html = fs.readFileSync('index.html', 'utf8'), g = { matchMedia: () => ({ matches: true }), console }; g.window = g; vm.createContext(g);
 for (const [, f] of html.matchAll(/<script src="([^"]+)"/g)) if (!f.endsWith('khung.js')) vm.runInContext(fs.readFileSync(f, 'utf8'), g, { filename: f });
-const HK = g.HK, paCua = (q, b) => typeof q.pa === 'function' ? q.pa(b) : q.pa || q.dong, cau = Object.values(HK.cau).flatMap(q => q.loai === 'buoc' ? { id: q.id, loai: q.loai, san: q.san, chung: q.chung, onO: q.onO, cuoi: q.cuoi?.map(c => c[0]), bo: q.bo.map(b => ({ b, de: q.de(b), buoc: q.buoc.map(s => ({ dap: s.dap(b), dv: s.dv, the: s.the(b), nham: (s.nham || []).map(n => [n.gt(b), n.vi(b)]) })) })) } 
+const HK = g.HK, soMon = id => HK.mon.find(m => m.chuong.some(c => c.luyen?.includes(id) || c.bai?.includes(HK.baiCuaCau(id))))?.so, paCua = (q, b) => typeof q.pa === 'function' ? q.pa(b) : q.pa || q.dong, cau = Object.values(HK.cau).flatMap(q => q.loai === 'buoc' ? { id: q.id, loai: q.loai, so: soMon(q.id), san: q.san, chung: q.chung, onO: q.onO, cuoi: q.cuoi?.map(c => c[0]), bo: q.bo.map(b => ({ b, de: q.de(b), buoc: q.buoc.map(s => ({ dap: s.dap(b), dv: s.dv, lam: s.lam, the: s.the(b), nham: (s.nham || []).map(n => [n.gt(b), n.vi(b)]) })) })) } 
   : (q.bo || [0]).map(b => ({ id: q.id, loai: q.loai, b, pa: paCua(q, b).map(a => ({ t: HK.md(a.t).replace(/<[^>]+>/g, ''), d: !!(a.dung || a.sai), vi: a.vi, so: a.so })) })));
 /* câu có ô đáp số cuối thì soát cả hình lúc giải từng bước lẫn hình lúc chỉ có đề */
 const hinhCua = q => q.hinh ? (q.bo || [0]).flatMap(b => q.cuoi ? [q.hinh(b), q.hinh(b, true)] : [q.hinh(b)]) : [];
@@ -20,7 +20,7 @@ const chu = (cho, x) => { if (typeof x === 'string') { xet(cho, HK.md(x).replace
 const ve = (cho, f) => { const t = new HK.But(); f(t); for (const [, d] of t.s.matchAll(/<text[^>]*>(.*?)<\/text>/g)) { xet(cho, d.replace(/<[^>]+>/g, '')); xetSo(cho, d); } };
 const quet = (id, ds) => ds.forEach(k => { if (k.hinh) { let c = { ...k.hinh.p0 }; for (const s of k.hinh.canh || [{ buoc: [] }]) { s.buoc.forEach(x => { c = { ...c, ...x[1] }; }); ve(id, t => k.hinh.ve(t, c)); if (s.keo) chu(id, s.keo.so(c)); } } if (k.doi) k.doi.forEach(o => o.hinh && ve(id, t => o.hinh(t))); if (k.them) quet(id, k.nd); });
 for (const [id, b] of Object.entries(HK.bai)) { chu(id, [b.ten, b.khoi]); quet(id, b.khoi); }
-for (const q of Object.values(HK.cau)) { if (q.loai === 'chon' && q.bo) { for (const b of q.bo) chu(q.id, [q.ten, q.hoi(b), q.pa(b)]); for (const h of [...hinhCua(q), ...paVe(q)]) ve(q.id, t => h.ve(t, h.p0 || {})); continue; } chu(q.id, [q.ten, q.cuoi?.map(c => c[1]), q.hoi, q.pa, q.dong, q.sua, (q.buoc || []).map(s => [s.hoi, s.viSao, s.ct, s.dv])]); for (const b of q.bo || []) chu(q.id, [q.de(b), q.nhac?.(b), q.ket?.(b), q.buoc.map(s => [s.the(b), s.goi?.(b), (s.nham || []).map(n => n.vi(b))])]); if (!q.bo) chu(q.id, q.de); for (const h of [...hinhCua(q), ...paVe(q)]) ve(q.id, t => h.ve(t, h.p0 || {})); }
+for (const q of Object.values(HK.cau)) { if (q.loai === 'chon' && q.bo) { for (const b of q.bo) chu(q.id, [q.ten, q.hoi(b), q.pa(b)]); for (const h of [...hinhCua(q), ...paVe(q)]) ve(q.id, t => h.ve(t, h.p0 || {})); continue; } chu(q.id, [q.ten, q.cuoi?.map(c => c[1]), q.hoi, q.duoi, q.pa, q.dong, q.sua, (q.buoc || []).map(s => [s.hoi, s.viSao, s.ct, s.dv])]); for (const b of q.bo || []) chu(q.id, [q.de(b), q.nhac?.(b), q.ket?.(b), q.buoc.map(s => [s.the(b), s.goi?.(b), (s.nham || []).map(n => n.vi(b))])]); if (!q.bo) chu(q.id, q.de); for (const h of [...hinhCua(q), ...paVe(q)]) ve(q.id, t => h.ve(t, h.p0 || {})); }
 chu('sổ công thức', HK.so);
 /* câu ở trang luyện tập nào cũng có link về một bài cùng chương */
 const thieuLink = HK.mon.flatMap(m => m.chuong.flatMap(c => (c.luyen || []).filter(q => !c.bai.includes(HK.veBai[q])))), linkThua = Object.keys(HK.veBai).filter(q => !HK.cau[q]);
@@ -41,7 +41,7 @@ const tnLoi = [], luyen = [...new Set([...HK.mon.flatMap(m => m.chuong.flatMap(c
 for (const id of luyen) {
   const q = HK.cau[id], d = HK.dsTN[id], bao = t => tnLoi.push([id, t]); if (q.loai === 'timsai') continue; if (!d) { bao('chưa có khai báo HK.tn'); continue; }
   if (q.loai === 'buoc') {
-    const ten = new Set(); q.bo.forEach((b, i) => { const ds = HK.nhieu(q, b); soTN += ds.length; if (ds.length < 3) bao(`bộ số ${i + 1} chỉ có ${ds.length} đáp án nhiễu`); ds.forEach(x => { ten.add(x.j); if (!x.ten || !x.vi) bao('đáp án nhiễu thiếu tên lỗi hoặc lời giải thích'); if (/bước (này|trước|\d)/.test(x.vi)) bao('lời giải thích nhắc tới bước, mà trang luyện tập không có bước'); chu(id, [x.ten, x.vi, HK.soViet(x.v)]); }); });
+    const ten = new Set(); q.bo.forEach((b, i) => { const ds = HK.nhieu(q, b); soTN += ds.length; if (ds.length < 3) bao(`bộ số ${i + 1} chỉ có ${ds.length} đáp án nhiễu`); ds.forEach(x => { ten.add(x.j); if (!x.ten || !x.vi) bao('đáp án nhiễu thiếu tên lỗi hoặc lời giải thích'); if (/bước (này|trước|\d)/.test(x.vi)) bao('lời giải thích nhắc tới bước, mà trang luyện tập không có bước'); chu(id, [x.ten, x.vi, HK.soCau(q, q.buoc[d.b ?? (q.cuoi ? q.cuoi.at(-1)[0] : q.buoc.length - 1)], x.v)]); }); });
     d.sai.forEach((_, j) => { if (!ten.has(j)) bao(`đáp án nhiễu thứ ${j + 1} không dùng được ở bộ số nào`); }); chu(id, HK.hoiTN(q));
   } else for (const b of q.bo || [0]) {
     const pa = paCua(q, b), t = [...pa.map(a => a.moTa || a.t), ...(d.them ? [d.them[0]] : [])].map(tron); soTN += t.length;
@@ -50,4 +50,15 @@ for (const id of luyen) {
   }
 }
 for (const id in HK.dsTN) if (!luyen.includes(id)) tnLoi.push([id, 'có khai báo HK.tn nhưng không nằm ở trang luyện tập, cũng không thuộc dạng nào']);
-console.log(JSON.stringify({ tnLoi, soTN, docLoi, dangLoi, thieuViSao, thieuDang, thieuMuc1, thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));
+/* môn khai báo so: câu tính nào cũng có dòng dặn cách làm tròn ở dưới đề */
+const thieuDuoi = tinh.filter(q => soMon(q.id) && !q.duoi).map(q => q.id);
+/* thử cách viết số và bộ lọc đáp án gần nhau trên một câu giả của từng môn, vì môn có cách riêng có thể chưa có câu nào. kiem.py tính lại */
+const thuSo = HK.mon.map(m => {
+  const c = m.chuong[0], cu = c.luyen, id = 'thu-so'; c.luyen = [...(cu || []), id];
+  const SO = [2.125, 1.65625, .59375, 1.375, 1.3750000000001, 2, 20, 7.00004, .0013, .00130000000001, .0125, .01251, .0189131, .00012345, .000999999, .0009995, .00000512, -1.65625, -.00012345, 12345.67891, 0];
+  const CAP = [[2.125, 2.1875], [2.125, 2.1251], [2.125, 2.1252], [2.125, 2.12514], [2.125, 2.12516], [.5219, .5223], [7, 8], [7, 7], [100, 103], [100, 104], [.00012, .000121], [.00012, .0001202], [.00012, .00012], [20, 20.0004], [.0013, .0014], [.0013, .0015]];
+  const ra = [undefined, 'len', 'xuong', 'nguyen'].map(lam => { const q = HK.cau[id] = { id, loai: 'buoc', bo: [{}], de: () => '', buoc: [{ hoi: '', lam, dap: b => b.a }] }; HK.tn(id, { sai: [['', b => b.b, 'x']] });
+    return { lam: lam || '', so: SO.map(v => [v, HK.soCau(q, q.buoc[0], v)]), cap: CAP.map(([a, b]) => [a, b, HK.nhieu(q, { a, b }).length]) }; });
+  delete HK.cau[id]; delete HK.dsTN[id]; c.luyen = cu; return { mon: m.id, so: m.so, ra };
+});
+console.log(JSON.stringify({ thuSo, thieuDuoi, tnLoi, soTN, docLoi, dangLoi, thieuViSao, thieuDang, thieuMuc1, thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));

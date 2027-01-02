@@ -216,7 +216,17 @@ Một lượt:
 - Tên lỗi để trong một từ điển chung của môn (`noidung/tr2005/ten-loi.js`). Cùng một lỗi ở hai câu thì dùng cùng một tên, vì cuối lượt web đếm lỗi theo tên. Tên lỗi là một cụm ngắn bắt đầu bằng việc đã làm sai: "Quên hệ số an toàn".
 - Lời giải thích nói người học đã làm gì để ra con số đó và vì sao không đúng, không nhắc tới bước mấy.
 - Câu tính cần ít nhất 3 đáp án nhiễu ở mọi bộ số, nên khai báo từ 4 trở lên. Câu hiểu cần 4 phương án, trong đó 3 phương án sai.
-- Hai đáp án cách nhau ít nhất 3%. `kiem.py` báo câu thiếu đáp án nhiễu, thiếu tên lỗi hoặc thiếu lời giải thích.
+- Hai đáp án cách nhau ít nhất 3%. Riêng MT1009 thì số thập phân lệch nhau ít nhất 2 đơn vị ở chữ số cuối đang hiện, số nguyên chỉ cần khác nhau. `kiem.py` báo câu thiếu đáp án nhiễu, thiếu tên lỗi hoặc thiếu lời giải thích.
+- Môn cần cách viết số riêng thì khai báo `so: { le, cach }` ở môn đó trong `noidung/mon.js`: `le` là số chữ số sau dấu chấm, `cach` là khoảng cách ít nhất giữa hai đáp án, tính bằng đơn vị ở chữ số cuối. Hiện chỉ MT1009 khai báo (`le: 4, cach: 2`), môn không khai báo thì giữ cách chung.
+
+**Cách viết số của MT1009**, áp dụng cho đáp án, lời giải và ô nhập:
+
+- Đáp số thập phân luôn đủ 4 chữ số sau dấu chấm, kể cả số 0 ở cuối: 1.3750. Số nhỏ hơn 0.001 thì ghi dạng 1.24·10⁻⁴.
+- Mỗi bước ghi `lam` khi không làm tròn thường: `'len'` cho sai số (làm tròn lên), `'xuong'` cho giá trị lớn nhất được phép (làm tròn xuống), `'nguyen'` cho số lần lặp (không có số lẻ). Đáp án nhiễu làm tròn cùng cách với đáp số đúng.
+- Lỗi chỉ hỏng ở vài bộ số (dấu gạch ngang trong ngân hàng) thì hàm tính con số sai trả về `NaN` ở bộ đó.
+- Con số người học gõ được chấm chặt hơn môn khác: lệch không quá 0.0005 hoặc 0.05%. Ô `'len'` và `'xuong'`: không quá 0.0001 hoặc 0.2%. Số nhỏ hơn 0.001: không quá 1.2%. Số nguyên phải đúng hẳn.
+- Câu nào cũng có `duoi`, lấy từ mục "Dòng hiện dưới đề" của ngân hàng. Dòng này hiện ngay dưới đề. Câu hiểu không phải tính thì không cần.
+- Trong `the` và `ket`, con số viết bằng `HK.soCau(q, bước, số)` để giống đáp số.
 - Câu thuộc một dạng (`dang.js`) cũng cần khai báo, kể cả khi đó là câu cuối bài giảng như c4-b4.
 - Khai báo trỏ vào `nham` theo thứ tự. Thêm, bớt, đổi chỗ bước hay `nham` của một câu thì chạy `node kiem/xem-trac-nghiem.mjs <mã câu>` rồi đọc lại: tên lỗi và lời giải thích ở mỗi dòng cần nói về cùng một lỗi. `cuoi` không kết thúc bằng bước đang hỏi thì ghi rõ `b`.
 - Ngân hàng đề của các môn khác soạn theo đúng quy tắc này: câu tính ghi từ 4 lỗi có tên trở lên kèm con số ra do lỗi đó, câu hiểu có 4 phương án.
