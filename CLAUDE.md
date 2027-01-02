@@ -66,7 +66,7 @@ Mỗi chương có một sổ công thức: công thức dạng chữ, nghĩa t�
 2. Soạn bài giảng và luyện tập.
 3. Giải lại mọi đáp số bằng cách khác.
 4. Xem từng bước của từng hình ở cỡ laptop và cỡ điện thoại.
-5. Nhờ một Claude khác chưa biết gì về bài đọc thử, rồi sửa.
+5. Nhờ một Claude khác chưa biết gì về bài đọc thử theo ba việc ở mục "Cách giảng riêng của từng môn", rồi sửa.
 
 Kiểu bài giống chương trước thì làm luôn. Kiểu mới thì dừng hỏi trước khi làm.
 
@@ -81,12 +81,45 @@ Các quy tắc viết bài áp dụng cho mọi môn. Mỗi môn có thêm phầ
 
 Kiểu bài nào được duyệt thì ghi cách giảng vào `cach-giang/<môn>.md`, cùng với ký hiệu, quy ước dấu và màu của môn đó. Bài sau cùng kiểu thì viết tiếp, không cần hỏi lại. Kiểu bài mới thì dừng hỏi.
 
-Trước khi gửi một bài, nhờ một Claude khác chưa biết gì về bài, chỉ đưa bài giảng, làm hai việc:
+Trước khi gửi một bài, nhờ một Claude khác chưa biết gì về bài làm ba việc:
 
-- Đọc và báo câu nào không hiểu, chữ hay ký hiệu nào dùng trước khi giải thích.
-- Giải câu dễ và câu hiểu của đúng phần đó, mỗi bước chỉ ra dựa vào câu nào trong bài. Bước nào không chỉ ra được là bài còn thiếu, sửa xong mới gửi.
+1. Chỉ dùng bài giảng, giải câu luyện tập của bài, mỗi bước chỉ ra dựa vào câu nào. Bước nào không chỉ ra được là bài còn thiếu.
+2. Liệt kê câu, hình, ký hiệu nào không dùng tới khi giải, và câu nào nói điều hiển nhiên. Xét bỏ theo mục "Bố cục và câu chữ của các môn mới".
+3. Đọc riêng từng câu như đang nghe giảng. Câu nào nghe lạ, thiếu chủ ngữ hoặc đọc lại mới hiểu thì viết lại.
 
 Chương mà ngân hàng đề chưa kiểm xong thì viết bài giảng trước, trang luyện tập thêm sau: chưa khai báo `luyen` thì chương đó không có mục luyện tập.
+
+## Bố cục và câu chữ của các môn mới
+
+Áp dụng cho EE2011, MT1009, SP1031, EN1003. Chỗ nào khác với các mục bên dưới thì theo mục này. Giọng văn chuẩn: bài 1 và bài 2 chương 1 của TR2005.
+
+**Bố cục**
+
+1. Mỗi bài trả lời đúng một câu hỏi. Có câu hỏi thứ hai thì tách thành bài mới.
+2. Mỗi bài tối đa 600 từ kể cả lời của hình (không tính phần bấm mới mở), 4 tên gọi hoặc đại lượng mới, 4 hình, 5 bước bấm. Vượt thì tách bài, không nén câu cho ngắn. `kiem.py` báo bài vượt mức. Tên gọi mới khai báo ở `moi` của bài. Một cặp hình "Chỗ dễ nhầm" tính là một hình. Hình và chữ của câu luyện tập không tính.
+3. Cả bài dùng một vật, từ câu mở đầu tới bài mẫu. Số liệu của đề đưa ra ngay sau hình mở đầu, các hình sau dùng luôn số đó.
+4. Mỗi ý chỉ nói một lần. Lời của hình đã nói thì đoạn chữ dưới hình chỉ gọi tên và đưa công thức.
+5. Câu nào mà bài mẫu và câu luyện tập không dùng tới thì bỏ, hoặc chuyển sang bài dùng tới nó. Trừ câu mở đầu, định nghĩa, lời giải thích vì sao, và điều kiện dùng của công thức.
+6. MT1009 không cần vẽ vật thật bên cạnh trục số hay đồ thị, vì đồ thị chính là vật đang xét.
+
+**Câu chữ**
+
+1. Người đọc chưa biết kiến thức mới của bài, nhưng đã biết kiến thức phổ thông và chuyện thường ngày. Không viết điều hiển nhiên hoặc điều nhìn hình là thấy, như "Đèn tắt", "Hai hình chỉ khác chiều mũi tên".
+2. Chữ dùng để nói điều người đọc không tự thấy được: vì sao, và từ đó tính được gì. Giữ lý do chọn công thức và lý do của từng bước tính.
+3. Viết câu đầy đủ, có chủ ngữ, như đang giảng trên lớp. Không viết một chuỗi câu cụt.
+4. Từ đã học ở phổ thông (dòng điện, mạch kín, đồ thị, chỉ số dưới) thì dùng thẳng. "Chưa có thuật ngữ" ở mục "Cách mở bài" chỉ nói về thuật ngữ mới của bài. Sách có từ thì dùng từ của sách.
+5. Cách vẽ không phải sự thật. Điện thế vẽ thành độ cao, nhưng điện tích không lên cao hay tụt xuống, chỉ có điện thế tăng hay giảm.
+6. Lời của hình không tả nét vẽ ("được vẽ đậm", "vẽ nét đứt"). Cần thì ghi chú thẳng lên hình.
+7. Không dùng "cái này", "cái kia", "thứ đó" khi gọi tên được. Với mạch điện thì dùng "điểm", "vị trí" thay cho "chỗ".
+8. Câu hỏi dẫn dắt nói rõ đang hỏi về vật nào, đọc một lần là hiểu.
+
+| Không viết | Viết |
+| --- | --- |
+| Hở một chỗ. Hai bóng tắt cùng lúc. Vậy có một thứ chạy qua cả hai bóng, và chỉ chạy khi vòng kín. | Ngắt dây ở bất kỳ điểm nào thì cả hai đèn cùng tắt, vì dòng điện chỉ chạy khi mạch kín. |
+| Ắc quy nâng điện tích lên cao, rồi điện tích tụt xuống qua hai đèn và làm đèn sáng. | Ắc quy giữ cho điện thế ở cực dương cao hơn ở cực âm, nên có dòng điện chạy qua hai đèn. Qua mỗi đèn, điện thế giảm đi một phần. |
+| Đèn tắt, cả điện áp của pin nằm trên diode. | Diode không cho dòng điện đi qua nên đèn tắt. Lúc này điện áp giữa hai đầu diode bằng điện áp của pin. |
+| Từ thông lớn đã đủ làm đèn sáng chưa? | Giữ khung đứng yên ở vị trí có từ thông lớn nhất thì đèn có sáng không? |
+| Ít đường sức xuyên qua khung hơn. | Nhìn dọc theo đường sức thì khung nghiêng trông hẹp hơn, nên ít đường sức xuyên qua khung hơn. |
 
 ## Cách mở bài
 
@@ -143,7 +176,7 @@ Soát lại trước khi xong bài: liệt kê mọi thuật ngữ và ký hiệ
 
 - Giải thích ngắn gọn, vừa đủ để hiểu hiện tượng. Không đi vào nguyên tử hay cấu tạo vật liệu.
 - Mỗi khái niệm chỉ định nghĩa một lần. Lời của hình đã nói thì đoạn chữ dưới hình không nói lại.
-- Mỗi bài dài cỡ các bài của chương 1 của TR2005, khoảng 450 tới 800 từ kể cả lời của hình, không tính phần bấm mới mở. Câu nào bỏ đi mà vẫn hiểu thì bỏ. Dài hơn thì tách thành hai bài.
+- Mỗi bài của TR2005 dài cỡ các bài của chương 1, khoảng 450 tới 800 từ kể cả lời của hình, không tính phần bấm mới mở. Câu nào bỏ đi mà vẫn hiểu thì bỏ. Dài hơn thì tách thành hai bài.
 - Hình đã cho thấy thì chữ chỉ nói một câu, không giảng lại bằng lời.
 - Rút gọn thì vẫn giữ điều kiện dùng của công thức.
 - Đọc từ trên xuống như đọc sách. Thứ gì chưa giải thích thì chưa nhắc tới, ký hiệu nào cũng nói nghĩa trước khi dùng.

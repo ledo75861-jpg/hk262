@@ -729,6 +729,16 @@ for q in bat.values():
     for p in bat.values():
         if p['id'] < q['id'] and not p.get('san') and not q.get('san') and (p.get('chung') or p['id']) != (q.get('chung') or q['id']) and khuon(p) & khuon(q): loi.append(('hai câu cùng đề mà chưa khai báo chung', p['id'], q['id']))
 if D['thieuCuoi']: loi.append(('bài chưa có câu luyện tập ở cuối', D['thieuCuoi']))
+# mức tối đa của một bài ở các môn mới. TR2005 viết trước khi có mức này
+MUC = {'tu': (600, 'từ'), 'moi': (4, 'tên gọi mới'), 'hinh': (4, 'hình'), 'buoc': (5, 'bước bấm')}
+for b in D['doDai']:
+    if b['mon'] == 'tr2005': continue
+    dem += len(MUC)
+    if b.get('moi') is None: loi.append((b['id'], 'chưa khai báo moi, danh sách tên gọi và đại lượng mới của bài')); continue
+    if b['la']: loi.append((b['id'], 'tên gọi trong moi không có trong bài', b['la']))
+    for k, (muc, ten) in MUC.items():
+        co = len(b[k]) if k == 'moi' else b[k]
+        if co > muc: loi.append((b['id'], f'{co} {ten}, mức tối đa là {muc}: tách bài'))
 if D['hinhLoi']: loi.append(('hình lỗi', D['hinhLoi']))
 if D['thieu']: loi.append(('thiếu', D['thieu']))
 dem += D['soTN']
