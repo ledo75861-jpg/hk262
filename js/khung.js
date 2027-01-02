@@ -2,7 +2,7 @@
 (() => {
 const md = HK.md, KHOA = 'hk262', MOC = [2, 10, 25], NGAY = 864e5, THU = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
 /* bai, cau, sai, lich, nen: có từ đầu. Các mục thêm sau: tiep (bộ số cho lần sau), dang (bài đang làm dở), on (ngày gặp lại cả bài), nay (các bài đã nhắc hôm nay),
-   hoc (các bài học và trang luyện tập đã nhắc hôm nay), nhac (giờ nhắc trong lịch điện thoại), dg (ngày ôn và mức của từng dạng, xem phần ôn theo dạng), vd (dạng của câu vừa làm), luot (lượt luyện tập đang làm), xl (ngày gần nhất làm xong một lượt của từng chương).
+   hoc (các bài học và trang luyện tập đã nhắc hôm nay), nhac (giờ nhắc trong lịch điện thoại), dg (ngày ôn và mức của từng dạng, xem phần ôn theo dạng), vd (dạng của câu vừa làm), luot (lượt luyện tập đang làm, ca: 1 là lượt lấy câu của cả chương), xl (ngày gần nhất làm xong một lượt của từng chương).
    Tiến độ lưu từ trước không có các mục thêm sau, nên lấy giá trị trống. */
 const TRONG = () => ({ bai: {}, cau: {}, sai: {}, lich: [], nen: '', tiep: {}, dang: {}, on: {}, nay: {}, hoc: {}, nhac: {}, dg: {}, vd: '', luot: null, xl: {} }), MOI_NGAY = 5, SO_CAU = 5;
 let S = TRONG();
@@ -29,7 +29,9 @@ HK.daDung = id => tong(id, HK.cau[id].cuoi ? 'tu' : 'dung') > 0;
 const DANG = HK.dang || {}, dangCua = id => Object.keys(DANG).find(d => DANG[d].cau.includes(goc(id)));
 const daGap = d => DANG[d].cau.some(x => HK.soLan(x)), mucCau = (d, q) => DANG[d].muc.findIndex(m => m.includes(q)) + 1, caoNhat = d => DANG[d].muc.length;
 /* đã học một bài giảng: đã đánh dấu học xong, hoặc đã làm xong câu luyện ở cuối bài đó (phòng khi quên đánh dấu) */
-const daHoc = b => S.bai[b] === 'xong' || !!S.cau[HK.bai[b]?.khoi.at(-1).cau]?.lan, hocXong = q => !HK.veBai?.[q] || daHoc(HK.veBai[q]), lucLam = q => Math.max(...nhom(q).map(x => S.cau[x]?.luc || S.cau[x]?.ngay || 0));
+/* caChuong: chỉ bật trong lúc lapLuot chọn câu cho một lượt cả chương, khi đó câu của bài chưa học cũng được lấy */
+let caChuong = false;
+const daHoc = b => S.bai[b] === 'xong' || !!S.cau[HK.bai[b]?.khoi.at(-1).cau]?.lan, hocXong = q => caChuong || !HK.veBai?.[q] || daHoc(HK.veBai[q]), lucLam = q => Math.max(...nhom(q).map(x => S.cau[x]?.luc || S.cau[x]?.ngay || 0));
 /* tiến độ lưu từ lúc chưa có mức: đã tự giải đúng câu mức nào thì lần sau lấy mức kế tiếp, mới giải từng bước thì mức 2 */
 const mucDang = d => S.dg[d]?.muc ?? (daGap(d) ? Math.min(caoNhat(d), Math.max(1, ...DANG[d].cau.filter(HK.daDung).map(q => mucCau(d, q))) + 1) : 1), vuaDung = x => x?.dung ?? !!(x && !x.vi && (x.nac || x.vung));
 /* câu kế tiếp của một dạng. Câu mới thì chỉ lấy khi đã học xong bài giảng cần cho câu đó. Dạng chưa gặp mà chưa học tới thì trả về '' */
@@ -160,11 +162,14 @@ const baiKe = (m, k) => { const ds = baiCua(m); return k === 'truoc' ? ds.find(b
 const hienSan = c => c.luyen.filter(q => { const d = dangCua(q); return !d || q === (DANG[d].cau.find(x => HK.soLan(x)) || chonCau(d) || DANG[d].cau[0]); });
 const dangTrong = c => Object.keys(DANG).filter(d => DANG[d].cau.some(q => c.luyen.includes(q)));
 /* một lượt luyện tập: câu tới ngày ôn, dạng chưa gặp, câu phụ chưa làm, dạng lâu chưa gặp, rồi câu đã làm lâu nhất. Chỉ lấy câu của bài giảng đã học xong.
-   Vòng đầu giữ cho lượt có cả hai loại: nhiều nhất 3 câu tính và 2 câu hiểu, mỗi dạng một câu. Chưa đủ câu thì vòng sau bỏ hai giới hạn đó */
+   Vòng đầu giữ cho lượt có cả hai loại: nhiều nhất 3 câu tính và 2 câu hiểu, mỗi dạng một câu. Chưa đủ câu thì vòng sau bỏ hai giới hạn đó.
+   ca: lượt cả chương, lấy cả câu của bài chưa học. Chưa học bài nào có câu luyện tập thì lượt nào cũng là lượt cả chương */
 const xaoDs = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
-const lapLuot = c => {
+const coHoc = c => c.luyen.some(hocXong);
+const lapLuot = (c, ca) => { const han = toiHan(); caChuong = !!ca; try { return chonLuot(c, han); } finally { caChuong = false; } };
+const chonLuot = (c, han) => {
   const ds = dangTrong(c), co = c.luyen.filter(hocXong), tinh = q => HK.cau[q].loai === 'buoc', ra = [], coDang = new Set();
-  const nhom = [toiHan().filter(q => c.luyen.includes(q)), xaoDs(ds.filter(d => !daGap(d)).map(chonCau).filter(Boolean)), xaoDs(co.filter(q => !dangCua(q) && !HK.soLan(q) && !HK.cau[q].onO)),
+  const nhom = [han.filter(q => c.luyen.includes(q)), xaoDs(ds.filter(d => !daGap(d)).map(chonCau).filter(Boolean)), xaoDs(co.filter(q => !dangCua(q) && !HK.soLan(q) && !HK.cau[q].onO)),
     ds.filter(d => daGap(d) && !S.dg[d]?.vung).sort((x, y) => (S.dg[x]?.luc || 0) - (S.dg[y]?.luc || 0)).map(chonCau), co.filter(q => HK.soLan(q) || !dangCua(q)).sort((x, y) => lucLam(x) - lucLam(y))];
   const them = (q, chat) => { const d = dangCua(q); if (!q || ra.length >= SO_CAU || ra.includes(q) || d && coDang.has(d) || chat && ra.filter(x => tinh(x) === tinh(q)).length >= (tinh(q) ? 3 : 2)) return; ra.push(q); if (d) coDang.add(d); };
   for (const chat of [true, false]) nhom.forEach(n => n.forEach(q => them(q, chat))); return xaoDs(ra);
@@ -225,7 +230,9 @@ const NHAN = { doc: 'Đã đọc trước', xong: 'Đã học xong' };
 const tenSo = m => m.soTay || ['Sổ công thức', 'Mỗi dòng ghi công thức, nghĩa từng ký hiệu và lúc nào thì dùng.'];
 function trangMon(m, den) {
   cho('', '', m.id); $.className = 'rong bai';
-  $.append(the('section', `<h1>${m.ten}</h1><p>${md(m.gioi)}</p><p class="phu">${md(m.thi)}</p>${HK.so.some(s => s.mon === m.id) ? `<div><a class="nut" href="#${m.id}-so">${tenSo(m)[0]}</a></div>` : ''}`));
+  /* chương để luyện tập ngay: chương có lượt đang dở, rồi chương học gần nhất, chưa học gì thì chương đầu */
+  const cl = m.chuong.filter(c => c.luyen), lt = cl.find(c => dangLuot(m, c)) || cl.filter(c => c.bai.some(daHoc)).at(-1) || cl[0], so = HK.so.some(s => s.mon === m.id);
+  $.append(the('section', `<h1>${m.ten}</h1><p>${md(m.gioi)}</p><p class="phu">${md(m.thi)}</p>${lt || so ? `<div class="hang">${lt ? `<a class="nut chinh" href="#${maLuot(m, lt)}-luyen">Luyện tập chương ${m.chuong.indexOf(lt) + 1}</a>` : ''}${so ? `<a class="nut" href="#${m.id}-so">${tenSo(m)[0]}</a>` : ''}</div>` : ''}`));
   const co = m.chuong.some(c => c.bai);
   m.chuong.forEach((c, i) => (c.bai || !co && m.chuong.length === 1) && $.append(the('section', `<h2${c === den ? ' data-den' : ''}>${m.chuong.length > 1 ? `Chương ${i + 1}. ` : ''}${c.ten}</h2>${c.bai ? `<div class="dong">${c.bai.map((b, j) => `<a href="#${b}"><span class="ma">Bài ${j + 1}</span><span class="ten">${md(HK.bai[b].ten)}</span><span class="tt">${NHAN[S.bai[b]] || ''}</span></a>`).join('')}${c.luyen ? `<a href="#${m.id}-${c.id}-luyen"><span class="ma">Luyện tập</span><span class="ten">${c.luyen.length} câu</span><span class="tt">Đúng ${c.luyen.filter(q => HK.daDung(q)).length}/${c.luyen.length}</span></a>` : ''}</div>` : '<p class="phu">Sắp có</p>'}`)));
   /* chương chưa có bài thì gom vào một danh sách, để trang không dài ra vì các chương trống */
@@ -256,13 +263,13 @@ function trangBai(b, id) {
 }
 const maLuot = (m, c) => `${m.id}-${c.id}`, dangLuot = (m, c) => S.luot?.ma === maLuot(m, c) && S.luot.i < S.luot.ds.length && S.luot.ds.every(q => HK.cau[q]) ? S.luot : null;
 function trangLuyen(m, c) {
-  cho(m.id, m.ten); $.className = 'bai'; const xong = c.luyen.filter(q => HK.daDung(q)).length, ma = maLuot(m, c), dl = dangLuot(m, c), n = lapLuot(c).length, ds = dangTrong(c), sauBai = q => c.bai.indexOf(HK.veBai[q]) + 1, chuaHoc = c.bai.find(b => !daHoc(b));
-  $.append(the('section', `<h1>Luyện tập chương ${m.chuong.indexOf(c) + 1}</h1><p class="phu">${c.ten}, đúng ${xong}/${c.luyen.length} câu</p><div class="hang">${dl ? `<a class="nut chinh" href="#${ma}-luot">Làm tiếp, câu ${dl.i + 1}/${dl.ds.length}</a>` : n ? `<button type="button" class="nut chinh" data-luot>Bắt đầu lượt ${n} câu</button>` : `<a class="nut chinh" href="#${chuaHoc}">Học bài ${c.bai.indexOf(chuaHoc) + 1}</a><span class="phu">Câu đầu tiên mở sau bài ${Math.min(...c.luyen.map(sauBai))}</span>`}</div>`));
-  $.querySelector('[data-luot]')?.addEventListener('click', () => { batLuot(m, c); location.hash = ma + '-luot'; });
+  cho(m.id, m.ten); $.className = 'bai'; const xong = c.luyen.filter(q => HK.daDung(q)).length, ma = maLuot(m, c), dl = dangLuot(m, c), hoc = coHoc(c), het = c.luyen.every(hocXong), n = lapLuot(c, !hoc).length, ds = dangTrong(c), sauBai = q => c.bai.indexOf(HK.veBai[q]) + 1, chuaHoc = c.bai.find(b => !daHoc(b));
+  $.append(the('section', `<h1>Luyện tập chương ${m.chuong.indexOf(c) + 1}</h1><p class="phu">${c.ten}, đúng ${xong}/${c.luyen.length} câu</p><div class="hang">${dl ? `<a class="nut chinh" href="#${ma}-luot">Làm tiếp, câu ${dl.i + 1}/${dl.ds.length}</a>` : `<button type="button" class="nut chinh" data-luot="${hoc ? '' : 1}">Bắt đầu lượt ${n} câu</button>${!hoc ? `<a class="nut" href="#${chuaHoc}">Học bài ${c.bai.indexOf(chuaHoc) + 1}</a>` : het ? '' : `<button type="button" class="nut" data-luot="1">Lượt ${lapLuot(c, true).length} câu cả chương</button>`}`}</div>${dl || het ? '' : `<p class="phu">${hoc ? 'Lượt thường chỉ có câu của các bài bạn đã học. Lượt cả chương có thêm câu của bài chưa học.' : 'Bạn chưa học bài nào có câu luyện tập, nên lượt này lấy câu của cả chương.'}</p>`}`));
+  $.querySelectorAll('[data-luot]').forEach(x => x.addEventListener('click', () => { batLuot(m, c, x.dataset.luot); location.hash = ma + '-luot'; }));
   if (ds.length) {
     /* mỗi vạch là một mức khó của dạng, vạch đậm là mức đã qua */
     const TEN_MUC = ['dễ', 'vừa', 'cỡ đề thi'], vung = d => S.dg[d]?.vung, qua = d => vung(d) ? caoNhat(d) : daGap(d) ? mucDang(d) - 1 : 0;
-    const tt = d => vung(d) ? 'Đã vững' : daGap(d) ? `Câu tới: ${TEN_MUC[mucDang(d) - 1]}` : chonCau(d) ? 'Chưa làm' : `Mở sau bài ${sauBai(DANG[d].muc[0][0])}`;
+    const tt = d => vung(d) ? 'Đã vững' : daGap(d) ? `Câu tới: ${TEN_MUC[mucDang(d) - 1]}` : chonCau(d) ? 'Chưa làm' : `Học ở bài ${sauBai(DANG[d].muc[0][0])}`;
     $.append(the('section', `<div class="tua"><h2>Dạng bài</h2><span>Đã vững ${ds.filter(vung).length}/${ds.length}</span></div><div class="dong dang">${ds.map(d => `<div><span class="ten">${md(DANG[d].ten)}</span><span class="bac" aria-hidden="true">${DANG[d].muc.map((_, j) => `<i${j < qua(d) ? ' class="day"' : ''}></i>`).join('')}</span><span class="tt">${tt(d)}</span></div>`).join('')}</div>`, 'nha'));
   }
   /* danh sách đủ câu: ghi trạng thái, không ghi dạng */
@@ -271,7 +278,7 @@ function trangLuyen(m, c) {
   $.append(the('section', `<div class="hang"><a class="nut" href="#${m.id}">Danh sách bài</a>${sangChuong(m, c)}</div>`));
 }
 /* ---------- một lượt luyện tập ---------- */
-const batLuot = (m, c) => { S.luot = { ma: maLuot(m, c), ds: lapLuot(c), i: 0, lan: [], loi: {} }; luu(); };
+const batLuot = (m, c, ca = !coHoc(c)) => { S.luot = { ma: maLuot(m, c), ...(ca && { ca: 1 }), ds: lapLuot(c, ca), i: 0, lan: [], loi: {} }; luu(); };
 function trangLuot(m, c) {
   cho(m.id, m.ten); $.className = 'bai'; const ma = maLuot(m, c); if (S.luot?.ma !== ma || !S.luot.ds.every(q => HK.cau[q])) batLuot(m, c);
   const l = S.luot, N = l.ds.length, chuong = `Luyện tập chương ${m.chuong.indexOf(c) + 1}`; if (!N) { location.hash = ma + '-luyen'; return; }
@@ -284,7 +291,7 @@ function trangLuot(m, c) {
 }
 function ketLuot(m, c) {
   const l = S.luot, dung = l.lan.filter(x => !x).length, loi = Object.entries(l.loi).sort((a, b) => b[1] - a[1]), doc = [...new Set(l.ds.filter((_, j) => l.lan[j]).map(HK.baiCuaCau))].filter(Boolean);
-  $.append(the('section', `<h1>Đúng ngay ${dung}/${l.ds.length} câu</h1>${loi.length ? '' : '<p>Lượt này bạn không sai câu nào.</p>'}<div class="hang"><button type="button" class="nut chinh" data-moi>Làm lượt mới</button><a class="nut" href="#${maLuot(m, c)}-luyen">Về trang luyện tập</a></div>`)); $.querySelector('[data-moi]').onclick = () => { batLuot(m, c); di(); };
+  $.append(the('section', `<h1>Đúng ngay ${dung}/${l.ds.length} câu</h1>${loi.length ? '' : '<p>Lượt này bạn không sai câu nào.</p>'}<div class="hang"><button type="button" class="nut chinh" data-moi>Làm lượt mới</button><a class="nut" href="#${maLuot(m, c)}-luyen">Về trang luyện tập</a></div>`)); $.querySelector('[data-moi]').onclick = () => { batLuot(m, c, l.ca || !coHoc(c)); di(); };
   if (loi.length) $.append(the('section', `<div class="tua"><h2>Lỗi đã gặp</h2></div><div class="dong hai">${loi.map(([t, n]) => `<div><span class="ten">${md(t)}</span><span class="tt">${n} lần</span></div>`).join('')}</div>`, 'nha'));
   if (doc.length) $.append(the('section', `<div class="tua"><h2>Nên đọc lại</h2></div><div class="dong hai">${doc.map(b => `<a href="#${b}"><span class="ten">${md(HK.bai[b].ten)}</span><span class="tt">Bài ${c.bai.indexOf(b) + 1}</span></a>`).join('')}</div>`, 'nha'));
 }
