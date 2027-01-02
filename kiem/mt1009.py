@@ -39,6 +39,8 @@ def xa_nhat(a, d, le):
 
 
 def giai(q, b):
+    if q == 'mt-c1-b1':
+        d = b['a'] * (1 + b['d'] / 100) - b['a']; t, x = xa_nhat(b['a'], d, 1); return [d, x - d, x, 100 - 100 * (t - x) / t]
     if q == 'mt-c2-b1':
         r = nghiem(lambda x: x ** 3 + b['p'] * x - b['q'], b['a'], b['b']); return [chia_doi(r, b['a'], b['b'], n) for n in range(4)]
     if q == 'mt-c2-b2':
@@ -91,6 +93,8 @@ SO += [('M2', cong_nhat(_g, 1, 3), 2), ('cong ở 3', cong_nhat(_g, 2.9999, 3), 
 _c = lambda x: math.sqrt(1 + x ** 3); _x = lambda n: [2 * k / n for k in range(n + 1)]; _I = lambda n: da_giac(_x(n), [_c(x) for x in _x(n)])
 _cau = 2 / 6000 * sum(_c(2 * (k + .5) / 1000 + d) * w for k in range(1000) for d, w in ((-.001, 1), (0, 4), (.001, 1)))  # tích phân bằng công thức Simpson, khác với hình thang
 SO += [('tích phân', _cau, 3.2413), ('2 hình thang', _I(2), 3.4142), ('4 hình thang', _I(4), 3.2833), ('quên chia 2', _I(4) + .25 * (_c(0) + _c(2)), 4.2833)] + [('f tại mốc', _c(x), v) for x, v in zip(_x(4), (1, 1.0607, 1.4142, 2.0917, 3))]
+_t, _d = xa_nhat(13.46, .15, 1)
+SO += [('a đã làm tròn', _t, 13.5), ('sai số sau khi làm tròn', _d, .19), ('tương đối, %', _len(100 * _d / _t), 1.4075), ('viên bi, %', 100 * .19 / .4, 47.5), ('ba lần bấm cách số thật không quá 0.15', max(abs(v - 13.43) for v in (13.39, 13.46, 13.58)) <= .1501, True)]
 _g1 = lambda x: 2 * (x + 1) ** -.5; _g2 = lambda x: (4 - x ** 3) ** .5; _p = lap(_g1, 1.5, 9); _h = lap(_g2, 1.5, 2)
 SO += [('|f(1.3)|', abs(_f(1.3)), .113), ('m', min(doc(_f, 1 + k / 500) for k in range(501)), 5), ('dốc lớn nhất', doc(_f, 2), 16), ('sai số x*', _len(abs(_f(1.3)) / 5), .0226), ('chia cho 16', _len(abs(_f(1.3)) / 16), .0071), ('nghiệm trong 0.0226', .0071 < _r - 1.3 < .0226, True)]
 SO += [(f'lặp từ 1.5, lần {k}', _p[k], v) for k, v in ((1, 1.2649), (2, 1.3289), (3, 1.3105), (4, 1.3157), (7, 1.3146), (8, 1.3146), (9, 1.3146))] + [('lần 6 chưa đứng yên', round(_p[6], 4) != 1.3146, True)] + [(f'lặp từ 1, lần {k}', v, w) for k, (v, w) in enumerate(zip(lap(_g1, 1, 3)[1:], (1.4142, 1.2872, 1.3224)))]
