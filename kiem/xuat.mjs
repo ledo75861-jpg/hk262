@@ -11,6 +11,8 @@ const hinhLoi = []; for (const [id, b] of Object.entries(HK.bai)) for (const k o
 for (const q of Object.values(HK.cau)) for (const h of [...hinhCua(q), ...paVe(q)]) { const t = new HK.But(); h.ve(t, h.p0 || {}); if (/NaN|undefined/.test(t.s)) hinhLoi.push([q.id]); }
 const thieuCuoi = Object.entries(HK.bai).filter(([, b]) => !b.khoi.at(-1).cau).map(([id]) => id);
 const mon = HK.mon.flatMap(m => m.chuong.flatMap(c => [...(c.bai || []).filter(b => !HK.bai[b]), ...(c.luyen || []).filter(q => !HK.cau[q])]));
+/* môn có từ hai chương thì chương nào cũng cần độ dài trên thanh tiến trình: số giờ dương, độ khó 1 tới 3 */
+const thieuDai = HK.mon.filter(m => m.chuong.length > 1).flatMap(m => m.chuong.filter(c => { const [g, k] = HK.doDai[m.id]?.[c.id] || []; return !(g > 0 && [1, 2, 3].includes(k)); }).map(c => `${m.id}-${c.id}`));
 /* độ dài bài giảng: số từ kể cả lời của hình, không tính phần bấm mới mở, hàng điều khiển và câu luyện tập; số tên gọi mới (moi), số hình (một cặp dễ nhầm là một hình), số bước bấm */
 const demTu = x => typeof x === 'string' ? HK.md(x).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(w => /\p{L}/u.test(w)).length : Array.isArray(x) ? x.reduce((a, y) => a + demTu(y), 0) : 0;
 const tuCua = k => typeof k === 'string' ? demTu(k) : k.hinh ? demTu([k.hinh.chuThich, (k.hinh.canh || []).map(s => [s.ten, s.chu])]) : demTu([k.h, k.ct, k.khi, k.mau, k.doi?.map(o => o.t)]);
@@ -70,4 +72,4 @@ const thuSo = HK.mon.map(m => {
     return { lam: lam || '', so: SO.map(v => [v, HK.soCau(q, q.buoc[0], v)]), cap: CAP.map(([a, b]) => [a, b, HK.nhieu(q, { a, b }).length]) }; });
   delete HK.cau[id]; delete HK.dsTN[id]; c.luyen = cu; return { mon: m.id, so: m.so, ra };
 });
-console.log(JSON.stringify({ doDai, thuSo, thieuDuoi, tnLoi, soTN, docLoi, dangLoi, thieuViSao, thieuDang, thieuMuc1, thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));
+console.log(JSON.stringify({ doDai, thuSo, thieuDuoi, tnLoi, soTN, docLoi, dangLoi, thieuViSao, thieuDang, thieuMuc1, thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieuDai, thieu: [...mon, ...dungTrongBai], sot, soChu }));

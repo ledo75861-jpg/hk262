@@ -730,6 +730,7 @@ for q in bat.values():
     # bài làm dở (san) cố ý lặp lại đề để tăng dần số bước tự điền, nên không gộp
     for p in bat.values():
         if p['id'] < q['id'] and not p.get('san') and not q.get('san') and (p.get('chung') or p['id']) != (q.get('chung') or q['id']) and khuon(p) & khuon(q): loi.append(('hai câu cùng đề mà chưa khai báo chung', p['id'], q['id']))
+if D['thieuDai']: loi.append(('chương chưa khai báo đúng số giờ và độ khó ở HK.doDai', D['thieuDai']))
 if D['thieuCuoi']: loi.append(('bài chưa có câu luyện tập ở cuối', D['thieuCuoi']))
 # mức tối đa của một bài ở các môn mới. TR2005 viết trước khi có mức này
 MUC = {'tu': (600, 'từ'), 'moi': (4, 'tên gọi mới'), 'hinh': (4, 'hình'), 'buoc': (5, 'bước bấm')}
