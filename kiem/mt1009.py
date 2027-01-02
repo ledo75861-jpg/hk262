@@ -79,6 +79,98 @@ def giai(q, b):
     if q == 'mt-c5-b3':
         h = (b['b'] - b['a']) / b['n']; M = cong_nhat(lambda x: 1 / x ** 2, b['a'], b['b']); return [h, M, b['n'] * khe(M, h)]
 
+    if q.startswith(('mt-c1-d', 'mt-c2-d')): return theo_dang(q[3:], b)
+
+
+def tin(a, d):
+    """Xét từng chữ số của a từ trái sang phải. Trả về (số chữ số đáng tin, số mũ k của hàng cuối còn đáng tin)."""
+    chu, n, cuoi, d = str(a), 0, None, Decimal(repr(d)); k = chu.index('.') - 1
+    for c in chu:
+        if c == '.': continue
+        if d > Decimal(5).scaleb(k - 1): break
+        n, cuoi, k = n + 1, k, k - 1
+    return n, cuoi
+
+
+def nhieu_nhat(dk, tren):
+    """Số lớn nhất trong (0, tren) còn thỏa dk, dk đúng rồi mới sai."""
+    u, v = 0, tren
+    for _ in range(80):
+        m = (u + v) / 2; u, v = (m, v) if dk(m) else (u, m)
+    return u
+
+
+def canh(f, a, b, ham):
+    """Giá trị lớn nhất (max) hoặc nhỏ nhất (min) của |f'| trên [a, b], dò trên lưới."""
+    return ham(doc(f, a + (b - a) * k / 400) for k in range(401))
+
+
+def cong_don(d, q):
+    """Tổng các bước nhảy còn lại khi mỗi bước co q lần, bước vừa xong dài d."""
+    return sum(d * q ** i for i in range(1, 400))
+
+
+def cat(f, x):
+    """Chỗ tiếp tuyến tại x cắt trục hoành, độ dốc lấy bằng sai phân."""
+    return x - f(x) * 2e-6 / (f(x + 1e-6) - f(x - 1e-6))
+
+
+def theo_dang(q, b):
+    """Câu luyện tập theo dạng. Câu có chữ a, b ở cuối mã là câu hỏi một đáp số khác của cùng đề."""
+    goc = q.rstrip('ab'); phu = q != goc
+    if goc == 'c1-d1-1': d = b['a'] * (1 + b['d'] / 100) - b['a']; x = xa_nhat(b['a'], d, 2)[1]; return [d, x - d, x]
+    if goc == 'c1-d1-2': t, x = xa_nhat(b['L'], b['d'], 1); return [x - b['d'], x, 100 - 100 * (t - x) / t][:2 if phu else 3]
+    if goc == 'c1-d1-3': d = nhieu_nhat(lambda z: xa_nhat(b['m'], z, 2)[1] <= b['E'], b['E']); return [b['E'] - d, d, 100 * (1 + d / b['m']) - 100][:2 if phu else 3]
+    if goc == 'c1-d1-4':
+        lo, S, hi = (sum(b[x] + s * b[p] for x, p in ('xp', 'yq', 'zr')) for s in (-1, 0, 1)); t = round(round(S, 6) + 1e-9, 1); D = max(abs(t - lo), abs(t - hi)); return [S, hi - S, D - (hi - S), D, 100 * D / t][:4 if phu else 5]
+    if goc == 'c1-d2-1': n, k = tin(b['a'], b['d']); return [k, n]
+    if goc == 'c1-d2-2': d = b['a'] * (1 + b['e'] / 100) - b['a']; n, k = tin(b['a'], d); return [d, k, n]
+    if goc == 'c1-d2-3':
+        k = next(k for k in range(5, -9, -1) if tin(b['a'], 5 * 10 ** (k - 1))[0] >= b['n']); d = nhieu_nhat(lambda z: tin(b['a'], z)[0] >= b['n'], 50); return [k, d, 100 * (1 + d / b['a']) - 100][:2 if phu else 3]
+    if goc == 'c1-d2-4':
+        n0, k0 = tin(b['a'], b['d']); k = next(k for k in range(k0, 9) if xa_nhat(b['a'], b['d'], -k)[1] <= .5 * 10 ** k)
+        return [n0, xa_nhat(b['a'], b['d'], -k0)[1], n0 - (k - k0), xa_nhat(b['a'], b['d'], -k)[1]][:3 if phu else 4]
+    if goc == 'c1-d3-1': m = doc(lambda x: 2 * x ** 3 - 5 * x, b['x']); return [m, m * b['e']]
+    if goc == 'c1-d3-2':
+        V = lambda p, r, h: p * r * r * h; r, h = b['r'], b['h']; x = [doc(lambda p: V(p, r, h), 3.14) * .0016, doc(lambda t: V(3.14, t, h), r) * .02, doc(lambda t: V(3.14, r, t), h) * .05]; return [*x, sum(x), 100 * sum(x) / V(3.14, r, h)][:4 if phu else 5]
+    if goc == 'c1-d3-3':
+        F = lambda x, y: x * (x * x + y) - 2 * y * y; x, y = b['x'], b['y']; e = 1e-5; X = (F(x + e, y) - F(x - e, y)) / 2 / e; Y = (F(x, y + e) - F(x, y - e)) / 2 / e
+        D = max(abs(X * s * .003 + Y * t * .005) for s in (-1, 1) for t in (-1, 1)); return [X, Y, D, D / abs(F(x, y))][:3 if phu else 4]
+    if goc == 'c1-d3-4':
+        I = lambda p, u, v: v - p * u
+        if phu: return [I(3.14, b['u'], b['v'])]
+        T = doc(lambda p: I(p, b['u'], b['v']), 3.14) * .0016 + doc(lambda u: I(3.14, u, b['v']), b['u']) * b['p']; return [T, T + b['q']]
+    # chương 2, dạng 1: hàm f, đoạn, nghiệm gần đúng
+    if goc.startswith('c2-d1'):
+        f, hi = {'1': (lambda x: x * (x * x + b['p']) - b['q'], 2), '2': (lambda x: x * (x * (x - 3) + b['p']) - b['q'], 2), '3': (lambda x: math.exp(x) + b['p'] * x - b['q'], 1), '4': (lambda x: math.cos(x) - b['p'] * x + b['q'], 1)}[goc[-1]]; lo = 1 if goc[-1] == '1' else 0
+        m = canh(f, lo, hi, min)
+        if phu: return [m, nhieu_nhat(lambda y: y / m <= b['e'], 9)]
+        D = abs(f(b['s'])) / m; return {'1': [m, abs(f(b['s'])), D], '2': [min(range(401), key=lambda k: doc(f, k / 200)) / 200, m, D]}.get(goc[-1], [m, D])
+    if goc == 'c2-d2-1': return [(b['b'] - b['a']) / 2 / 2 / 2 / 2]
+    if goc.startswith('c2-d2'):
+        f = {'2': lambda x: b['p'] * x - math.cos(x) - b['q'], '3': lambda x: x ** 3 - b['M'] * math.sin(x), '4': lambda x: x * math.exp(x) - b['q']}[goc[-1]]; n = 3 if goc[-1] == '4' else 4
+        r = nghiem(f, b['a'], b['b']); x = [chia_doi(r, b['a'], b['b'], k) for k in range(n + 1)]
+        if phu or goc[-1] == '2': return x
+        if goc[-1] == '3': return x + [x[-1] ** 3]
+        h = (b['b'] - b['a']) / 16; m = canh(f, x[-1] - h, x[-1] + h, min); return x + [m, abs(f(x[-1])) / m]
+    if goc.startswith('c2-d3'):
+        g, x0, lo, hi = {'1': (lambda x: math.exp(math.log(4 * x + b['c']) / 3), b.get('x'), 2, 3), '2': (lambda x: b['k'] * x ** -2 + 2, b.get('x'), 2.5, 3), '3': (lambda x: (b['c'] - x * x * x) / b['p'], .5, 0, 1), '4': (lambda x: b['k'] * (4 + x) ** -1, b.get('M'), 1, b.get('M'))}[goc[-1]]
+        k = canh(g, lo, hi, max); x = lap(g, x0, 3)
+        return {'c2-d3-1': [k, x[1], cong_don(k * abs(x[1] - x0), k)], 'c2-d3-1a': x[1:3], 'c2-d3-2': [k, *x[1:], cong_don(abs(x[3] - x[2]), k)], 'c2-d3-2a': x[1:], 'c2-d3-3': [k, *x[1:]], 'c2-d3-3a': [k],
+                'c2-d3-4': [k, *x[1:], cong_don(abs(x[3] - x[2]), k)], 'c2-d3-4a': [k, x[1], cong_don(k * k * abs(x[1] - x0), k)], 'c2-d3-4b': x[1:]}[q]
+    if goc.startswith('c2-d4'):
+        chia = lambda L, e: next(n for n in range(99) if L / math.prod([2] * (n + 1)) < e)
+        if goc == 'c2-d4-1': L = b['b'] - b['a']; return [nghiem(lambda t: L * math.exp(-t * math.log(2)) - b['e'], 0, 60), chia(L, b['e'])]
+        if phu: return [chia(2, b['e'])]
+        if goc == 'c2-d4-4':
+            x = lap(lambda t: b['a'] + math.exp(-t), b['x'], 40); return [x[1], x[2], abs(x[2] - x[1]), next(n for n in range(1, 40) if abs(x[n] - x[n - 1]) <= b['e'])]
+        g, x0, lo, hi, e = (lambda x: math.exp(math.log(9 * x + b['c']) / 3), b['x'], 3, 4, 1e-8) if goc == 'c2-d4-2' else (lambda x: b['k'] / (5 + x), 1, 0, 2, b['e'])
+        k = canh(g, lo, hi, max); d = abs(g(x0) - x0); ss = lambda n: d * k ** n / (1 - k); return [k, g(x0), nghiem(lambda t: math.log(ss(t) / e), 0, 60), next(n for n in range(99) if ss(n) < e)]
+    if goc == 'c2-d5-1': f = lambda x: x * (2 * x * x - b['p']) - b['q']; x = lap(lambda t: cat(f, t), b['x'], 2); return [doc(f, b['x']), *x[1:2 if phu else 3]]
+    if goc == 'c2-d5-3': f = lambda x: x ** 3 - b['A']; x = lap(lambda t: cat(f, t), b['x'], 2)[1:]; return x[:1] if q[-1] == 'b' else x if phu else x + [abs(x[1] - math.exp(math.log(b['A']) / 3))]
+    f, lo, hi = (lambda x: x * x * (x + b['p']) + b['q'], b['a'], b['b']) if goc == 'c2-d5-2' else (lambda x: b['M'] - 1.2 * x * math.exp(x), .5, 1.5)
+    r = nghiem(f, lo, hi); x0 = next(x for x in (lo, hi) if (cat(f, x) - r) * (x - r) > 0); x = lap(lambda t: cat(f, t), x0, 1 if goc == 'c2-d5-2' else 2); m = canh(f, lo, hi, min); return x if phu else x + [m, abs(f(x[-1])) / m]
+
 
 def da_giac(x, y):
     """Diện tích dưới đường gấp khúc qua các điểm (x, y), tính bằng công thức toạ độ đỉnh của đa giác."""
