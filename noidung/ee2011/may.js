@@ -29,11 +29,4 @@ ee.khung = (b, o) => {
 };
 /* quay êm: tăng tốc trong phần đầu, quay đều, rồi chậm dần. u từ 0 tới 1, a là phần thời gian tăng tốc. Trả về [phần góc đã quay, tốc độ so với lúc quay đều] */
 ee.quayEm = (u, a = .18) => { const V = 1 / (1 - a); return u < a ? [V * u * u / (2 * a), u / a] : u > 1 - a ? [1 - V * (1 - u) ** 2 / (2 * a), (1 - u) / a] : [V * (u - a / 2), 1]; };
-/* đồ thị theo thời gian. o: x, y (gốc), w, h (nửa bề cao), ham(u) với u từ 0 tới u1, toi (vẽ tới đâu), c, ten, duoi (trục đứng kéo xuống dưới gốc bao nhiêu), cham (0 thì không vẽ chấm cuối đường) */
-ee.doThi = (b, o) => {
-  const { x, y, w, h, ham, toi = 1, c = 'v', nen = 'vt', ten, duoi = h + 6, cham = 1 } = o; b.ten(x, y + duoi, x, y - h - 22, 'ink', 1.6, 10).ten(x, y, x + w + 18, y, 'ink', 1.6, 10).chu(x + 10, y - h - 10, ten, { c }).chu(x + w + 16, y + 22, '*t*', { a: 'phai' });
-  if (toi < .004) return b; const N = Math.max(2, Math.ceil(120 * toi)); let d = ''; for (let i = 0; i <= N; i++) { const u = toi * i / N; d += `${i ? 'L' : 'M'}${f(x + w * u)} ${f(y - h * ham(u))}`; }
-  b.duong(`${d}L${f(x + w * toi)} ${y}L${x} ${y}Z`, { f: nen, o: .8 }).duong(d, { c, w: 3 });
-  return cham ? b.tron(x + w * toi, y - h * ham(toi), 5, { f: c, c: 'bg', w: 1 }) : b;
-};
 })();

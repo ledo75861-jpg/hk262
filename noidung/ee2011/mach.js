@@ -53,4 +53,11 @@ ee.motDen = (b, o = {}) => { const { U = '12 V', I = 2, P = 24, tI = '', R = '',
   ee.day(b, `M${x} ${y}H${X}V${Y}H${x}Z`); ee.den(b, X, y + h / 2, .9 * Math.sqrt(Math.min(1, P / 48)), 20); ee.E(b, x, y + h / 2);
   b.ten(x + 20, y - 20, x + 20 + 40 * I, y - 20, 'm', 4, 16).chu(x + 28 + 40 * I, y - 13, tI, { c: 'm' });
   return b.chu(x - 34, y + h / 2 + 7, U, { a: 'phai', c: 'v' }).chu(X + 50, y + h / 2 - (R ? 6 : -7), 'Đèn').chu(X + 50, y + h / 2 + 20, R); };
+/* đồ thị theo thời gian. o: x, y (gốc), w, h (nửa bề cao), ham(u) với u từ 0 tới u1, toi (vẽ tới đâu), c, ten, duoi (trục đứng kéo xuống dưới gốc bao nhiêu), cham (0 thì không vẽ chấm cuối đường) */
+ee.doThi = (b, o) => {
+  const { x, y, w, h, ham, toi = 1, c = 'v', nen = 'vt', ten, duoi = h + 6, cham = 1 } = o; b.ten(x, y + duoi, x, y - h - 22, 'ink', 1.6, 10).ten(x, y, x + w + 18, y, 'ink', 1.6, 10).chu(x + 10, y - h - 10, ten, { c }).chu(x + w + 16, y + 22, '*t*', { a: 'phai' });
+  if (toi < .004) return b; const N = Math.max(2, Math.ceil(120 * toi)); let d = ''; for (let i = 0; i <= N; i++) { const u = toi * i / N; d += `${i ? 'L' : 'M'}${f(x + w * u)} ${f(y - h * ham(u))}`; }
+  b.duong(`${d}L${f(x + w * toi)} ${y}L${x} ${y}Z`, { f: nen, o: .8 }).duong(d, { c, w: 3 });
+  return cham ? b.tron(x + w * toi, y - h * ham(toi), 5, { f: c, c: 'bg', w: 1 }) : b;
+};
 })();
