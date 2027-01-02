@@ -56,17 +56,7 @@ def mot_diode(Vm, R):
     tb = sum(dinh * max(0, math.sin(2 * math.pi * (i + .5) / n)) for i in range(n)) / n; return [dinh, tb, tb / R * 1000]
 
 
-def pin_sac(E, I, R1, R2):
-    # coi ắc quy là nguồn có điện trở trong rất nhỏ, giải hệ hai điện thế nút bằng định thức rồi suy ra các dòng điện
-    r = 1e-9; a, b, c, d = 1 / R1, -1 / R1, -1 / R1, 1 / R1 + 1 / R2 + 1 / r; D = a * d - b * c
-    Va, Vb = (I * d - b * E / r) / D, (a * E / r - c * I) / D; Id = Vb / R2; return [Va - Vb, Va, Id, I - Id]
-
-
 def giai(q, b):
-    if q == 'ee-c1-b6': return pin_sac(b['E'], b['I'], b['R1'], b['R2'])
-    if q == 'ee-c1-b7':
-        # ắc quy phát đúng phần còn thiếu để tổng công suất phát bằng tổng công suất tiêu thụ
-        _, U, Id, _ = pin_sac(b['E'], b['I'], b['R1'], b['R2']); P = U * b['I']; return [U, P, Id - b['I'], b['R1'] * b['I'] ** 2 + b['R2'] * Id ** 2 - P]
     if q == 'ee-c1-b1': return hai_den(b['E'], b['U2'], b['I'])
     if q == 'ee-c1-b3': return sac(b['E1'], b['E2'], b['R1'], b['R2'])
     if q == 'ee-c1-b4': return chong_chat(b['E1'], b['E2'], b['R1'], b['R2'], b['R3'])
@@ -84,8 +74,6 @@ SO = [('c1 b1 Ubc', (12 * 2 - 4 * 2) / 2, 8), ('c1 b1 Vb', hai_den(12, 8, 2)[0],
       *zip(('c1 b3 Iab', 'c1 b3 Id', 'c1 b3 In', 'c1 b3 P'), sac(15, 12, .3, 4.8), (10, 2.5, 7.5, 90)),
       *zip(('c1 b4 Vb', 'c1 b4 Iab', 'c1 b4 Icb'), chong_chat(24, 12, 2, 5, 10), (18, 3, -1.2)),
       *zip(('c1 b5 I1', 'c1 b5 I2', 'c1 b5 I'), mat_luoi(21, 11, 3, 6, 8), (4, 2.5, 1.5)), ('c1 b5 chưa nối nguồn 2', mat_luoi(21, 0, 3, 6, 1e12)[2], 2.33),
-      *zip(('c1 b6 Uab', 'c1 b6 U', 'c1 b6 Id', 'c1 b6 In'), pin_sac(12, 5, .8, 4), (4, 16, 3, 2)),
-      *zip(('c1 b7 tối U', 'c1 b7 tối In'), pin_sac(12, 1, .8, 4)[1::2], (12.8, -2)), ('c1 b7 tổng trưa', .8 * 5 ** 2 + 4 * 3 ** 2 + 12 * 2, 80), ('c1 b7 tổng tối', .8 + 36, 12.8 + 24),
       *zip(('c7 b1 Φm', 'c7 b1 e tb'), quay_tb(100, .4, .1 * .2, 5), (-.008, 160)),
       *zip(('c7 b2 Φm', 'c7 b2 f', 'c7 b2 Em', 'c7 b2 chu kỳ ms'), (*(_k := khung_quay(3000, 100, .4, .1 * .2)), 1000 / _k[1]), (.008, 50, 251, 20)),
       *zip(('c9 b1 VR', 'c9 b1 i', 'c9 b1 đảo'), pin_diode(3, 10), (2.3, .23, 3)),
