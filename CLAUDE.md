@@ -70,6 +70,13 @@ Mỗi chương có một sổ công thức: công thức dạng chữ, nghĩa t�
 
 Kiểu bài giống chương trước thì làm luôn. Kiểu mới thì dừng hỏi trước khi làm.
 
+Để không sót ý, mỗi chương qua thêm bốn bước:
+
+- **A. Trước khi soạn:** lập bảng gồm ba cột: ý cần dạy | lấy từ đâu (đề cương, ngân hàng đề, mục lục sách) | bài nào dạy. Ý nào chưa có bài thì thêm bài, hoặc ghi lý do bỏ. Gửi người dùng xem bảng này rồi mới soạn.
+- **B. Sau khi soạn:** nhờ một Claude khác chưa soạn chương này lấy mỗi dạng trong ngân hàng đề một câu, giải chỉ bằng bài giảng. Báo lại dạng nào không giải được và thiếu ý gì.
+- **C. Chương chưa qua bước B** thì trang chương ghi "đang soạn". Khai báo `soan` ở chương đó trong `noidung/mon.js`, giá trị là một câu ngắn nói chương còn thiếu phần nào. Qua bước B thì bỏ khai báo này.
+- **D. Xong cả môn:** kiểm ký hiệu, quy ước dấu và thứ tự kiến thức giữa các chương. Khi có slide của lớp thì làm lại bước A với slide.
+
 ## Cách giảng riêng của từng môn
 
 Các quy tắc viết bài áp dụng cho mọi môn. Mỗi môn có thêm phần riêng:
