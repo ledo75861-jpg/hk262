@@ -46,7 +46,7 @@ const dinh = s => s.replace(/(\d) (?=\d{3}(?!\d))/g, '$1' + NB).replace(/(\d) (?
 HK.md = s => dinh(ham(String(s))).replace(/\ue000/g, '<span class="fn">').replace(/\ue001/g, '</span>')
   .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
   .replace(/\*([^*]+)\*(?:_\{([^}]+)\}(?:(\}?)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+))?)?/g, (_, a, b, c = '', m) => { const d = b ? `<sub${/θ/.test(b) ? ' class="cao"' : ''}>${th(b)}</sub>` : ''; return `<i>${th(a)}${m ? `<span class="mu"><sup>${m}</sup>${d}</span>` : d}</i>${c}`; })
-  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, (m, i, s) => { const t = m.replace(/./g, k => '0123456789−'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻'.indexOf(k)]); return s.slice(0, i).endsWith('<sup>') ? t : `<sup>${t}</sup>`; })
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]+/g, (m, i, s) => { const t = m.replace(/./g, k => k === 'ⁿ' ? '<i>n</i>' : '0123456789−+'['⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺'.indexOf(k)]); return s.slice(0, i).endsWith('<sup>') ? t : `<sup>${t}</sup>`; })
   .replace(/\[\[(.+?)\|(.+?)\]\]/g, '<span class="ps"><span>$1</span><span>$2</span></span>')
   .replace(/#\{([^}]*)\}/g, '<span class="can"><span>$1</span></span>')
   .replace(/\{([pvmnstec]):([^}]*)\}/g, '<span class="k-$1">$2</span>');

@@ -233,6 +233,8 @@ const KHOI = {
   mau: x => { const e = the('div', x.mau.map((s, i) => `<div><span class="sb">${i + 1}</span><div><div>${md(s[0])}</div><div class="tinh">${HK.phep(s[1])}</div><div class="vi">${md(s[2])}</div></div></div>`).join(''), 'mau'); return e; },
   doi: x => { const e = the('div', '', 'doi'); [['d', 'Cách đúng', x.doi[0]], ['x', 'Cách hay nhầm', x.doi[1]]].forEach(([k, t, o]) => { const d = the('div', `<h3>${t}</h3>`, k); if (o.hinh) d.insertAdjacentHTML('beforeend', `<svg class="hinh" role="img" aria-label="${t}" viewBox="${o.khung.join(' ')}">${(b => (o.hinh(b), b.s))(new HK.But())}</svg>`); d.append(the('p', md(o.t))); e.append(d); }); return e; },
   them: x => { const e = the('details', `<summary>${md(x.them)}</summary><div></div>`); x.nd.forEach(k => e.lastElementChild.append(khoi(k))); return e; },
+  /* bảng số: cot là hàng tiêu đề, hang là các dòng */
+  bang: x => the('div', `<table><thead><tr>${x.bang.cot.map(t => `<th scope="col">${md(t)}</th>`).join('')}</tr></thead><tbody>${x.bang.hang.map(h => `<tr>${h.map(t => `<td>${md(t)}</td>`).join('')}</tr>`).join('')}</tbody></table>`, 'bang'),
   cau: x => HK.oCau(x.cau, x.o)
 };
 const khoi = x => typeof x === 'string' ? the('p', md(x)) : KHOI[Object.keys(x).find(k => KHOI[k])](x);
