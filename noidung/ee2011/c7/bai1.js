@@ -1,33 +1,36 @@
 (() => {
 const ee = HK.ee, f = HK.f, H = Math.PI / 2;
-const mo = { so: '1.1', chuThich: 'Khung dây nối với một bóng đèn.', khung: [0, 0, 600, 348], p0: { g: 30, s: 0, q: 0 }, ve(b, p) { ee.khung(b, { cx: 300, cy: 150, g: p.g, s: p.s, q: p.q, ds: 0 }); b.chu(300, 287, 'Bóng đèn').chu(150, 28, 'Nam châm', { a: 'giua' }); }, canh: [
-  { ten: 'Quay khung', chu: 'Đèn chỉ sáng trong lúc khung đang quay.', buoc: [[400, { q: 1 }], [500, { g: 60, s: 1 }, 1], [3200, { g: 1110 }, 1], [500, { g: 1140, s: 0 }, 1], [300, { q: 0 }]] }] };
-const thong = { so: '1.2', chuThich: 'Đường sức từ đi từ cực N sang cực S.', khung: [0, 0, 600, 262], p0: { g: 0, ds: .5 }, ve(b, p) { ee.khung(b, { cx: 300, cy: 134, g: p.g, ds: p.ds, den: 0 }); }, canh: [
-  { ten: 'Khung vuông góc với đường sức', chu: 'Số đường sức xuyên qua khung là nhiều nhất.', buoc: [[1000, { ds: 1 }]] },
-  { ten: 'Khung quay tới vị trí song song', chu: 'Nhìn dọc theo đường sức thì khung nghiêng trông hẹp hơn, nên ít đường sức xuyên qua khung hơn. Khi khung song song với đường sức thì không còn đường nào xuyên qua.', buoc: [[2600, { g: 90 }]], keo: { ten: 'Kéo để quay khung', k: 'g', min: 0, max: 90, buoc: 5, so: p => `<span>{n:*φ* = ${(Math.cos(p.g * Math.PI / 180) * .01).toFixed(4)} Wb}</span>` } }] };
-/* đứng yên trong phần đầu, rồi quay một phần tư vòng */
-const Y = .35, v = u => Math.max(0, (u - Y) / (1 - Y)), G = { x: 352, w: 214 };
-const sdd = { so: '1.3', chuThich: 'Từ thông và sức điện động của khung theo thời gian.', khung: [0, 0, 600, 262], p0: { u: 0 }, ve(b, p) {
-  ee.khung(b, { cx: 164, cy: 138, k: .62, g: 90 * v(p.u), den: 0, q: p.u > Y ? 1 : 0 });
-  ee.doThi(b, { ...G, y: 112, h: 66, ham: u => Math.cos(H * v(u)), toi: p.u, c: 'n', nen: 'nt', ten: '*φ*', duoi: 6 }); ee.doThi(b, { ...G, y: 232, h: 66, ham: u => Math.sin(H * v(u)), toi: p.u, ten: '*e*', duoi: 6 });
-  const x = G.x + G.w * p.u; if (p.u > .01) b.duong(`M${f(x)} 30V232`, { c: 'mut', w: 1.2, da: '5 4' }); }, canh: [
-  { ten: 'Khung đứng yên', chu: 'Từ thông đang lớn nhất nhưng không thay đổi, nên khung không có điện áp và đèn không sáng.', buoc: [[1600, { u: Y }, 1]] },
-  { ten: 'Khung quay một phần tư vòng', chu: 'Từ thông giảm dần về 0, và trong lúc đó khung có điện áp. Gần tới vị trí song song với đường sức, từ thông giảm nhanh nhất nên điện áp lớn nhất.', buoc: [[3600, { u: 1 }, 1]], keo: { ten: 'Kéo để đổi thời điểm', k: 'u', min: 0, max: 1, buoc: .05, so: p => `<span>{v:${p.u > Y ? 'Khung đang quay' : 'Khung đứng yên'}}</span>` } }] };
-const nham = sai => b => { ee.khung(b, { cx: 170, cy: 92, k: .62, g: sai ? 0 : 90, den: 0, n: 5 }); };
+const mo = { so: '1.1', chuThich: 'Khung dây nối với một bóng đèn.', khung: [0, 0, 600, 366], p0: { u: 0 }, ve(b, p) { const [u, v] = ee.quayEm(p.u), g = 20 + 1080 * u; ee.khung(b, { cx: 300, cy: 152, m: 1, den: 1, g, s: v * Math.abs(Math.sin(g * Math.PI / 180)), q: Math.min(1, v * 3) }); }, canh: [
+  { ten: 'Quay khung', chu: 'Trong mỗi vòng quay, đèn sáng lên rồi tối đi hai lần. Khung dừng thì đèn tắt.', buoc: [[6000, { u: 1 }, 1]] }] };
+const phi = g => Math.cos(g * Math.PI / 180) * .008;
+const thong = { so: '1.2', chuThich: 'Đường sức từ đi từ cực N sang cực S.', khung: [0, 0, 600, 272], p0: { m: 1, ds: 0, g: 0 }, ve(b, p) { ee.khung(b, { cx: 300, cy: 150, m: p.m, g: p.g, ds: p.ds }); }, canh: [
+  { ten: 'Nhìn dọc theo trục quay', chu: 'Nhìn dọc theo trục quay thì khung chỉ còn là một đoạn thẳng. Hai vòng tròn nhỏ là hai cạnh song song với trục quay.', buoc: [[900, { ds: 1 }], [2200, { m: 0 }]] },
+  { ten: 'Khung nghiêng dần', chu: 'Dải tím là phần đường sức xuyên qua khung. Khung càng nghiêng thì dải này càng hẹp, và mất hẳn khi khung song song với đường sức.', buoc: [[3200, { g: 90 }]], keo: { ten: 'Kéo để quay khung', k: 'g', min: 0, max: 90, buoc: 5, so: p => `<span>{n:*φ* = ${phi(p.g).toFixed(4)} Wb}</span>` } }] };
+/* quay đều một phần tư vòng. Cứ 30° thì ghi từ thông đã giảm bao nhiêu */
+const G = { x: 326, y: 226, w: 180, h: 160 }, MOC = [['0.0011', 1], ['0.0029', 2], ['0.0040', 3]];
+const giam = { so: '1.3', chuThich: 'Từ thông giảm trong ba khoảng thời gian bằng nhau.', khung: [0, 0, 600, 272], p0: { u: 0 }, ve(b, p) {
+  ee.khung(b, { cx: 144, cy: 142, k: .68, g: 90 * p.u, ds: 1, vc: 1 }); const X = u => G.x + G.w * u, Yy = u => G.y - G.h * Math.cos(H * u);
+  ee.doThi(b, { ...G, w: 234, ham: u => Math.cos(H * u * 1.3), toi: p.u / 1.3, c: 'n', nen: 'nt', ten: '*φ*', duoi: 6 });
+  MOC.forEach(([t, i]) => { const o = Math.max(0, Math.min(1, (p.u - i / 3) * 12 + 1)), x = X(i / 3), y0 = Yy((i - 1) / 3), y1 = Yy(i / 3); b.duong(`M${f(X((i - 1) / 3))} ${f(y0)}H${f(x + 6)}`, { c: 'mut', w: 1.3, da: '5 4', o }).ten(x, y0, x, y1, 'ink', 2.4, 11, o).chu(x + 7, i === 1 ? y0 + 2 : (y0 + y1) / 2 + 4, `−${t}`, { o }).chu(x, G.y + 24, `${i * 30}°`, { a: 'giua', c: 'mut' }); }); }, canh: [
+  { ten: 'Khung quay đều một phần tư vòng', chu: 'Lúc đầu hai cạnh của khung chạy dọc theo đường sức nên dải tím gần như chưa hẹp lại. Về sau hai cạnh chạy cắt ngang đường sức nên dải tím hẹp lại nhanh hơn.', buoc: [[4800, { u: 1 }, 1]], keo: { ten: 'Kéo để quay khung', k: 'u', min: 0, max: 1, buoc: .05, so: p => `<span>{n:*φ* = ${phi(90 * p.u).toFixed(4)} Wb}</span>` } }] };
+const nham = sai => b => { ee.khung(b, { cx: 170, cy: 92, k: .8, g: sai ? 0 : 90, ds: 1, vc: 1 }); };
 HK.bai['ee2011-c7-b1'] = { mon: 'ee2011', ten: 'Vì sao khung dây quay mới có điện áp', phut: 6, moi: ['từ cảm', 'từ thông', 'sức điện động'], khoi: [
-  'Quay một khung dây giữa hai cực nam châm thì bóng đèn nối với khung sáng lên, dù trong mạch không có ắc quy.', { hinh: mo },
-  'Khung có 100 vòng dây, mỗi vòng rộng 10 cm, dài 20 cm. Từ trường giữa hai cực nam châm không thay đổi. Vậy khi khung quay, đại lượng nào thay đổi và làm khung có điện áp?',
+  'Quay một khung dây giữa hai cực nam châm thì bóng đèn nối với khung sáng lên, dù mạch không có ắc quy.', { hinh: mo },
+  'Khung có 100 vòng dây, mỗi vòng rộng 10 cm, dài 20 cm. Từ trường của nam châm không đổi. Vậy khi khung quay, đại lượng nào thay đổi và sinh ra điện áp?',
   { h: 'Từ thông qua khung' },
-  'Độ mạnh của từ trường tại một điểm gọi là {n:từ cảm *B*}, đơn vị là tesla (T). Ở đây, {n:*B*} = 0.5 T.',
-  'Lượng đường sức xuyên qua một vòng dây gọi là {n:từ thông *φ*}, đơn vị là vêbe (Wb). Từ trường càng mạnh và vòng dây càng rộng thì từ thông càng lớn.', { hinh: thong },
-    { ct: '{n:*Φ*_{m}} = {n:*B*} · *S*', khi: ['{n:*Φ*_{m}}: giá trị lớn nhất của {n:*φ*} (Wb). *S*: diện tích của một vòng dây (m²).', 'Dùng khi vòng dây vuông góc với đường sức và từ trường đều.'] },
+  'Độ mạnh của từ trường tại một điểm gọi là {n:từ cảm *B*}, đơn vị là tesla (T). Ở đây, {n:*B*} = 0.4 T.',
+  'Lượng đường sức xuyên qua một vòng dây gọi là {n:từ thông *φ*}, đơn vị là vêbe (Wb).', { hinh: thong },
+  'Từ trường càng mạnh và diện tích vòng dây càng lớn thì từ thông càng lớn.',
+  { ct: '{n:*Φ*_{m}} = {n:*B*} · *S*', khi: ['{n:*Φ*_{m}}: giá trị lớn nhất của {n:*φ*} (Wb). *S*: diện tích của một vòng dây (m²).', 'Dùng khi vòng dây vuông góc với đường sức và từ trường đều.'] },
   { h: 'Từ thông thay đổi thì sinh ra điện áp' },
-  'Giữ khung đứng yên ở vị trí có từ thông lớn nhất thì đèn có sáng không?', { hinh: sdd },
+  'Khung đứng yên vẫn có đường sức xuyên qua mà đèn không sáng. Khung quay thì từ thông thay đổi và đèn sáng. Vậy chính sự thay đổi của từ thông làm khung có điện áp.',
   'Điện áp sinh ra do từ thông thay đổi gọi là {v:sức điện động *e*}, đơn vị là vôn. Từ thông thay đổi 1 Wb trong mỗi giây thì mỗi vòng dây có sức điện động 1 V. Các vòng dây nối tiếp nhau nên sức điện động của các vòng cộng lại.',
-  { ct: '{v:*e*_{tb}} = *N* · [[{n:Δ*φ*}|Δ*t*]]', khi: ['{v:*e*_{tb}}: độ lớn trung bình của sức điện động trong khoảng thời gian Δ*t* (s). *N*: số vòng dây. {n:Δ*φ*}: độ thay đổi của từ thông qua một vòng dây (Wb).', 'Dùng khi từ thông chỉ tăng hoặc chỉ giảm trong khoảng thời gian đó.'] }, { moc: 1 },
-  { h: 'Bài mẫu' }, 'Khung quay từ vị trí vuông góc với đường sức tới vị trí song song với đường sức trong 5 ms. Tính độ lớn trung bình của sức điện động.',
-  { mau: [['Từ thông lúc đầu', '*S* = 0.1 · 0.2 = 0.02 m², *Φ*_{m} = 0.5 · 0.02 = 0.01 Wb', 'Khung vuông góc với đường sức nên từ thông lớn nhất. Cần đổi cm ra m trước khi nhân.'], ['Từ thông thay đổi bao nhiêu', 'Δ*φ* = 0.01 − 0 = 0.01 Wb', 'Khung song song với đường sức thì từ thông bằng 0.'], ['Sức điện động trung bình', '*e*_{tb} = 100 · [[0.01|0.005]] = 200 V', 'Khung có 100 vòng dây, và 5 ms = 0.005 s.']] },
-  { h: 'Chỗ dễ nhầm' }, 'Khung đang quay đều. Ở vị trí nào thì sức điện động của khung lớn nhất?', { doi: [{ khung: [0, 0, 340, 176], hinh: nham(0), t: 'Khung song song với đường sức. Từ thông bằng 0 nhưng đang thay đổi nhanh nhất.' }, { khung: [0, 0, 340, 176], hinh: nham(1), t: 'Khung vuông góc với đường sức. Từ thông lớn nhất, nhưng đúng lúc đó từ thông không tăng cũng không giảm nên sức điện động bằng 0.' }] },
+  { ct: '{v:*e*_{tb}} = *N* · [[{n:Δ*φ*}|Δ*t*]]', khi: ['{v:*e*_{tb}}: độ lớn trung bình của sức điện động trong khoảng thời gian Δ*t* (s). *N*: số vòng dây. {n:Δ*φ*}: từ thông qua một vòng dây đã tăng hoặc giảm bao nhiêu (Wb).', 'Dùng khi từ thông chỉ tăng hoặc chỉ giảm trong lúc đó.'] },
+  { hinh: giam },
+  'Từ thông giảm nhanh nhất lúc khung song song với đường sức, nên khi đó sức điện động lớn nhất.', { moc: 1 },
+  { h: 'Bài mẫu' }, 'Khung quay từ vị trí vuông góc với đường sức tới vị trí song song trong 5 ms. Tính độ lớn trung bình của sức điện động.',
+  { mau: [['Từ thông lúc đầu', '*S* = 0.1 · 0.2 = 0.02 m², *Φ*_{m} = 0.4 · 0.02 = 0.008 Wb', 'Đổi cm ra m trước khi nhân.'], ['Từ thông thay đổi bao nhiêu', 'Δ*φ* = 0.008 − 0 = 0.008 Wb', 'Lúc sau từ thông bằng 0.'], ['Sức điện động trung bình', '*e*_{tb} = 100 · [[0.008|0.005]] = 160 V', 'Đổi 5 ms = 0.005 s.']] },
+  { h: 'Chỗ dễ nhầm' }, 'Khi quay đều, khung có sức điện động lớn nhất ở vị trí nào?', { doi: [{ khung: [6, 8, 328, 168], hinh: nham(0), t: 'Khung song song với đường sức: từ thông bằng 0 nhưng đang thay đổi nhanh nhất.' }, { khung: [6, 8, 328, 168], hinh: nham(1), t: 'Khung vuông góc với đường sức: từ thông lớn nhất, vừa ngừng tăng và sắp giảm, nên sức điện động bằng 0.' }] },
   { h: 'Luyện tập' }, { cau: 'ee-c7-b1' }
 ] };
 HK.so.push({ mon: 'ee2011', chuong: 'c7', ct: '{n:*Φ*_{m}} = {n:*B*} · *S*', khi: ['*Φ*_{m}: từ thông lớn nhất qua một vòng dây (Wb). *B*: từ cảm (T). *S*: diện tích của một vòng dây (m²).', 'Dùng khi vòng dây vuông góc với đường sức và từ trường đều.'] },
