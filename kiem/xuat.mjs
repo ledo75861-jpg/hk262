@@ -15,7 +15,7 @@ const mon = HK.mon.flatMap(m => m.chuong.flatMap(c => [...(c.bai || []).filter(b
 const demTu = x => typeof x === 'string' ? HK.md(x).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(w => /\p{L}/u.test(w)).length : Array.isArray(x) ? x.reduce((a, y) => a + demTu(y), 0) : 0;
 const tuCua = k => typeof k === 'string' ? demTu(k) : k.hinh ? demTu([k.hinh.chuThich, (k.hinh.canh || []).map(s => [s.ten, s.chu])]) : demTu([k.h, k.ct, k.khi, k.mau, k.doi?.map(o => o.t)]);
 const doDai = Object.entries(HK.bai).map(([id, b]) => ({ id, mon: b.mon, tu: demTu(b.ten) + b.khoi.reduce((a, k) => a + tuCua(k), 0), moi: b.moi, hinh: b.khoi.filter(k => k.hinh || k.doi).length, buoc: b.khoi.reduce((a, k) => a + (k.hinh?.canh?.length || 0), 0),
-  la: (b.moi || []).filter(t => !HK.md(JSON.stringify(b.khoi)).replace(/<[^>]+>/g, '').toLowerCase().includes(t.toLowerCase())) }));
+  la: (b.moi || []).filter(t => !HK.md(JSON.stringify(b.khoi)).replace(/<[^>]+>/g, '').replace(/&nbsp;|\s/g, ' ').toLowerCase().includes(t.toLowerCase())) }));
 const dungTrongBai = Object.values(HK.bai).flatMap(b => b.khoi.filter(k => k.cau).map(k => k.cau)).filter(q => !HK.cau[q]);
 /* chữ còn sót ký hiệu đánh dấu sau khi dựng, như dấu * hay _{..}. Đi qua mọi bài, mọi câu ở mọi bộ số, và chữ trong hình */
 const sot = []; let soChu = 0; /* từ 10 000 trở lên mới có khoảng trắng ngăn hàng nghìn */
