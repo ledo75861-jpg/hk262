@@ -47,6 +47,12 @@ HK.sp = {
   may(b, x, y, k = 1, o = 1, g = 10) { const z = v => v * k; this.rang(b, x, y - z(96) - 2 * g, z(46), 12, o); b.duong(`M${f(x - z(9))} ${f(y - z(46) - g)}h${f(z(18))}v${f(z(34))}h${f(-z(18))}Z`, { f: 'vat', c: 'ink', o }); [-20, 20].forEach(i => this.rang(b, x + z(i), y + z(8), z(17), 8, o, 'vat', 'ink')); },
   /* cuốn sách đứng, góc dưới trái (x, y) */
   sach(b, x, y, w, h, o = 1, F = 'vat2') { b.duong(`M${f(x)} ${f(y)}V${f(y - h)}H${f(x + w)}V${f(y)}ZM${f(x + 9)} ${f(y)}V${f(y - h)}`, { f: F, c: 'ink', o }); },
+  /* khung chữ nhật, tâm (x, y) */
+  hop(b, x, y, w, h, F = 'vat2', c = 'ink', o = 1) { b.duong(`M${f(x - w / 2)} ${f(y - h / 2)}h${f(w)}v${f(h)}h${f(-w)}Z`, { f: F, c, o }); },
+  /* bìa sách đứng giữa (x, y), chữ trong ds mỗi phần tử một dòng */
+  bia(b, x, y, w, h, ds, o = 1, F = 'nt', c = 'n') { this.hop(b, x, y, w, h, F, c, o); b.duong(`M${f(x - w / 2 + 9)} ${f(y - h / 2)}v${f(h)}`, { c, o }); ds.forEach((s, i) => b.chu(x + 5, y + 7 + (i - (ds.length - 1) / 2) * 26, s, { a: 'giua', c, o })); },
+  /* chữ nhiều dòng, dòng đầu ở y */
+  dong(b, x, y, ds, o = {}) { ds.forEach((s, i) => b.chu(x, y + i * 26, s, { a: 'giua', ...o })); },
   /* dòng ghi số trang giáo trình ở cuối bài */
   nguon: t => `<small style="color:var(--mut)">Giáo trình Triết học Mác - Lênin (2021): ${t}.</small>`,
   dat(b, x1, x2, y) { b.duong(`M${x1} ${y}H${x2}`, { c: 'ink', w: 2 }); }
