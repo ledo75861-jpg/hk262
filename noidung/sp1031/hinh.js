@@ -24,6 +24,10 @@ HK.sp = {
   },
   /* ba chấm nối đầu người với bong bóng */
   cham(b, x1, y1, x2, y2, o = 1) { [[.12, 4], [.48, 6], [.9, 8]].forEach(([u, r]) => b.tron(x1 + (x2 - x1) * u, y1 + (y2 - y1) * u, r, { f: 'nt', c: 'n', o })); },
+  /* cái bàn, chân ở y */
+  ban(b, x, y, k = 1, o = 1) { b.duong(`M${f(x - 34 * k)} ${f(y - 46 * k)}H${f(x + 34 * k)}V${f(y - 38 * k)}H${f(x + 28 * k)}V${f(y)}H${f(x + 21 * k)}V${f(y - 38 * k)}H${f(x - 21 * k)}V${f(y)}H${f(x - 28 * k)}V${f(y - 38 * k)}H${f(x - 34 * k)}Z`, { f: 'vat', c: 'ink', w: Math.max(1.4, 2 * k), o }); },
+  /* dòng ghi số trang giáo trình ở cuối bài */
+  nguon: t => `<small style="color:var(--mut)">Giáo trình Triết học Mác - Lênin (2021): ${t}.</small>`,
   dat(b, x1, x2, y) { b.duong(`M${x1} ${y}H${x2}`, { c: 'ink', w: 2 }); }
 };
 })();
