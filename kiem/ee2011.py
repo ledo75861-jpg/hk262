@@ -1,4 +1,5 @@
 """EE2011: giải lại từ đề bằng cách khác với web."""
+import math
 
 
 def do(f, a, b):
@@ -13,10 +14,18 @@ def noi_tiep(E, R):
     R1, R2 = R; v = do(lambda x: x / R2 - (E - x) / R1, 0, E); return [(E - v) / R1, E - v, v]
 
 
+def khung_quay(n, N, B, S):
+    # lần theo góc quay trong 1 giây, lấy hiệu từ thông chia thời gian, đếm số lần từ thông đổi từ âm sang dương
+    buoc = 400000; dt = 1 / buoc; phi = [B * S * math.cos(math.radians(n * 360 / 60 * i * dt)) for i in range(buoc + 1)]
+    e = max(N * (a - c) / dt for a, c in zip(phi, phi[1:])); f = sum(a < 0 <= c for a, c in zip(phi, phi[1:])); return [max(phi), f, e]
+
+
 def giai(q, b):
+    if q == 'ee-c7-b1': return khung_quay(b['n'], b['N'], b['B'], b['S'])
     if q == 'ee-c1-b1': return noi_tiep(b['E'], (b['R1'], b['R2']))
     raise KeyError(q)
 
 
 _a = noi_tiep(12, (2, 4))
-SO = [('c1 b1 I', _a[0], 2), ('c1 b1 U1', _a[1], 4), ('c1 b1 U2', _a[2], 8), ('c1 b1 nhầm', 12 / 2, 6), ('c1 b1 % sau đèn 1', _a[2] / 12 * 100, 67)]
+SO = [('c1 b1 I', _a[0], 2), ('c1 b1 U1', _a[1], 4), ('c1 b1 U2', _a[2], 8), ('c1 b1 nhầm', 12 / 2, 6), ('c1 b1 % sau đèn 1', _a[2] / 12 * 100, 67),
+      *zip(('c7 b1 Φm', 'c7 b1 f', 'c7 b1 Em', 'c7 b1 chu kỳ ms'), (*(_k := khung_quay(3000, 100, .5, .1 * .2)), 1000 / _k[1]), (.01, 50, 314, 20))]
