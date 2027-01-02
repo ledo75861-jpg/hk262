@@ -32,7 +32,7 @@ HK.mon = [
     { id: 'c2', ten: 'Giải phương trình một ẩn', bai: ['mt1009-c2-b1'] },
     { id: 'c3', ten: 'Hệ phương trình tuyến tính' },
     { id: 'c4', ten: 'Nội suy và xấp xỉ hàm' },
-    { id: 'c5', ten: 'Đạo hàm và tích phân số' },
+    { id: 'c5', ten: 'Đạo hàm và tích phân số', bai: ['mt1009-c5-b2'] },
     { id: 'c6', ten: 'Phương trình vi phân với điều kiện đầu' },
     { id: 'c7', ten: 'Bài toán biên của phương trình vi phân cấp hai' },
     { id: 'c8', ten: 'Phương trình đạo hàm riêng và truyền nhiệt' }] },
