@@ -68,6 +68,9 @@ def giai(q, b):
         return [k, x[1], x[2], con(abs(x[2] - x[1])), con(k * abs(x[1] - x[0]))]
     if q == 'mt-c2-b7':
         d = abs(b['y'] - b['x']); ss = lambda n: d * b['q'] ** n / (1 - b['q']); n = next(n for n in range(1, 99) if ss(n) <= b['e']); return [b['e'] / ss(0), nghiem(lambda t: ss(t) - b['e'], 0, 60), n]
+    if q == 'mt-c2-b10':  # nghiệm đúng theo góc gãy: sin = giá trên bờ / giá dưới biển
+        w, L, c, d = (b[k] for k in 'wLcd'); r = w * math.tan(math.asin(c / d)); gia = lambda x: L * c - x * c + d * abs(complex(w, x)); e = 1e-5
+        return [gia(L / 2), (gia(L / 2 + e) - gia(L / 2 - e)) / 2 / e, *[chia_doi(r, 0, L, n) for n in (1, 2, 3)]]
     if q in ('mt-c2-b8', 'mt-c2-b9'):
         f = (lambda x: x * x * (x + b['p']) - b['q']) if q == 'mt-c2-b8' else [lambda x: x ** 3 + 2 * x - 7, lambda x: 9 - 4 * x - x ** 3, lambda x: 12 / x / x - x - 1][b['k']]
         dd = lambda x: (f(x + 1e-6) - f(x - 1e-6)) / 2e-6; tt = lambda x: x - f(x) / dd(x)

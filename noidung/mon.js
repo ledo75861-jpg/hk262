@@ -29,7 +29,7 @@ HK.mon = [
     { id: 'c11', ten: 'Opamp' }] },
   { id: 'mt1009', ma: 'MT1009', ten: 'Phương pháp tính', so: { le: 4, cach: 2 }, gioi: 'Tính gần đúng khi không giải được ra công thức gọn: phương trình, hệ phương trình, nội suy, tích phân, phương trình vi phân.', thi: 'Sách chính: Lê Thái Thanh, 2017. Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ điểm.', chuong: [
     { id: 'c1', ten: 'Số gần đúng và sai số', bai: ['mt1009-c1-b1', 'mt1009-c1-b2', 'mt1009-c1-b3', 'mt1009-c1-b4'], luyen: 'd1-1 d1-2 d1-2a d1-3 d1-3a d1-4 d1-4a d2-1 d2-2 d2-3 d2-3a d2-4 d2-4a d3-1 d3-2 d3-2a d3-3 d3-3a d3-4 d3-4a h1 h2 h3 h4'.split(' ').map(q => `mt-c1-${q}`) },
-    { id: 'c2', ten: 'Giải phương trình một ẩn', bai: ['mt1009-c2-b1', 'mt1009-c2-b2', 'mt1009-c2-b3', 'mt1009-c2-b4', 'mt1009-c2-b5', 'mt1009-c2-b6', 'mt1009-c2-b7', 'mt1009-c2-b8', 'mt1009-c2-b9'], luyen: 'd1-1 d1-2 d1-3 d1-3a d1-4 d2-1 d2-2 d2-3 d2-3a d2-4 d2-4a d3-1 d3-1a d3-2 d3-2a d3-3 d3-3a d3-4 d3-4a d3-4b d4-1 d4-2 d4-3 d4-3a d4-4 d5-1 d5-1a d5-2 d5-2a d5-3 d5-3a d5-3b d5-4 d5-4a h1 h2 h3 h4 h5'.split(' ').map(q => `mt-c2-${q}`) },
+    { id: 'c2', ten: 'Giải phương trình một ẩn', bai: ['mt1009-c2-b1', 'mt1009-c2-b2', 'mt1009-c2-b3', 'mt1009-c2-b4', 'mt1009-c2-b5', 'mt1009-c2-b6', 'mt1009-c2-b7', 'mt1009-c2-b8', 'mt1009-c2-b9', 'mt1009-c2-b10'], luyen: 'd1-1 d1-2 d1-3 d1-3a d1-4 d2-1 d2-2 d2-3 d2-3a d2-4 d2-4a d3-1 d3-1a d3-2 d3-2a d3-3 d3-3a d3-4 d3-4a d3-4b d4-1 d4-2 d4-3 d4-3a d4-4 d5-1 d5-1a d5-2 d5-2a d5-3 d5-3a d5-3b d5-4 d5-4a h1 h2 h3 h4 h5'.split(' ').map(q => `mt-c2-${q}`) },
     { id: 'c3', ten: 'Hệ phương trình tuyến tính' },
     { id: 'c4', ten: 'Nội suy và xấp xỉ hàm' },
     { id: 'c5', ten: 'Đạo hàm và tích phân số', bai: ['mt1009-c5-b2', 'mt1009-c5-b3'] },
