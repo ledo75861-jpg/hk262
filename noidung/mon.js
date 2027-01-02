@@ -16,15 +16,15 @@ HK.mon = [
     { id: 'c2', ten: 'Chủ nghĩa duy vật biện chứng' },
     { id: 'c3', ten: 'Chủ nghĩa duy vật lịch sử' }] },
   { id: 'ee2011', ma: 'EE2011', ten: 'Kỹ thuật điện - điện tử', gioi: 'Ba phần: mạch điện, máy điện, linh kiện và mạch điện tử.', thi: 'Giữa kỳ và cuối kỳ đều trắc nghiệm. Chưa rõ tỉ lệ điểm.', chuong: [
-    { id: 'c1', ten: 'Mạch một chiều', bai: ['ee2011-c1-b1', 'ee2011-c1-b2', 'ee2011-c1-b3', 'ee2011-c1-b4', 'ee2011-c1-b5', 'ee2011-c1-b6', 'ee2011-c1-b7'] },
+    { id: 'c1', ten: 'Mạch một chiều', bai: ['ee2011-c1-b1', 'ee2011-c1-b2', 'ee2011-c1-b3', 'ee2011-c1-b4', 'ee2011-c1-b5', 'ee2011-c1-b6', 'ee2011-c1-b7'], soan: 'Chương này còn đang soạn, chưa có mạch song song, chia dòng và chia áp.' },
     { id: 'c2', ten: 'Mạch xoay chiều một pha' },
     { id: 'c3', ten: 'Công suất và hệ số công suất' },
     { id: 'c4', ten: 'Mạch ba pha' },
     { id: 'c5', ten: 'Máy biến áp một pha' },
     { id: 'c6', ten: 'Động cơ không đồng bộ ba pha' },
-    { id: 'c7', ten: 'Máy phát đồng bộ ba pha', bai: ['ee2011-c7-b1', 'ee2011-c7-b2'] },
+    { id: 'c7', ten: 'Máy phát đồng bộ ba pha', bai: ['ee2011-c7-b1', 'ee2011-c7-b2'], soan: 'Chương này còn đang soạn, mới có phần khung dây, chưa có phần ba pha.' },
     { id: 'c8', ten: 'Máy phát và động cơ một chiều' },
-    { id: 'c9', ten: 'Diode, chỉnh lưu, ổn áp zener', bai: ['ee2011-c9-b1', 'ee2011-c9-b2'] },
+    { id: 'c9', ten: 'Diode, chỉnh lưu, ổn áp zener', bai: ['ee2011-c9-b1', 'ee2011-c9-b2'], soan: 'Chương này còn đang soạn, chưa có chỉnh lưu toàn kỳ, tụ lọc và ổn áp zener.' },
     { id: 'c10', ten: 'Transistor' },
     { id: 'c11', ten: 'Opamp' }] },
   { id: 'mt1009', ma: 'MT1009', ten: 'Phương pháp tính', so: { le: 4, cach: 2 }, gioi: 'Tính gần đúng khi không giải được ra công thức gọn: phương trình, hệ phương trình, nội suy, tích phân, phương trình vi phân.', thi: 'Sách chính: Lê Thái Thanh, 2017. Có bài tập lớn, giữa kỳ, cuối kỳ. Chưa rõ tỉ lệ điểm.', chuong: [
