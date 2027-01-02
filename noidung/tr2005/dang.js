@@ -2,7 +2,7 @@
    muc: các câu theo mức. Mức 1 áp dụng thẳng cách giải, mức 2 thêm một điều mới, mức 3 cỡ đề thi. Trong một mức, câu đứng trước gặp trước. Dạng nào cũng có câu mức 1. Câu cùng đề (chung) tự đi theo câu gốc, không ghi ở đây.
    kieu: các nhóm câu mà nhóm nào cũng cần tự giải đúng ít nhất một câu thì mới coi là vững.
    nhan: dòng “Nhận ra khi”, chỉ hiện sau khi làm xong. Câu luyện một bước (c1-b1, c1-b2, c2-b1, c4-b1, c4-b2, c4-b3, c5-b1, c6-b1, c6-b2, c7-b3, c7-b4, c7-b5, c8-b1, c9-b1) và bài làm dở không thuộc dạng nào, trừ c5-do1, c5-do2, c6-do1, c6-do2, c7-do1, c8-do1, c8-do2, c9-do1 là câu mức 1 */
-HK.dang = {
+Object.assign(HK.dang, {
   'c1-d1': { ten: 'Ứng suất pháp trong thanh chịu nhiều lực dọc trục', muc: [['c1-thanh'], ['c1-d1-3', 'c1-d1-4'], ['c1-d1-2']], nhan: 'mọi lực nằm dọc trục thanh, đã cho số hết hoặc chỉ thiếu một lực. Thanh có nhiều đoạn to nhỏ khác nhau, hoặc lực đặt ở nhiều chỗ.' },
   'c1-d2': { ten: 'Tìm lực trong thanh, dây rồi tính ứng suất', muc: [['c1-d2-3'], ['c1-chot', 'c1-den'], ['c1-d2-4']], nhan: 'đề cho tải đặt lên một vật được giữ (đèn, dầm, thanh cứng), không cho lực trong thanh, dây hay chốt.' },
   'c1-d3': { ten: 'Ứng suất cắt trong bu lông, chốt, mối dán', muc: [['c1-don', 'c1-doi'], ['c1-d3-4', 'c1-d3-3'], ['c1-d3-5']], nhan: 'hai vật bị kéo trượt lên nhau, giữa chúng có bu lông, chốt, then hoặc lớp keo giữ lại.' },
@@ -57,5 +57,5 @@ HK.dang = {
   'c9-d4': { ten: 'Giàn, chỗ hỏi không có tải', muc: [['c9-b5'], ['c9-ao', 'c9-d4-5'], ['c9-d4-3', 'c9-d4-4']], nhan: 'chỗ hỏi không có tải, hoặc có tải nhưng khác phương hỏi, như tải ngang mà hỏi chuyển vị đứng.' },
   'c9-d5': { ten: 'Dầm có một tải, hỏi ngay tại tải', muc: [['c9-b6'], ['c9-chia', 'c9-d5-4'], ['c9-d5-3']], nhan: 'dầm chỉ có một tải, hỏi chuyển vị của đúng chỗ đặt tải. Hoặc hỏi ngược: biết chỗ treo hạ xuống bao nhiêu, tìm tải.' },
   'c9-d6': { ten: 'Dầm: chuyển vị, góc xoay tại một điểm', muc: [['c9-b7'], ['c9-rai', 'c9-xa', 'c9-d6-4'], ['c9-d6-5', 'c9-d6-6']], kieu: [['c9-b7'], ['c9-rai', 'c9-xa', 'c9-d6-5', 'c9-d6-6'], ['c9-b7', 'c9-rai', 'c9-d6-4', 'c9-d6-5']], nhan: 'dầm chịu tải phân bố hoặc nhiều tải, hỏi chuyển vị hoặc góc xoay tại một điểm.' }
-};
+});
 for (const d of Object.values(HK.dang)) d.cau = d.muc.flat();
