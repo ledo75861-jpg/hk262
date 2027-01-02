@@ -171,6 +171,13 @@ def theo_dang(q, b):
         k = canh(g, lo, hi, max); d = abs(g(x0) - x0); ss = lambda n: d * k ** n / (1 - k); return [k, g(x0), nghiem(lambda t: math.log(ss(t) / e), 0, 60), next(n for n in range(99) if ss(n) < e)]
     if goc == 'c2-d5-1': f = lambda x: x * (2 * x * x - b['p']) - b['q']; x = lap(lambda t: cat(f, t), b['x'], 2); return [doc(f, b['x']), *x[1:2 if phu else 3]]
     if goc == 'c2-d5-3': f = lambda x: x ** 3 - b['A']; x = lap(lambda t: cat(f, t), b['x'], 2)[1:]; return x[:1] if q[-1] == 'b' else x if phu else x + [abs(x[1] - math.exp(math.log(b['A']) / 3))]
+    if goc == 'c2-d6-1': R = b['R']; f = lambda h: 3.14 * h * h * (3 * R - h) - 3 * b['V']; x = lap(lambda t: cat(f, t), R, 2); return [f(R), doc(f, R), *x[1:]]
+    if goc == 'c2-d6-4':  # cân bằng quãng đường: vật rơi chậm hơn 20 m/s một đoạn 40(1 − e^(−t/2))
+        t = lap(lambda u: (b['H'] - 40 * math.expm1(-u / 2)) / 20, b['H'] / 20, 3); return t[1:] if phu else t[1:] + [-20 * math.expm1(-t[3] / 2)]
+    if goc.startswith('c2-d6'):  # đạo hàm lấy bằng sai phân của chi phí
+        w, L, c, d = b['w'], b['L'], b['c'], b['d']; tren = (lambda x: L - x) if goc[-1] == '2' else (lambda x: abs(complex(b['p'], x))); ngang = (lambda x: x) if goc[-1] == '2' else (lambda x: L - x)
+        C = lambda x: c * tren(x) + d * abs(complex(w, ngang(x))); dC = lambda x: (C(x + 1e-5) - C(x - 1e-5)) / 2e-5; hi = b['b']; r = nghiem(dC, 1e-4, hi); x = [chia_doi(r, 0, hi, k) for k in range(5)]
+        return [dC(hi / 2), *x[1:]] + ([] if phu or goc[-1] == '2' else [C(x[4])])
     f, lo, hi = (lambda x: x * x * (x + b['p']) + b['q'], b['a'], b['b']) if goc == 'c2-d5-2' else (lambda x: b['M'] - 1.2 * x * math.exp(x), .5, 1.5)
     r = nghiem(f, lo, hi); x0 = next(x for x in (lo, hi) if (cat(f, x) - r) * (x - r) > 0); x = lap(lambda t: cat(f, t), x0, 1 if goc == 'c2-d5-2' else 2); m = canh(f, lo, hi, min); return x if phu else x + [m, abs(f(x[-1])) / m]
 
