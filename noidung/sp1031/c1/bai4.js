@@ -1,7 +1,7 @@
 (() => {
 const sp = HK.sp, giua = { a: 'giua' }, Y = 300;
-/* Hình 2.1: cây chỉ là cảm giác của người đang cảm nhận. c: cảm giác, a: cây */
-const chuQuan = { so: '2.1', chuThich: 'Cây xoài theo chủ nghĩa duy tâm chủ quan.', khung: [0, 0, 600, 340], p0: { m: 1, c: 1, t: 0, a: 0 },
+/* Hình 4.1: cây chỉ là cảm giác của người đang cảm nhận. c: cảm giác, a: cây */
+const chuQuan = { so: '4.1', chuThich: 'Cây xoài theo chủ nghĩa duy tâm chủ quan.', khung: [0, 0, 600, 340], p0: { m: 1, c: 1, t: 0, a: 0 },
   ve(b, p) {
     sp.dat(b, 30, 570, Y); sp.nguoi(b, 100, Y, .9, p.m); sp.cham(b, 126, 160, 158, 138, p.c); sp.bong(b, 232, 82, 68, p.c, 0);
     ['màu xanh', 'vị ngọt', 'vỏ ráp'].forEach((t, i) => b.chu(232, 62 + i * 28, t, { ...giua, c: 'n', o: p.c }));
@@ -11,8 +11,8 @@ const chuQuan = { so: '2.1', chuThich: 'Cây xoài theo chủ nghĩa duy tâm ch
   canh: [
     { ten: 'Khi có cảm giác', chu: 'Mắt thấy lá xanh, lưỡi nếm trái ngọt, tay sờ vỏ ráp. Nhà duy tâm chủ quan nói cây xoài chỉ là {n:các cảm giác} đó gộp lại.', buoc: [[700, { t: 1 }], [800, { a: 1 }]] },
     { ten: 'Khi không còn cảm giác', chu: 'Không còn ai nhìn, nếm hay sờ cây nữa thì theo nhà duy tâm chủ quan, cây xoài cũng không còn.', buoc: [[300, { m: 0 }], [1000, { c: 0 }]] }] };
-/* Hình 2.2: tinh thần khách quan sinh ra cây, không cần có người */
-const khachQuan = { so: '2.2', chuThich: 'Cây xoài theo chủ nghĩa duy tâm khách quan.', khung: [0, 0, 600, 340], p0: { t: 0, a: 0, ng: 0, m: 1 },
+/* Hình 4.2: tinh thần khách quan sinh ra cây, không cần có người */
+const khachQuan = { so: '4.2', chuThich: 'Cây xoài theo chủ nghĩa duy tâm khách quan.', khung: [0, 0, 600, 340], p0: { t: 0, a: 0, ng: 0, m: 1 },
   ve(b, p) {
     sp.dat(b, 30, 570, Y); sp.bong(b, 280, 70, 54, 1, 1, 1); b.chu(280, 156, 'Ý niệm về cây', { ...giua, c: 'n' });
     b.ten(362, 106, 362 + 42 * p.t, 106 + 34 * p.t, 'ink', 5, 20, p.t > .02 ? 1 : 0); sp.cay(b, 470, Y, 1.15, p.a, 1); sp.nguoi(b, 100, Y, .9, p.m, p.ng);
