@@ -12,5 +12,6 @@ Object.assign(HK.veBai, Object.fromEntries([
   ['c2', 6, 'd3-1 d3-2 d3-4 d3-4a'],
   ['c2', 7, 'd4-2 d4-3 d4-4 h5'],
   ['c2', 8, 'd5-1 d5-1a d5-3 d5-3a d5-3b'],
-  ['c2', 9, 'd5-2 d5-2a d5-4 d5-4a h3']
+  ['c2', 9, 'd5-2 d5-2a d5-4 d5-4a h3'],
+  ['c2', 10, 'd6-1 d6-2 d6-3 d6-3a d6-4 d6-4a']
 ].flatMap(([c, b, ds]) => ds.split(' ').map(q => [`mt-${c}-${q}`, `mt1009-${c}-b${b}`]))));
