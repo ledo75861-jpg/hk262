@@ -700,6 +700,8 @@ for q in bat.values():
 if D['thieuCuoi']: loi.append(('bài chưa có câu luyện tập ở cuối', D['thieuCuoi']))
 if D['hinhLoi']: loi.append(('hình lỗi', D['hinhLoi']))
 if D['thieu']: loi.append(('thiếu', D['thieu']))
+dem += D['soTN']
+if D['tnLoi']: loi.append(('trắc nghiệm', D['tnLoi']))
 if D['dangLoi']: loi.append(('dạng bài khai báo sai', D['dangLoi']))
 if D['thieuDang']: loi.append(('câu tính chưa có dạng và mức trong dang.js', D['thieuDang']))
 if D['thieuViSao']: loi.append(('bước chưa có dòng vì sao', D['thieuViSao']))

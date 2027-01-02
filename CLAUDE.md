@@ -152,7 +152,7 @@ Cách vẽ (theo lối vẽ của sách Munson 7E, chỉ học lối vẽ, khôn
 - Mũi tên: đầu nằm đúng theo hướng của thân tại điểm cuối. Với cung cong thì tính theo tiếp tuyến của cung, không đặt đầu bằng mắt.
 - Mũi tên trong biểu đồ chạm đúng đường biểu đồ, và luôn có một mũi tên ở chỗ giá trị lớn nhất. Viền biểu đồ không vẽ chồng lên trục.
 - Phóng to 3 lần để soát từng hình trước khi đưa lên.
-- Hình 3D vẽ theo phép chiếu xiên, dùng chung các khối trong `noidung/tr2005/c1/hinh.js` (`P3`, `hop`, `tru`, `ktsau`). Lúc giải từng bước thì có hình 3D kèm hình phẳng, lúc chỉ có ô đáp số cuối (`gon`) thì chỉ còn hình 3D. Mẫu: `c1-d3-3`.
+- Hình 3D vẽ theo phép chiếu xiên, dùng chung các khối trong `noidung/tr2005/c1/hinh.js` (`P3`, `hop`, `tru`, `ktsau`). Lúc giải từng bước thì có hình 3D kèm hình phẳng, ở trang luyện tập (`gon`) thì chỉ còn hình 3D. Mẫu: `c1-d3-3`.
 - Hình của câu luyện tập vẽ từ số của đề, nên xem ở mọi bộ số.
 - Vẽ bằng SVG, rộng tối đa 700 px. Trên laptop, mỗi hình kèm chú thích nằm trọn trong một màn hình cao 830 px. Chữ trong hình to hơn khi ở điện thoại, dùng biến màu để đổi theo nền sáng và nền tối.
 - Ở điện thoại rộng 390 px, chữ trong hình từ 13 px trở lên. Hình của câu luyện tập rộng hơn 650 thì khai báo `to` để cỡ chữ tăng theo bề rộng khung (mẫu: hàm `hinh` trong `c1/cau-moi.js`), rồi soát lại chữ có chạm nét vẽ hay tràn khung không.
@@ -180,46 +180,64 @@ Dùng khi có thứ thay đổi: lực tăng dần, vật biến dạng, mặt c
 
 ## Luyện tập
 
-| Kiểu | Người học làm gì | Dùng cho |
-| --- | --- | --- |
-| Chọn cách giải | Chọn phương pháp và công thức, chưa tính | TR2005, EE2011, MT1009 |
-| Bài làm dở | Lời giải có sẵn, điền bước cuối, lần sau điền hai bước cuối, rồi tới tự giải trọn | TR2005, EE2011, MT1009 |
-| Giải trọn từng bước | Nhập kết quả từng bước tới đáp số, ở lần làm đầu tiên | TR2005, EE2011, MT1009 |
-| Tự giải trọn | Chỉ có đề, hình và ô đáp số cuối, từ lần làm thứ hai | TR2005, EE2011, MT1009 |
-| Tìm bước sai | Đọc một lời giải có đúng một lỗi thật, chỉ ra dòng sai | TR2005, EE2011, MT1009 |
-| Chọn biểu đồ đúng | Phương án sai lấy từ lỗi thật: sai dấu, thiếu bước nhảy, sai dạng đường cong | TR2005 |
-| Trắc nghiệm, điền số | Trả lời nhanh sau mỗi bài | Cả 5 môn, nhiều nhất ở SP1031 và EE2011 |
+Mục tiêu: đọc đề là nhận ra dạng, chọn đúng công thức và không mắc các lỗi cơ bản. Phần này không thay cho luyện đề. Gần thi thì có thêm hai phần riêng là ôn giữa kỳ và ôn cuối kỳ, làm đúng hình thức của đề thi từng môn, người dùng giao nội dung lúc đó.
 
-Mục tiêu: luyện xong thì tự giải được một đề chưa chia bước, như lúc đi thi.
+**Áp dụng cho cả 5 môn:** trang luyện tập ra từng lượt 5 câu, mọi câu đều là trắc nghiệm 5 đáp án. Không hiện sẵn cả danh sách câu, không có đoạn giới thiệu cách làm.
 
-Chương đã bật ôn theo dạng (hiện có chương 1, 2, 3, 4, 5, 6, 7, 8, 9 của TR2005) thì "lần đầu" tính theo dạng, không theo từng câu: đã giải từng bước một câu của dạng thì mọi câu khác cùng dạng chỉ hiện ô đáp số cuối. Xem mục "Ôn theo dạng".
+Cách làm một câu:
 
-Một bài tính đi qua các lần làm:
+1. Câu có 5 đáp án A tới E. E luôn là "Các đáp án trên đều sai".
+2. Chọn sai lần đầu: web gọi tên lỗi, giải thích một hai câu, rồi cho chọn lại. Không lộ đáp án đúng.
+3. Chọn sai lần thứ hai: web mở lời giải, chỉ gồm các bước cần cho câu đang hỏi.
+4. Câu tính có từ 4 đáp án nhiễu trở lên thì khoảng 1/4 số lần E là đáp án đúng. Chọn E đúng thì nhập thêm đáp số, để không đoán mò. Câu hiểu thì E không bao giờ đúng.
+5. Chỉ tính là làm đúng khi chọn đúng ngay lần đầu. Lần sau gặp lại thì web lấy bộ số khác và đổi chỗ các đáp án.
 
-1. Lần đầu giải từng bước, với bộ số đầu.
-2. Từ lần thứ hai chỉ hiện đề, hình và ô đáp số cuối, đề hỏi mấy đáp số thì mấy ô. Nhập sai lần đầu thì được sửa một lần: các số đã nhập còn nguyên, web báo ô nào đúng, ô nào sai, chỉ gợi ý về dấu, đơn vị hoặc làm tròn. Sai lần thứ hai hoặc bấm "Mở từng bước" thì web nói lý do rồi cho giải từng bước từ bước 1, vẫn bộ số đó.
-3. Làm xong thì lời giải ở lại trên màn hình. Lần sau mở lại đúng câu đó, web tự lấy bộ số tiếp theo. Hết các bộ thì quay về bộ đầu, vẫn chỉ hiện ô đáp số cuối.
-4. Bỏ dở thì mở lại vẫn đúng bộ số và đúng bước đang làm.
+Một lượt:
 
-Đếm bài đúng: bài có ô đáp số cuối chỉ được đếm khi người học tự ra đáp số, không mở từng bước (đúng ở lần sửa vẫn tính). Quy tắc này dùng cho nhãn từng bài, số đếm ở trang luyện tập và trang môn. Tiến độ lưu số lần tự giải đúng (`tu`) và ngày gần nhất (`ngay`). Bài giải từng bước xong thì nút chính là "Tự giải với số khác".
+- Lấy theo thứ tự: câu tới ngày ôn, dạng chưa gặp, câu phụ chưa làm, dạng lâu chưa gặp nhất, câu đã làm lâu nhất. Chỉ lấy câu của bài giảng đã học xong. Mỗi dạng một câu, nhiều nhất 3 câu tính và 2 câu hiểu khi còn đủ câu. Chưa đủ 5 câu thì lượt ngắn hơn.
+- Bỏ dở thì mở lại vẫn đúng câu và đúng đáp án đã chọn.
+- Cuối lượt có số câu đúng ngay, các lỗi đã gặp kèm số lần, và bài giảng nên đọc lại.
+- Làm xong một lượt của chương thì việc luyện tập hôm nay ở trang chủ tính là xong.
+- Danh sách đủ câu để trong mục "Xem cả N câu", bấm mới mở. Mở một câu từ đó thì cũng là trắc nghiệm.
 
-Bật cách này cho một chương thì khai báo ở mọi bài tính của chương đó (hiện bật ở chương 1, 2, 3, 4, 5, 6, 7, 8, 9 của TR2005, mẫu là `noidung/tr2005/c1/luyen.js`):
+**Đáp án nhiễu** khai báo bằng `HK.tn` trong `noidung/<môn>/<chương>/trac-nghiem.js`. Cách khai báo ghi ở `js/luyen.js`, mẫu là chương 1 của TR2005.
 
-- `cuoi`: các đáp số đề hỏi, mỗi đáp số gồm thứ tự bước (tính từ 0) và tên ghi cạnh ô. Tên không để lộ cách giải.
-- `de` có câu hỏi, chỉ hỏi kết quả cuối, không kể các bước ở giữa. Đáp số cuối dễ đoán (như chọn cỡ có sẵn) thì hỏi thêm con số tính ra ngay trước đó.
+- Mỗi đáp án nhiễu là kết quả của đúng một lỗi thật mà người học hay mắc, tính ra từ chính số của đề. Không thêm số bịa cho đủ đáp án. Câu nào chưa nghĩ ra đủ 3 lỗi thật thì soạn lại câu đó.
+- Lỗi lấy theo môn:
+
+| Môn | Lỗi thường dùng làm đáp án nhiễu |
+| --- | --- |
+| TR2005 | Dùng đường kính thay cho bán kính, quên bình phương, lấy lực của chỗ khác, quên hệ số an toàn, sai dấu, bỏ sót một phần |
+| EE2011 | Nhầm giá trị hiệu dụng với biên độ, nhầm nối tiếp với song song, nhầm dây với pha, quên căn 3, sai chiều dòng điện |
+| MT1009 | Sai dấu, sai đạo hàm, lặp thiếu một bước, thế nhầm số của bước trước, làm tròn quá sớm |
+| SP1031 | Hai khái niệm gần nhau, đảo nguyên nhân với kết quả, câu đúng nhưng không trả lời câu hỏi |
+| EN1003 | Đảo nguyên nhân với kết quả, nhầm hai hiện tượng, nhầm chất gây ra hiện tượng |
+
+- Tên lỗi để trong một từ điển chung của môn (`noidung/tr2005/ten-loi.js`). Cùng một lỗi ở hai câu thì dùng cùng một tên, vì cuối lượt web đếm lỗi theo tên. Tên lỗi là một cụm ngắn bắt đầu bằng việc đã làm sai: "Quên hệ số an toàn".
+- Lời giải thích nói người học đã làm gì để ra con số đó và vì sao không đúng, không nhắc tới bước mấy.
+- Câu tính cần ít nhất 3 đáp án nhiễu ở mọi bộ số, nên khai báo từ 4 trở lên. Câu hiểu cần 4 phương án, trong đó 3 phương án sai.
+- Hai đáp án cách nhau ít nhất 3%. `kiem.py` báo câu thiếu đáp án nhiễu, thiếu tên lỗi hoặc thiếu lời giải thích.
+- Câu thuộc một dạng (`dang.js`) cũng cần khai báo, kể cả khi đó là câu cuối bài giảng như c4-b4.
+- Khai báo trỏ vào `nham` theo thứ tự. Thêm, bớt, đổi chỗ bước hay `nham` của một câu thì chạy `node kiem/xem-trac-nghiem.mjs <mã câu>` rồi đọc lại: tên lỗi và lời giải thích ở mỗi dòng cần nói về cùng một lỗi. `cuoi` không kết thúc bằng bước đang hỏi thì ghi rõ `b`.
+- Ngân hàng đề của các môn khác soạn theo đúng quy tắc này: câu tính ghi từ 4 lỗi có tên trở lên kèm con số ra do lỗi đó, câu hiểu có 4 phương án.
+
+**Câu cuối bài giảng** thì vẫn giải từng bước, vì lúc đó người học vừa xem bài mẫu. Mỗi bước một ô nhập, sai thì nói vì sao sai rồi cho sửa. Nút "Mình chưa biết làm" bấm lần đầu hiện công thức dạng chữ, bấm lần nữa mới hiện phép thế số.
+
+Khai báo ở mỗi câu tính (mẫu là `noidung/tr2005/c1/luyen.js`), dùng chung cho cả hai cách làm:
+
+- `buoc`: lời giải từng bước, mỗi bước có `dap`, `nham` (con số sai và lý do), `the`, `ct`. Trang luyện tập lấy lời giải và đáp án nhiễu từ đây.
+- `cuoi`: các đáp số đề hỏi, mỗi đáp số gồm thứ tự bước (tính từ 0) và tên. Tên không để lộ cách giải.
+- `de` có câu hỏi, chỉ hỏi kết quả cuối, không kể các bước ở giữa.
 - `nhac`: câu dạy cách giải, chỉ hiện khi giải từng bước. Câu mô tả vật thì để trong `de`, vì thiếu câu đó thì không giải được.
 - `viSao` ở từng bước: một câu nói vì sao dùng công thức đó, hiện trước công thức khi bấm "Mình chưa biết làm". Câu mức 1, câu luyện một bước và câu cuối bài giảng thì bước nào cũng có. Câu khác thì thêm ở bước mà công thức chưa tự nói được.
-- `nhac` hiện thành một đoạn riêng dưới đề.
-- `chung`: ghi ở câu cuối bài giảng khi đề trùng với một câu ở trang luyện tập, giá trị là mã câu luyện tập. Hai câu tính là một bài: chung số lần làm, chung một lịch gặp lại. Bỏ hết số trong đề rồi so hai đề thì tìm ra các cặp này, `kiem.py` báo nếu chương đã bật mà còn cặp chưa khai báo.
-- `onO`: ghi ở bài mà các bước đã nằm đủ trong một bài khác của chương, giá trị là mã bài kia. Lần đầu vẫn làm đủ, nhưng chỉ hẹn ôn bài kia. Ở bài này chỉ hẹn lại bước từng sai. Mẫu: c1-b1, c1-do1, c1-do2 ôn chung ở c1-thanh.
+- `chung`: ghi ở câu cuối bài giảng khi đề trùng với một câu ở trang luyện tập, giá trị là mã câu luyện tập. Hai câu tính là một bài: chung số lần làm, chung một lịch gặp lại. Bỏ hết số trong đề rồi so hai đề thì tìm ra các cặp này, `kiem.py` báo nếu còn cặp chưa khai báo.
+- `onO`: ghi ở bài mà các bước đã nằm đủ trong một bài khác của chương, giá trị là mã bài kia. Chỉ hẹn ôn bài kia. Mẫu: c1-b1, c1-do2 ôn chung ở c1-thanh.
 - Tên bài theo nội dung đề, không đặt theo cách làm.
-- `hinh(b, gon)`: `gon` là lúc chỉ có ô đáp số cuối. Phần hình đã là một bước giải, như nút tách riêng, thì bỏ đi khi `gon`.
-
-Bước nào cũng có nút "Mình chưa biết làm": bấm lần đầu hiện công thức dạng chữ, bấm lần nữa mới hiện phép thế số. Không tính là làm sai, nhưng vẫn hẹn gặp lại bước đó.
+- `hinh(b, gon)`: trang luyện tập luôn dùng hình `gon`. Phần hình đã là một bước giải, như nút tách riêng, thì bỏ đi khi `gon`.
 
 ### Ôn theo dạng
 
-Mỗi chương chia bài tính thành các dạng, khai báo trong `noidung/<môn>/dang.js`. Dạng lấy từ ngân hàng đề của người dùng. Ngân hàng đề chỉ để đọc, không đưa lên repo, chỉ lấy chương có trạng thái "đưa lên web được".
+Mỗi chương chia bài tính thành các dạng, khai báo trong `noidung/<môn>/dang.js`. Hiện có cả 9 chương của TR2005. Dạng lấy từ ngân hàng đề của người dùng. Ngân hàng đề chỉ để đọc, không đưa lên repo, chỉ lấy chương có trạng thái "đưa lên web được".
 
 Câu từ ngân hàng và câu có sẵn trên web nằm chung một kho. Phần chọn câu viết chung cho mọi môn trong `js/khung.js`, mỗi môn chỉ khai báo `dang.js`.
 
@@ -230,64 +248,53 @@ Câu từ ngân hàng và câu có sẵn trên web nằm chung một kho. Phần
 - Mức 3: cỡ đề thi, tự tìm lực trước hoặc xét nhiều điều kiện cùng lúc. Môn lý thuyết: áp vào tình huống, hoặc câu cỡ đề thi.
 - Dạng không có mức 3 thì mức 2 là cao nhất. Dạng nào cũng cần ít nhất một câu mức 1, thiếu thì báo người dùng, không lấy câu khó thay vào. Mức của 229 câu TR2005 lấy theo bảng người dùng đã giao, câu chưa có mức thì xếp theo mục này.
 
-**Lần đầu gặp một dạng:** câu mức 1 đầu tiên, giải từng bước. Câu cuối bài giảng có `chung` thì tính như câu gốc. Câu cần bài giảng chưa đánh dấu học xong (`ve-bai.js`) thì web không tự đưa ra, lấy câu kế tiếp. Làm xong câu luyện ở cuối bài giảng cũng tính là đã học xong bài đó. Người học vẫn mở được mọi câu từ danh sách.
+**Lần đầu gặp một dạng:** câu mức 1 đầu tiên. Câu cuối bài giảng có `chung` thì tính như câu gốc. Câu cần bài giảng chưa đánh dấu học xong (`ve-bai.js`) thì web không tự đưa ra, lấy câu kế tiếp. Làm xong câu luyện ở cuối bài giảng cũng tính là đã học xong bài đó. Người học vẫn mở được mọi câu từ danh sách.
 
 **Kết quả quyết định mức và ngày của lần sau:**
 
 | Kết quả | Mức lần sau | Ngày gặp lại |
 | --- | --- | --- |
-| Lần đầu, giải từng bước xong | Mức 2. Quá nửa số bước sai hoặc chưa biết làm thì ở lại mức 1 | 2 ngày |
-| Tự giải đúng ngay lần nhập đầu | Mức ngay trên mức của câu vừa làm, không thấp hơn mức đang có | 10 ngày, rồi 25 ngày |
-| Đúng sau một lần sửa, hoặc phải mở từng bước | Giữ nguyên | 2 ngày |
-| Hai lần liền phải mở từng bước | Xuống một mức, kèm link bài giảng. Xuống rồi thì đếm lại từ đầu | 2 ngày |
+| Đúng ngay | Mức ngay trên mức của câu vừa làm, không thấp hơn mức đang có | Lần đầu gặp dạng: 2 ngày. Sau đó 10 ngày, rồi 25 ngày |
+| Chọn lại mới đúng, hoặc phải mở lời giải | Giữ nguyên | 2 ngày |
+| Hai lần liền phải mở lời giải | Xuống một mức. Xuống rồi thì đếm lại từ đầu | 2 ngày |
+| Giải từng bước xong ở cuối bài giảng | Mức 2. Quá nửa số bước sai hoặc chưa biết làm thì ở lại mức 1 | 2 ngày |
 
 **Chọn câu trong mức đó:**
 
 1. Câu chưa làm lần nào, theo thứ tự trong `muc`.
-2. Mức đó hết câu mới: lần trước tự giải đúng ngay thì lấy câu mới ở mức cao hơn, không có thì ở mức thấp hơn. Lần trước chưa tự giải đúng ngay thì chỉ lấy câu mới ở mức thấp hơn.
+2. Mức đó hết câu mới: lần trước đúng ngay thì lấy câu mới ở mức cao hơn, không có thì ở mức thấp hơn. Lần trước chưa đúng ngay thì chỉ lấy câu mới ở mức thấp hơn.
 3. Hết câu mới thì lấy câu đã làm lâu nhất ở đúng mức, rồi tới mức thấp hơn, với bộ số khác.
 4. Không lấy lại ngay câu vừa làm nếu còn câu khác được phép lấy.
 
-Mẫu để đối chiếu: c1-d2 lần nào cũng đúng thì gặp c1-d2-3, c1-chot, c1-d2-4, c1-den. c1-d4 lần hai phải sửa mới đúng, sau đó đúng hết thì gặp c1-dk, c1-d4-2, c1-dk với số khác, c1-d4-4.
+Mẫu để đối chiếu: c1-d2 lần nào cũng đúng thì gặp c1-d2-3, c1-chot, c1-d2-4, c1-den. c1-d4 lần hai chọn lại mới đúng, sau đó đúng hết thì gặp c1-dk, c1-d4-2, c1-dk với số khác, c1-d4-4.
 
 **Lịch và cách trộn:**
 
 - Mỗi dạng mỗi ngày một câu, hai câu liền nhau thuộc hai dạng khác nhau. Câu có bước hẹn làm lại đi trước, câu khác cùng dạng lùi một ngày. Câu đã xếp vào việc hôm nay thì giữ nguyên tới hết ngày.
 - Làm sớm trước ngày hẹn: mức vẫn đổi theo kết quả. Đúng thì lịch giữ nguyên, sai thì về 2 ngày.
-- Vững dạng: qua mốc 25 ngày, đã tự giải đúng ít nhất một câu ở mức cao nhất, và dạng có `kieu` thì kiểu nào cũng tự giải đúng một câu. Chưa đủ thì cứ 25 ngày lại gặp một câu. Vững rồi thì không hẹn nữa.
-- Câu luyện một bước (c1-b1, c1-b2, c2-b1), bài làm dở, tìm bước sai và trắc nghiệm phụ không thuộc dạng nào, không tính là một lần gặp dạng.
+- Vững dạng: qua mốc 25 ngày, đã đúng ngay ít nhất một câu ở mức cao nhất, và dạng có `kieu` thì kiểu nào cũng đúng ngay một câu. Chưa đủ thì cứ 25 ngày lại gặp một câu. Vững rồi thì không hẹn nữa.
+- Câu luyện một bước (như c1-b1, c2-b1, c4-b1, c5-b1), câu có `onO`, câu tìm dòng sai và câu hiểu không thuộc dạng nào, không tính là một lần gặp dạng.
 - Lúc đang làm không hiện tên dạng, không ghi câu lấy từ nguồn nào. Làm xong thì hiện dòng "Nhận ra khi" (`nhan`). Dạng có câu hỏi ngược thì dòng này nói cả câu hỏi ngược, bắt đầu bằng "Hoặc hỏi ngược:".
-- Trang luyện tập có nút "Lấy câu kế tiếp", mỗi lần một câu: câu tới hạn hôm nay, dạng chưa gặp, câu phụ chưa làm, rồi ôn sớm dạng lâu chưa gặp nhất. Bên dưới là mức của từng dạng (`ten`) và danh sách đủ câu, bấm mới mở.
+- Trang luyện tập có nút "Bắt đầu lượt 5 câu", đang dở thì là "Làm tiếp, câu 3/5". Bên dưới là danh sách dạng (`ten`). Mỗi dạng có một hàng vạch, mỗi vạch một mức, vạch đậm là mức đã qua, kèm dòng "Mở sau bài 2", "Chưa làm", "Câu tới: vừa" hoặc "Đã vững". Ba mức gọi tên trên web là dễ, vừa, cỡ đề thi, không ghi số mức.
 - Trang chủ nhắc luyện tập ngay khi có dạng chưa gặp mà đã học đủ bài giảng, lời nhắc ghi số dạng vừa mở. Câu phụ chưa làm thì đợi học xong cả chương mới nhắc.
-- Tiến độ lưu ở mục `dg`. Tiến độ cũ chưa có mức thì suy ra từ các câu đã làm: đã tự giải đúng câu mức nào thì lấy mức kế tiếp, mới giải từng bước thì lấy mức 2. Lịch ôn từng câu đã lưu từ trước được đổi sang lịch của dạng khi mở web. Bật dạng cho chương sau thì việc đổi này tự chạy.
+- Tiến độ lưu ở mục `dg`. Tiến độ cũ chưa có mức thì suy ra từ các câu đã làm: đã làm đúng câu mức nào thì lấy mức kế tiếp, mới giải từng bước thì lấy mức 2. Lịch ôn từng câu đã lưu từ trước được đổi sang lịch của dạng khi mở web. Bật dạng cho chương sau thì việc đổi này tự chạy.
 
 ### Hẹn gặp lại
 
-Ở trang "Ôn lại". Hai dòng nói về cả bài (giải từng bước xong, tự giải đúng ở lần sửa) chỉ áp dụng cho chương chưa chia dạng:
+Câu tới ngày ôn nằm ở trang "Ôn lại" và ở việc hôm nay của trang chủ, làm theo kiểu trắc nghiệm như trang luyện tập.
 
-- Bước làm sai hoặc chưa biết làm: sau 2 ngày, 10 ngày, 25 ngày. Đúng thì giãn sang mốc sau, sai thì quay về mốc đầu. Lịch của bước chạy riêng, không thay cho lịch của dạng.
-- Bài có ô đáp số cuối, vừa giải từng bước xong: tự giải lại cả bài sau 2 ngày. Tự giải đúng thì mới giãn ra 10 ngày, rồi 25 ngày.
-- Tự giải đúng ở lần sửa: gặp lại sau 2 ngày.
-- Đúng đáp số cuối ngay lần nhập đầu thì mọi bước tới hạn của bài đó coi như đúng.
-- Mỗi ngày nhắc tối đa 5 bài, chung cho bước làm lại và câu ôn theo dạng. Trang này liệt kê cả những bước chưa tới hạn, kèm ngày gặp lại.
+- Chương chưa chia dạng: câu tính đúng ngay thì gặp lại sau 10 ngày, rồi 25 ngày. Câu chọn lại mới đúng hoặc phải mở lời giải thì gặp lại sau 2 ngày. Câu hiểu đúng ngay thì không hẹn.
+- Bước làm sai hoặc chưa biết làm ở câu cuối bài giảng: gặp lại câu đó sau 2 ngày, 10 ngày, 25 ngày. Đúng ngay thì giãn sang mốc sau, sai thì quay về mốc đầu.
+- Các mốc này là điểm bắt đầu, chỉnh theo thực tế.
+- Mỗi ngày nhắc tối đa 5 câu. Trang này liệt kê cả những câu chưa tới ngày, kèm ngày gặp lại.
 
 Câu nào ở trang luyện tập cũng có link về bài giảng, khai báo trong `noidung/<môn>/ve-bai.js`. Học xong các bài của một chương mà trang luyện tập còn câu chưa làm lần nào thì trang chủ nhắc làm luyện tập trước, không khóa chương sau.
 
-Khi làm sai một bước:
+Các loại câu ở trang luyện tập:
 
-1. Dừng ở bước sai đầu tiên, không hiện cả lời giải.
-2. Nói vì sao bước đó sai, dựa trên con số vừa nhập.
-3. Nhắc lại công thức dạng chữ của đúng bước đó, rồi mới thế số.
-4. Người học sửa và làm tiếp từ bước đó.
-5. Lưu bước đó lại, gặp lại với bộ số khác theo các mốc ở trên. Các mốc này là điểm bắt đầu, chỉnh theo thực tế.
-
-Thứ tự luyện trong một chương:
-
-1. Bài làm dở, ngay sau bài mẫu, để không nhảy thẳng từ xem sang tự giải.
-2. Giải trọn từng bước.
-3. Tự giải trọn, chỉ có ô đáp số cuối.
-4. Tìm bước sai, chỉ dùng sau khi đã xem bài đúng của dạng đó. Mỗi bài một lỗi, các dòng khác đều đúng.
-5. Trộn với các chương đã học, đề không ghi thuộc chương nào, để tự nhận ra dạng như lúc thi.
+1. Câu tính, lấy từ ngân hàng đề và câu có sẵn trên web.
+2. Câu hiểu: so sánh hai trường hợp, chọn bước đầu tiên, chọn biểu đồ đúng.
+3. Câu tìm dòng sai: một lời giải có đúng một lỗi thật, các dòng khác đều đúng. Các phương án là chính các dòng của lời giải, nên không có A tới E. Chỉ dùng sau khi đã xem bài đúng của dạng đó.
 
 Quy tắc soạn câu:
 
@@ -298,7 +305,7 @@ Quy tắc soạn câu:
 - Chọn số sao cho mỗi cách làm sai hay gặp ra một đáp số riêng, không trùng nhau và không trùng đáp số đúng. Nhờ vậy nhìn con số là biết nhầm ở đâu.
 - Không dùng phương án "Cả A và B đều đúng".
 - Phương án đúng không được luôn là phương án dài nhất.
-- Phương án là chữ được web xáo thứ tự mỗi lần mở, nên lời giải thích không gọi phương án theo vị trí.
+- Web đổi chỗ các phương án mỗi lần mở, nên lời giải thích không gọi phương án theo chữ cái hay vị trí. Chỉ "Các đáp án trên đều sai" luôn đứng cuối.
 - Mỗi câu có mã cố định theo môn và chương. Câu lấy từ ngân hàng đề dùng mã trong ngân hàng, viết thường, như `c1-d5-2`.
 
 ## Thiết kế
@@ -331,6 +338,33 @@ Mẫu đang dùng: Mẫu 4 (kết hợp).
 | Trả lời đúng, nền | #0B6B4B, #CFEEDF | #79DDB3, #12382C |
 | Trả lời sai, nền | #BF2F1A, #FCE0DA | #FF8E78, #47211B |
 
+### Tone của từng môn
+
+Mỗi môn có một tone riêng, chỉ dùng cho khung trang. Màu trong bài giảng, công thức và hình chỉ dành cho đại lượng.
+
+| Môn | Tone | Nền sáng | Nền tối |
+| --- | --- | --- | --- |
+| TR2005 | Xanh thép | #2F5673 | #8FB6D3 |
+| EE2011 | Cam đồng | #93500F | #F0A96B |
+| MT1009 | Tím chàm | #4B3F9E | #B5ABF5 |
+| SP1031 | Đỏ mận | #7A2E4F | #E79DBA |
+| EN1003 | Xanh rêu | #3F6212 | #A9CF6B |
+
+- Trang của một môn: tone dùng cho dải đầu trang, nút chính, các vạch mức của dạng. Dải đầu trang giữ mã của nền sáng ở cả hai nền, chữ trắng. Nút điều khiển của hình chạy từng bước không đổi màu theo môn.
+- Trang chung cho cả năm môn (trang chủ, Ôn lại, Cài đặt) để trung tính. Mở riêng một câu để ôn thì khung lấy tone của môn có câu đó.
+- Khai báo trong `css/web.css`: thuộc tính `data-mon="tr2005"` cho ra hai biến `--mon` và `--dai`. Chỗ nào dùng tone cũng có tên môn hoặc mã môn đi kèm.
+
+### Câu chữ của khung web
+
+Áp dụng cho tiêu đề, nút, nhãn và dòng trạng thái. Lời giảng trong bài vẫn viết thành câu đầy đủ.
+
+- Tiêu đề và nút là nhãn ngắn: "Môn học", "Tuần này", "Vào học". Không đếm thứ mà danh sách bên dưới đã cho thấy.
+- Nói về người học, không để web tự kể về nó. Tránh "web hẹn ngày", "web đưa câu".
+- Mỗi chữ một nghĩa: "bài" là bài giảng, "câu" là câu luyện tập, "ôn lại" dùng chung cho mọi câu tới ngày gặp lại.
+- Cách dùng chưa rõ thì đổi tên nhãn cho rõ, không viết thêm một đoạn giải thích.
+
+### Còn lại
+
 - Nền sáng mặc định, có nút đổi nền tối.
 - Dùng tốt trên laptop và điện thoại, công thức và bảng không tràn ngang.
 
@@ -338,13 +372,15 @@ Mẫu đang dùng: Mẫu 4 (kết hợp).
 
 Từ trên xuống, trang chủ trả lời ba câu hỏi: hôm nay làm gì, mấy ngày tới có gì, học tới đâu rồi.
 
-1. **Việc hôm nay.** Mỗi dòng ghi tên bài, lý do có bài đó và một nút. Nút của việc nên làm tiếp theo tô đậm, các nút khác chỉ có viền.
+Ba phần dùng cùng một kiểu tiêu đề: bên trái là nhãn ("Hôm nay", "Tuần này", "Môn học"), bên phải là thông tin ngắn hoặc link ("Thứ 2, 18/01, còn 3 việc", "Sửa thời khóa biểu"). Dưới cây dầm không có dòng giải thích.
+
+1. **Hôm nay.** Mỗi dòng có vạch tone của môn, tên bài, tên môn, lý do có bài đó và một nút. Nút của việc nên làm tiếp theo tô đậm màu mực, các nút khác chỉ có viền.
    - Thứ tự: bài làm lại (quá hạn lâu nhất đứng đầu), bài lớp vừa học, luyện tập của chương đã học xong, bài mới.
    - Danh sách chốt một lần trong ngày. Làm xong thì dòng đó ở lại và ghi "Đã xong", không đẩy thêm việc mới vào. Xong hết thì mới gợi ý bài tiếp theo, bằng một link nhỏ.
-   - Bài chỉ hiện ô đáp số cuối thì lý do chỉ ghi "sai ở bước 4", không ghi nội dung bước, để khỏi lộ cách giải.
+   - Câu có bước sai ở cuối bài giảng thì lý do chỉ ghi "lần trước sai một bước", không ghi nội dung bước, để khỏi lộ cách giải.
    - Bấm "Làm bài" thì mở đúng bài đó (`#on-lai/<mã câu>`), cuối bài có nút sang bài tiếp theo.
-2. **Phần còn lại của tuần.** Cây dầm chịu các việc còn lại từ thứ 2 tới chủ nhật: mũi tên là buổi học, mỗi khối là một bài làm lại. Việc đã qua thì mờ đi và không còn đè lên dầm. Làm xong bài rồi quay về thì dầm nhẹ bớt từ từ. Màn hình rộng từ 997 px trở xuống thì dầm không ghi tên buổi học, tên buổi nằm ở danh sách theo ngày bên dưới.
-3. **Năm môn.** Môn đã có bài thì có thanh chia theo chương, mỗi đoạn dài theo số bài, phần tô đậm là phần đã học. Dòng chữ bên dưới đếm luyện tập giống trang luyện tập: đủ bài đúng mới ghi "đã xong", chưa đủ thì ghi "Luyện tập chương 1: đúng 14/19 bài".
+2. **Tuần này.** Cây dầm chịu các việc còn lại từ thứ 2 tới chủ nhật: mũi tên là buổi học, mỗi khối là một câu cần ôn, đều theo tone của môn. Thân dầm màu xám. Dầm võng tối đa 24 px, màn hình hẹp 14 px, để không chạm tên các ngày. Việc đã qua thì mờ đi và không còn đè lên dầm. Làm xong bài rồi quay về thì dầm nhẹ bớt từ từ. Màn hình rộng từ 997 px trở xuống thì dầm không ghi tên buổi học, tên buổi nằm ở danh sách theo ngày bên dưới.
+3. **Môn học.** Môn đã có bài thì có thanh chia theo chương, mỗi đoạn dài theo số bài, phần tô đậm là phần đã học, phần tô nhạt là phần chưa học. Môn chưa có bài thì ghi "Sắp có". Khi đã học, dòng chữ bên dưới ghi chương đang học và số câu luyện tập đã đúng ("Luyện tập chương 1: 14/39 câu"). Chưa học bài nào thì không có dòng này.
 
 Nhắc trên điện thoại: web tĩnh không tự gửi thông báo khi đã đóng, nên nút "Thêm vào lịch" tạo lời nhắc hằng ngày trong ứng dụng lịch, kèm link về trang chủ. iPhone, iPad và máy Mac dùng file lịch, máy khác mở Google Lịch.
 

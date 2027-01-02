@@ -1,0 +1,33 @@
+/* Đáp án nhiễu của câu luyện tập chương 2. Cách khai báo: xem HK.tn trong js/luyen.js */
+(() => {
+const L = HK.loi, t = HK.tn, P = Math.PI, cuoi = (b, s) => s.at(-1).dap(b);
+for (const id of ['c2-do2', 'c2-thanh']) t(id, { sai: [[L.dai, 0], [L.dau, 1], [L.sot, 2], [L.sot, 3]] });
+t('c2-E', { sai: [[L.dk, [0, 0]], [L.vuong, [0, 1]], [L.dai, [1, 0, -1]], [L.hs, (b, s) => cuoi(b, s) / 2, 'Diện tích hình tròn là π*d*²/4. Bạn chia 2 thay vì chia 4.']] });
+t('c2-du', { sai: [[L.co, 0], [L.layco, 1], [L.dau, [1, 0]]] });
+t('c2-cp', { sai: [[L.nhanchia, 0], [L.ben, [1, 0]], ['Lấy trung bình hai giới hạn', b => (b.Y + b.U) / 2 / b.fs, 'Vật liệu dẻo thì lấy giới hạn chảy, vật liệu giòn thì lấy giới hạn bền. Không lấy trung bình hai số.'], [L.fs, (b, s) => s[1].dap(b), 'Đây là mức làm vật liệu hỏng. Mức cho phép còn chia cho hệ số an toàn.']] });
+t('c2-poat', { sai: [[L.poat, 0], [L.giua, 1], [L.nhanchia, 2], [L.bk, 3]] });
+t('c2-nu', { sai: [[L.hs, 0], ['Đặt sai chỗ 1 + *ν*', 1], ['Đặt sai chỗ 1 + *ν*', 2], [L.trunu, (b, s) => b.E / (2 * (1 - s[2].dap(b))), 'Trong công thức của *G* thì cộng *ν*.']] });
+t('c2-dem', { sai: [[L.matcat, 0], [L.matcat, 1], [L.g, (b, s) => cuoi(b, s) / b.G, 'Bạn nhân thẳng biến dạng góc với diện tích. Nhân *γ* với *G* mới ra ứng suất cắt.'], [L.nhanchia, [1, 1]]] });
+t('c2-dk', { sai: [[L.bk, 0], [L.vuong, 1], [L.nho, [2, 0, -.5]], [L.fs, b => Math.sqrt(4e3 * b.N / (b.Y * P)), 'Bạn chia cho giới hạn chảy. Khi chọn kích thước thì chia cho mức cho phép.'], [L.cong, [2, 1, -.5]]] });
+t('c2-b2', { sai: [[L.cong, (b, s) => 2 * cuoi(b, s), 'Bạn cộng hai lực kéo ở hai đầu. Cắt thanh ra thì mỗi phần chỉ còn một lực kéo, nên lực dọc bằng đúng lực đó.'], [L.chay, b => b.Y / (b.E * 1e3) * b.L, 'Bạn dùng giới hạn chảy. Ứng suất đang có bằng lực dọc chia diện tích, ở đây còn nhỏ hơn giới hạn chảy.'], [L.doi, (b, s) => cuoi(b, s) / 2, 'Bạn chia đôi lực kéo. Cắt thanh ra thì phần giữ lại có trọn một lực kéo.']] });
+t('c2-d1-3', { sai: [[L.hs, 0], [L.trunu, 1], [L.gian, 2], [L.dk, 3]] });
+t('c2-d1-4', { sai: [['Coi dây buộc ở đầu thanh', 0], [L.tay, 1], [L.dk, 2], ['Coi dây buộc ở đầu thanh', b => b.P / (P * b.d * b.d / 4) / (b.s / (b.l * 1e3)) / 1e3, 'Bạn lấy cả lực lẫn đoạn hạ xuống của đầu *B*. Dây buộc ở *C*, nên lực trong dây lớn hơn *P* và độ giãn của dây nhỏ hơn *s*.']] });
+t('c2-d2-3', { sai: [[L.dai, 0], [L.xien, 1], [L.ngangdoc, 2], [L.tay, 3], [L.dk, 4]] });
+t('c2-d2-4', { sai: [[L.nang, 0], [L.dk, 1], [L.chay, 2], [L.vuong, (b, s) => cuoi(b, s) * 4 / P, 'Bạn lấy *d*² làm diện tích. Dây có mặt cắt tròn nên diện tích là π*d*²/4.']] });
+t('c2-d3-2', { sai: [[L.co, 0], [L.dau, 1], [L.dk, 2], [L.layco, (b, s) => s[2].dap(b) * b.L0, 'Đây là đoạn thanh co lại khi bỏ lực. Đề hỏi đoạn còn dài thêm.']] });
+t('c2-d3-3', { sai: [[L.co, 0], [L.dau, 1], [L.chay, 2], [L.layco, (b, s) => s[1].dap(b), 'Đây mới là đoạn thanh co lại khi bỏ lực. Cộng thêm phần muốn dài hẳn ra.']] });
+t('c2-d4-3', { bot: [0, 2, 4], sai: [[L.ben, 0], [L.fs, 1], [L.ngangdoc, 2], [L.de, 3]] });
+t('c2-d4-4', { sai: [[L.bk, 0], [L.fs, 1], [L.ben, 2], [L.vuong, (b, s) => cuoi(b, s) * Math.sqrt(P / 4), 'Đây là cạnh của mặt cắt vuông. Thanh này có mặt cắt tròn.']] });
+t('c2-d5-2', { bot: [2, 3], hoi: 'Lúc vừa chạm thành lỗ thì chốt thấp xuống bao nhiêu?', sai: [[L.dai, 0], [L.docngang, 1], ['Lấy một nửa khe hở', 2], [L.nhanchia, [1, 0]]] });
+t('c2-d5-3', { bot: [1, 2, 3], hoi: 'Bề dày của thanh giảm bao nhiêu?', sai: [[L.docngang, 0], ['Coi hai bề giảm như nhau', 1], [L.poat2, (b, s) => cuoi(b, s) * b.nu, 'Biến dạng ngang đã đo được từ bề rộng. Không nhân thêm với *ν*.']] });
+t('c2-d5-4', { sai: [[L.poat, 0], [L.dai, 1], [L.doi, 2], [L.tay, 3], [L.dk, 4]] });
+t('c2-d6-2', { sai: [[L.dan, 0], [L.matcat, 1], [L.dai, 2], [L.g, (b, s) => s[1].dap(b) * b.t, 'Bạn nhân thẳng ứng suất cắt với bề dày. Chia ứng suất cắt cho *G* mới ra biến dạng góc.']] });
+t('c2-d6-3', { sai: [[L.de, 0], [L.nguoc, 1], [L.tay, 2], [L.matcat, 3], [L.dai, 4]] });
+t('c2-d6-4', { sai: [[L.chia, 0], [L.chia, 1], [L.nhanchia, 2], [L.g, 3]] });
+t('c2-ch1', { ten: ['', 'Đọc nhầm độ dốc', 'Nhầm độ dẻo với độ cứng'], them: ['Ba vật liệu như nhau', '*E* là độ dốc của đoạn thẳng lúc đầu. Ba đoạn này dốc khác nhau.', 'Đọc nhầm độ dốc'] });
+t('c2-ch2', { ten: ['Nhầm độ bền với độ dẻo', 'Đọc nhầm điểm đứt', ''], them: ['Ba vật liệu như nhau', 'Ba đường đứt ở ba chỗ khác nhau. Điểm đứt càng xa về bên phải thì vật liệu càng dẻo.', 'Đọc nhầm điểm đứt'] });
+t('c2-ch3', { ten: ['Quên phần biến dạng dư', '', L.co], them: ['Đi ngược lại đúng đường cong lúc kéo', 'Chỉ đi ngược lại đường cũ khi thép chưa chảy. Thép đã chảy thì đường về là đường thẳng, song song với đoạn thẳng lúc đầu.', 'Quên phần biến dạng dư'] });
+t('c2-ch4', { ten: [L.muc, '', L.muc], them: ['Tăng nhẹ, vì thép bền hơn thì giòn hơn', 'Giòn hay dẻo cho biết thanh dài ra bao nhiêu lúc đứt. Khi chưa chảy, độ giãn do *σ*, *E* và chiều dài quyết định.', 'Nhầm độ dẻo với độ cứng'] });
+t('c2-ch5', { ten: ['Dùng định luật Hooke khi chưa biết đã chảy chưa', '', 'Dùng hệ số an toàn khi đang tính độ giãn'], them: ['Nhân *σ* với *L*_{0}', 'Ứng suất nhân chiều dài chưa ra độ giãn. Cần có *ε* trước, rồi mới nhân với *L*_{0}.', L.cung1] });
+t('c2-ch6', { ten: [L.dau, '', 'Quên biến dạng ngang'], them: ['Không đổi, vì thể tích giữ nguyên', 'Khối đã ngắn lại. Nếu thể tích giữ nguyên thì bề ngang lại càng rộng ra.', 'Quên biến dạng ngang'] });
+})();

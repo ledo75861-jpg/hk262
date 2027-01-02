@@ -17,7 +17,7 @@ HK.oNhac = (nhac, luu, an) => {
   const ve = () => {
     const gio = nhac.gio || '19:30';
     e.innerHTML = mo ? `<p>${ap ? 'Đã tải file lịch. Bạn mở file rồi thêm vào lịch của máy.' : 'Lịch đã mở ở thẻ mới. Bạn chọn thông báo đúng lúc bắt đầu, rồi bấm Lưu.'}</p><div class="hang"><button type="button" class="nut nho" data-lui>Sửa giờ</button>${ap ? '' : '<button type="button" class="nut nho" data-tai>Không mở được, tải file lịch</button>'}<button type="button" class="nut nho" data-xong>Đã thêm xong</button></div>`
-      : `<label for="gio-nhac">${nhac.da && !an ? 'Bạn đã đặt lời nhắc. Muốn đổi giờ thì xóa lời nhắc cũ trong lịch, rồi thêm lại lúc' : 'Để khỏi quên, đặt điện thoại nhắc bạn mỗi ngày vào lúc'}</label><div class="hang"><input id="gio-nhac" type="time" value="${gio}" required>${ap ? '<button type="button" class="nut" data-tai>Thêm vào lịch</button>' : `<a class="nut" target="_blank" rel="noopener" href="${HK.linkLich(gio).replace(/&/g, '&amp;')}" data-mo>Thêm vào lịch</a>`}</div>`;
+      : `<label for="gio-nhac">${nhac.da && !an ? 'Bạn đã đặt lời nhắc. Muốn đổi giờ thì xóa lời nhắc cũ trong lịch, rồi thêm lại lúc' : 'Nhắc ôn bài trên điện thoại, mỗi ngày lúc'}</label><div class="hang"><input id="gio-nhac" type="time" value="${gio}" required>${ap ? '<button type="button" class="nut" data-tai>Thêm vào lịch</button>' : `<a class="nut" target="_blank" rel="noopener" href="${HK.linkLich(gio).replace(/&/g, '&amp;')}" data-mo>Thêm vào lịch</a>`}</div>`;
   };
   /* chỉ thay link, không vẽ lại, để gõ giờ rồi gõ tiếp phút không bị mất con trỏ */
   e.oninput = x => { if (x.target.type === 'time' && x.target.value) { nhac = { ...nhac, gio: x.target.value }; luu(nhac); const a = e.querySelector('[data-mo]'); if (a) a.href = HK.linkLich(nhac.gio); } };
@@ -30,25 +30,24 @@ HK.oNhac = (nhac, luu, an) => {
 const NANG = .45; let truoc = null;
 function dam(svg, tuan, nhe) {
   /* hẹp hơn 950 thì tên các buổi học đè lên nhau, nên chỉ vẽ mũi tên, còn tên buổi nằm ở danh sách .ngay ngay bên dưới */
-  const W = Math.max(300, svg.clientWidth || svg.parentNode.clientWidth), hep = W < 640, coTen = W >= 950, A = hep ? 14 : 42, B = W - A, L = B - A, s = L / 7, X = d => A + (d + .5) * s, b = new HK.But(), day = hep ? 16 : 22;
-  const kw = hep ? 17 : 34, kh = hep ? 9 : 14, dai = hep ? 34 : 54, dx = hep ? 11 : 36, coViec = tuan.some(n => n.lop.length || n.lai), nay = tuan.findIndex(n => n.nay);
+  const W = Math.max(300, svg.clientWidth || svg.parentNode.clientWidth), hep = W < 640, coTen = W >= 950, A = hep ? 14 : 42, B = W - A, L = B - A, s = L / 7, X = d => A + (d + .5) * s, b = new HK.But(), day = hep ? 16 : 22, mauLai = (n, j, c) => n.laiMon?.[Math.floor(j * n.lai / c)] || 'vat';
+  const kw = hep ? 17 : 34, kh = hep ? 9 : 14, dai = hep ? 34 : 54, dx = hep ? 11 : 36, nay = tuan.findIndex(n => n.nay);
   /* trong một ngày: chồng khối nằm bên trái, các mũi tên nằm bên phải, cả cụm nằm giữa ngày */
   const cho = tuan.map((n, d) => { const k = n.lop.length + (n.lai ? 1 : 0), o = j => X(d) + (j - (k - 1) / 2) * (k > 2 ? Math.min(dx * 1.1, s * .92 / k) : 2 * dx); return { khoi: o(0), lop: n.lop.map((_, j) => o(j + (n.lai ? 1 : 0))) }; });
   const T = tuan.flatMap((n, d) => [...n.lop.map((l, j) => [cho[d].lop[j], l.qua ? 0 : 1]), [cho[d].khoi, NANG * (n.nay ? n.lai + nhe : n.lai)]]).filter(t => t[1]);
   const dv = (x, c) => { const a = c - A, r = B - c; x -= A; return x <= a ? r * x * (L * L - r * r - x * x) : a * (L - x) * (2 * L * x - x * x - a * a); }, g = (A + B) / 2, c0 = dv(g, g);
-  const vt = x => T.reduce((t, l) => t + l[1] * dv(x, l[0]) / c0, 0), M = x => T.reduce((t, l) => t + l[1] * (x <= l[0] ? (x - A) * (B - l[0]) : (B - x) * (l[0] - A)) / (L * L), 0), k = Math.min(hep ? 7 : 12, (hep ? 30 : 58) / (vt(g) || 1));
+  const vt = x => T.reduce((t, l) => t + l[1] * dv(x, l[0]) / c0, 0), k = Math.min(hep ? 7 : 12, (hep ? 14 : 24) / (vt(g) || 1)); /* độ võng lớn nhất 14 hoặc 24 px, để dầm không chạm tên các ngày */
   /* chiều cao trên mặt dầm: của chồng khối kèm số bài, và của chân dòng tên buổi học */
-  const caoKhoi = n => n.lai ? Math.min(6, n.lai) * (kh + 1) + (hep ? 20 : 26) : 0, caoTen = n => n.lop.length > 1 ? Math.max(dai + 9, caoKhoi(n) + 4) : dai + 9, cao = n => Math.max(caoKhoi(n), n.lop.length ? (coTen ? caoTen(n) + 18 + 22 * (n.lop.length - 1) : dai) : 0), Y = Math.max(...tuan.map(cao)) + day / 2 + 6, y = x => Y + k * vt(x), H = Y + (hep ? 74 : 118);
+  const caoKhoi = n => n.lai ? Math.min(6, n.lai) * (kh + 1) + (hep ? 20 : 26) : 0, caoTen = n => n.lop.length > 1 ? Math.max(dai + 9, caoKhoi(n) + 4) : dai + 9, cao = n => Math.max(caoKhoi(n), n.lop.length ? (coTen ? caoTen(n) + 18 + 22 * (n.lop.length - 1) : dai) : 0), Y = Math.max(...tuan.map(cao)) + day / 2 + 6, y = x => Y + k * vt(x), H = Y + (hep ? 56 : 86);
   const up = [], dn = []; for (let i = 0; i <= 60; i++) { const x = A + L * i / 60; up.push(`${f(x)} ${f(y(x) - day / 2)}`); dn.unshift(`${f(x)} ${f(y(x) + day / 2)}`); }
   const than = 'M' + up.join('L') + 'L' + dn.join('L') + 'Z', yb = Y + day / 2, q = hep ? .62 : 1, t1 = 26 * q, n1 = 25 * q, bn = hep ? 6 : 10, a0 = Math.max(0, A - n1), b0 = Math.min(W, B + n1);
-  b.s += `<defs><linearGradient id="g-tuan" gradientUnits="userSpaceOnUse" x1="${A}" x2="${B}">${Array.from({ length: 29 }, (_, i) => `<stop offset="${i / 28}" stop-color="var(--m)" stop-opacity="${f(Math.min(.8, M(A + L * i / 28) / 1.05) * 100) / 100}"/>`).join('')}</linearGradient></defs>`;
-  b.duong(than, { f: coViec ? 'mt' : 'vat' }).duong(than, { f: 'url(#g-tuan)' }).duong(than, { c: 'ink' });
+  b.duong(than, { f: 'vat', c: 'ink' });
   b.duong(`M${A} ${yb}l${-15 * q} ${t1}h${30 * q}Z`, { f: 'bg', c: 'ink' }).tron(B, yb + t1 / 2, t1 / 2 - 1, { f: 'bg' });
   [[a0, A + n1], [B - n1, b0]].forEach(([u, v]) => b.hcn(u, yb + t1, v - u, bn, { c: 'none' }).duong(`M${f(u)} ${yb + t1}H${f(v)}`, { c: 'ink' }));
   tuan.forEach((n, d) => {
-    n.lop.forEach((l, j) => { const x = cho[d].lop[j], yt = y(x) - day / 2 - 1, mot = n.lop.length < 2; b.ten(x, yt - dai, x, yt, 'p', hep ? 3 : 4.5, hep ? 11 : 18, l.qua ? .4 : 1); if (coTen) b.chu(mot ? x : X(d), (mot ? yt : y(X(d)) - day / 2 - 1) - caoTen(n) - (n.lop.length - 1 - j) * 22, `${l.ma} ${l.gio}`, { a: 'giua', c: l.qua ? 'mut' : 'p' }); });
-    const x = cho[d].khoi, yt = y(x) - day / 2, c = Math.min(6, n.lai); for (let j = 0; j < c; j++) b.hcn(x - kw / 2, yt - (j + 1) * (kh + 1) + 1, kw, kh, { w: 1.6 }); if (c) b.chu(x, yt - c * (kh + 1) - (hep ? 6 : 8), hep ? n.lai + '' : `${n.lai} bài`, { a: 'giua', dam: 1, co: hep ? .9 : 1 });
-    b.chu(X(d), Y + (hep ? 52 : 90), hep ? NGAN[d] : n.ten, { a: 'giua', c: d === nay ? 'ink' : 'mut', dam: d === nay, co: hep ? .9 : 1.1 }); if (d === nay) b.chu(Math.min(W - 26, Math.max(26, X(d))), Y + (hep ? 70 : 112), 'Hôm nay', { a: 'giua', co: hep ? .82 : .94 });
+    n.lop.forEach((l, j) => { const x = cho[d].lop[j], yt = y(x) - day / 2 - 1, mot = n.lop.length < 2; b.ten(x, yt - dai, x, yt, l.mon, hep ? 3 : 4.5, hep ? 11 : 18, l.qua ? .4 : 1); if (coTen) b.chu(mot ? x : X(d), (mot ? yt : y(X(d)) - day / 2 - 1) - caoTen(n) - (n.lop.length - 1 - j) * 22, `${l.ma} ${l.gio}`, { a: 'giua', dam: !l.qua, co: .92, c: l.qua ? 'mut' : l.mon }); });
+    const x = cho[d].khoi, yt = y(x) - day / 2, c = Math.min(6, n.lai); for (let j = 0; j < c; j++) b.hcn(x - kw / 2, yt - (j + 1) * (kh + 1) + 1, kw, kh, { f: mauLai(n, j, c), c: 'bg', w: 1 }); if (c) b.chu(x, yt - c * (kh + 1) - (hep ? 6 : 8), hep ? n.lai + '' : `${n.lai} câu`, { a: 'giua', c: 'mut', co: .92 });
+    b.chu(X(d), Y + (hep ? 50 : 76), hep ? NGAN[d] : n.ten, { a: 'giua', c: d === nay ? 'ink' : 'mut', dam: d === nay, co: hep ? .9 : 1.06 });
   });
   svg.setAttribute('viewBox', `0 0 ${f(W)} ${f(H)}`); svg.style.height = f(H) + 'px'; svg.innerHTML = b.s;
 }
@@ -60,20 +59,20 @@ HK.veTuan = (svg, dau) => {
 };
 
 /* ---------- cả trang ----------
-   tua, phu: tiêu đề và dòng dưới tiêu đề (HTML)
-   viec: [{ loai, ten, tre, lyDo, nut, href, xong }], theo thứ tự nên làm
-   tuan: 7 ngày từ thứ 2, mỗi ngày { ten, nay, mai, sau, lop: [{ ma, gio, qua }], lai: số bài cần làm lại }
+   tua, ngay: tiêu đề và dòng ngắn bên phải tiêu đề. phu: dòng dưới danh sách việc (HTML), không có thì để trống
+   viec: [{ mon, tenMon, ten, tre, lyDo, nut, href, xong }], theo thứ tự nên làm. mon là mã môn viết thường, để lấy tone
+   tuan: 7 ngày từ thứ 2, mỗi ngày { ten, nay, mai, sau, lop: [{ mon, ma, gio, qua }], lai: số câu cần ôn, laiMon: mã môn của từng câu }
    coLich: đã nhập thời khóa biểu chưa
-   mon: [{ href, ten, xong, tong, loi, chuong: [{ so, href, tong, xong, dang }] }], môn chưa có bài thì chuong trống
+   mon: [{ href, ten, xong, tong, loi, chuong: [{ so, href, tong, xong, dang }] }], môn chưa có bài thì chuong trống, loi trống thì không hiện
    nhac, luuNhac: xem HK.oNhac, không có thì không hiện dòng nhắc */
 HK.trangChu = o => {
-  const g = document.createDocumentFragment(), dau = o.viec.findIndex(v => !v.xong);
-  const nay = the('section', `<div class="tua"><h1>${o.tua}</h1>${o.phu ? `<p class="phu">${o.phu}</p>` : ''}</div>${o.viec.length ? `<ol class="nay">${o.viec.map((v, i) => `<li${v.xong ? ' class="xong"' : ''}><span class="loai">${v.loai}</span><div><div class="ten">${md(v.ten)}</div><div class="ly">${v.tre && !v.xong ? `<strong>${v.tre}</strong> ` : ''}${md(v.lyDo)}</div></div>${v.xong ? `<span class="da">${DAU}Đã xong</span>` : `<a class="nut${i === dau ? ' chinh' : ''}" href="#${v.href}">${v.nut}</a>`}</li>`).join('')}</ol>` : ''}`);
+  const g = document.createDocumentFragment(), dau = o.viec.findIndex(v => !v.xong), tua = (t, phai, h = 'h2') => `<div class="tua"><${h}>${t}</${h}>${phai}</div>`;
+  const nay = the('section', `${tua(o.tua, `<span>${o.ngay}</span>`, 'h1')}${o.viec.length ? `<ol class="nay">${o.viec.map((v, i) => `<li data-mon="${v.mon}"${v.xong ? ' class="xong"' : ''}><div><div class="ten">${md(v.ten)}</div><div class="ly"><span class="tm">${v.tenMon}</span><span>${md(v.lyDo)}${v.tre && !v.xong ? `, <strong>${v.tre}</strong>` : ''}</span></div></div>${v.xong ? `<span class="da">${DAU}Đã xong</span>` : `<a class="nut${i === dau ? ' chinh' : ''}" href="#${v.href}">${v.nut}</a>`}</li>`).join('')}</ol>` : ''}${o.phu ? `<p class="phu">${o.phu}</p>` : ''}`, 'nha');
   if (o.nhac) nay.append(HK.oNhac(o.nhac, o.luuNhac, true)); g.append(nay);
-  const sau = o.tuan.filter(n => n.sau && (n.lop.length || n.lai)), nhap = o.coLich ? '<a href="#lich">Sửa thời khóa biểu</a>' : '<a href="#lich">Nhập thời khóa biểu</a>';
-  const t = the('section', `<h2>${o.coLich || sau.length ? 'Phần còn lại của tuần' : 'Tuần này'}</h2><svg class="tuan" role="img" aria-label="Tuần học vẽ thành cây dầm: mũi tên là buổi học, mỗi khối là một bài cần làm lại"></svg>${sau.length ? `<div class="ngay">${sau.map(n => `<div><strong>${n.mai ? 'Ngày mai' : n.ten}</strong><div>${n.lop.map(l => `<span class="k-p">${l.ma} lúc ${l.gio}</span>`).join('')}${n.lai ? `<span>${n.lai} bài làm lại</span>` : ''}</div></div>`).join('')}</div>` : ''}<p class="phu">${o.coLich ? 'Mũi tên là buổi học, mỗi khối là một bài cần làm lại. Làm xong một bài thì dầm nhẹ bớt.' : 'Chưa có buổi học nào. Nhập thời khóa biểu thì mỗi buổi thành một mũi tên ấn lên cây dầm này.'} ${nhap}</p>`);
+  const sau = o.tuan.filter(n => n.sau && (n.lop.length || n.lai));
+  const t = the('section', `${tua('Tuần này', `<a href="#lich">${o.coLich ? 'Sửa' : 'Thêm'} thời khóa biểu</a>`)}<svg class="tuan" role="img" aria-label="Tuần học vẽ thành cây dầm: mũi tên là buổi học, mỗi khối là một câu cần ôn"></svg>${sau.length ? `<div class="ngay">${sau.map(n => `<div><strong>${n.mai ? 'Ngày mai' : n.ten}</strong><div>${n.lop.map(l => `<span class="tm" data-mon="${l.mon}">${l.ma} lúc ${l.gio}</span>`).join('')}${n.lai ? `<span>${n.lai} câu cần ôn</span>` : ''}</div></div>`).join('')}</div>` : ''}`, 'nha');
   t.querySelector('.tuan').duLieu = o.tuan; g.append(t);
-  g.append(the('section', `<h2>Năm môn học kỳ này</h2><div class="mon">${o.mon.map(m => m.chuong.length ? `<div><div class="dau3"><a href="#${m.href}"><strong>${m.ten}</strong></a><span class="tt">${m.xong}/${m.tong} bài</span></div><div class="thanh">${m.chuong.map(c => `<a href="#${c.href}" style="flex-grow:${c.tong}"${c.dang ? ' class="dang"' : ''} aria-label="Chương ${c.so}: đã học ${c.xong} trên ${c.tong} bài"><i><i style="width:${Math.round(c.xong / c.tong * 100)}%"></i></i>${c.so}</a>`).join('')}</div><p class="phu">${m.loi}</p></div>` : `<div><div class="dau3"><a href="#${m.href}">${m.ten}</a><span class="tt">Chưa có bài</span></div></div>`).join('')}</div>`));
+  g.append(the('section', `${tua('Môn học', '')}<div class="mon">${o.mon.map(m => m.chuong.length ? `<div data-mon="${m.href}"><div class="dau3"><a href="#${m.href}"><strong>${m.ten}</strong></a><span class="tt">${m.xong}/${m.tong} bài</span></div><div class="thanh">${m.chuong.map(c => `<a href="#${c.href}" style="flex-grow:${c.tong}"${c.dang ? ' class="dang"' : ''} aria-label="Chương ${c.so}: đã học ${c.xong} trên ${c.tong} bài"><i><i style="width:${Math.round(c.xong / c.tong * 100)}%"></i></i>${c.so}</a>`).join('')}</div>${m.loi ? `<p class="phu">${m.loi}</p>` : ''}</div>` : `<div data-mon="${m.href}"><div class="dau3"><a href="#${m.href}">${m.ten}</a><span class="tt">Sắp có</span></div></div>`).join('')}</div>`, 'nha'));
   return g;
 };
 })();

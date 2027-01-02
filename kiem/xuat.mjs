@@ -36,4 +36,18 @@ const cuoiBai = Object.values(HK.bai).map(b => b.khoi.at(-1).cau), thieuViSao = 
 /* cách gõ số ở ô đáp số, gồm kiểu của máy tính cầm tay */
 const docLoi = [['3.99x10^-4', 399e-6], ['3.99*10^-4', 399e-6], ['3.99·10^-4', 399e-6], ['3.99.10^-4', 399e-6], ['3.99 × 10^−4', 399e-6], ['-3,99 . 10^-4', -399e-6], ['3.99e-4', 399e-6], ['12 619', 12619], ['12,5', 12.5], ['1.10', 1.1], ['abc', NaN]].filter(([t, v]) => !Object.is(HK.docSo(t), v) && !(Math.abs(HK.docSo(t) - v) < 1e-12)).map(x => x[0]);
 for (const [id, d] of D) chu(id, [d.ten, d.nhan]);
-console.log(JSON.stringify({ docLoi, dangLoi, thieuViSao, thieuDang, thieuMuc1, thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));
+/* trắc nghiệm: câu nào ở trang luyện tập hoặc thuộc một dạng cũng có 5 đáp án. Câu tính có ít nhất 3 đáp án nhiễu ở mọi bộ số, câu hiểu có 4 phương án khác nhau, mỗi phương án sai có tên lỗi và lời giải thích */
+const tnLoi = [], luyen = [...new Set([...HK.mon.flatMap(m => m.chuong.flatMap(c => c.luyen || [])), ...tatCa])], tron = t => HK.md(t).replace(/<[^>]+>/g, ''); let soTN = 0;
+for (const id of luyen) {
+  const q = HK.cau[id], d = HK.dsTN[id], bao = t => tnLoi.push([id, t]); if (q.loai === 'timsai') continue; if (!d) { bao('chưa có khai báo HK.tn'); continue; }
+  if (q.loai === 'buoc') {
+    const ten = new Set(); q.bo.forEach((b, i) => { const ds = HK.nhieu(q, b); soTN += ds.length; if (ds.length < 3) bao(`bộ số ${i + 1} chỉ có ${ds.length} đáp án nhiễu`); ds.forEach(x => { ten.add(x.j); if (!x.ten || !x.vi) bao('đáp án nhiễu thiếu tên lỗi hoặc lời giải thích'); if (/bước (này|trước|\d)/.test(x.vi)) bao('lời giải thích nhắc tới bước, mà trang luyện tập không có bước'); chu(id, [x.ten, x.vi, HK.soViet(x.v)]); }); });
+    d.sai.forEach((_, j) => { if (!ten.has(j)) bao(`đáp án nhiễu thứ ${j + 1} không dùng được ở bộ số nào`); }); chu(id, HK.hoiTN(q));
+  } else for (const b of q.bo || [0]) {
+    const pa = paCua(q, b), t = [...pa.map(a => a.moTa || a.t), ...(d.them ? [d.them[0]] : [])].map(tron); soTN += t.length;
+    if (t.length !== 4 || new Set(t).size !== 4) bao('không đủ 4 phương án khác nhau'); const tenCua = (a, j) => typeof d.ten === 'function' ? d.ten(a) : d.ten[j]; if (typeof d.ten !== 'function' && d.ten.length !== pa.length || pa.some((a, j) => !a.dung !== !!tenCua(a, j) || !a.dung && !a.vi)) bao('tên lỗi không khớp với phương án'); if (d.them && (!d.them[1] || !d.them[2])) bao('phương án thêm thiếu tên lỗi hoặc lời giải thích');
+    chu(id, [d.ten, d.them]);
+  }
+}
+for (const id in HK.dsTN) if (!luyen.includes(id)) tnLoi.push([id, 'có khai báo HK.tn nhưng không nằm ở trang luyện tập, cũng không thuộc dạng nào']);
+console.log(JSON.stringify({ tnLoi, soTN, docLoi, dangLoi, thieuViSao, thieuDang, thieuMuc1, thieuLink: [...thieuLink, ...linkThua], cuoiLoi, cau, hinhLoi, thieuCuoi, thieu: [...mon, ...dungTrongBai], sot, soChu }));

@@ -1,0 +1,40 @@
+/* Đáp án nhiễu của câu luyện tập chương 1. Cách khai báo: xem HK.tn trong js/luyen.js */
+(() => {
+const L = HK.loi, t = HK.tn;
+for (const id of ['c1-do2', 'c1-thanh']) t(id, { b: 2, sai: [[L.luc, 0], [L.kt, 1], [L.dau, [1, 3]], [L.cho, (b, s) => s[3].dap(b), 'Đây là ứng suất trong đoạn *BC*. Đề hỏi đoạn *AB*.'], [L.sot, [1, 0]]] });
+t('c1-den', { b: 4, bot: [3], sai: [[L.dk, 0], [L.luc, 1], [L.kt, 2], [L.cho, (b, s) => s[3].dap(b), 'Đây là ứng suất trong thanh *AB*. Đề hỏi thanh *BC*.']] });
+t('c1-don', { sai: [[L.cat, [0, 0]], [L.dk, [1, 0, -1]], [L.vuong, [1, 1, -1]], [L.cong, [0, 1]]] });
+t('c1-doi', { sai: [[L.cat, [0, 0]], [L.tam, [0, 1]], [L.dk, [1, 0, -1]], [L.vuong, [1, 1, -1]]] });
+t('c1-chot', { bot: [1], sai: [[L.cat, 0], [L.kt, 1], [L.dk, 2], [L.de, [2, 1]], [L.nguoc, [0, 0]]] });
+t('c1-dk', { b: 2, hoi: 'Đường kính nhỏ nhất tính ra bằng bao nhiêu?', sai: [[L.bk, 0], [L.vuong, 1], [L.fs, [1, 0, .5]]] });
+t('c1-d5-1', { sai: [[L.nho, 0], [L.cong, 1], [L.cung, 2], [L.fs, 3], [L.tay, 4], [L.doi, 5]] });
+t('c1-day', { sai: [[L.donvi, 0], [L.kt, 1], [L.doan, [0, 1]], [L.tay, [0, 2]], [L.nguoc, [0, 0]]] });
+t('c1-goc', { b: 0, sai: [[L.do, 0], [L.nguoc, 1], [L.conlai, (b, s) => s[1].dap(b), 'Đây là góc còn lại ở chân miếng đệm. Biến dạng góc là phần góc vuông đã giảm đi.']] });
+t('c1-d1-2', { sai: [[L.nguy, 0], [L.kt, 1], [L.dau, 2], [L.dk, 3]] });
+t('c1-d1-3', { bot: [0, 2], sai: [[L.rong, 0], [L.sot, 1], [L.sot, 2], [L.sot, [1, 1]], [L.hieu, [3, 1, -1]]] });
+t('c1-d1-4', { bot: [2, 3], sai: [[L.ngoai, 0], [L.kt, 1], [L.luc, (b, s) => s[0].dap(b) * 1e3 / b.A3, 'Bạn dùng lực dọc của đoạn *AB*. Đoạn *CD* chỉ giữ tải *P*.'], [L.dau, [1, 2]]] });
+t('c1-d2-3', { bot: [1, 2], sai: [[L.dk, 0], [L.luc, 1], [L.doi, 2], [L.sot, 3]] });
+t('c1-d2-4', { bot: [4], sai: [[L.cat, 0], [L.pyta, 1], [L.sot, 2], [L.dk, 3], [L.tay, 4]] });
+t('c1-d3-3', { sai: [[L.cat, 0], [L.chia, 1], [L.tam, 2], [L.dk, 3]] });
+t('c1-d3-4', { sai: [[L.dan, 0], [L.dan, 1], [L.kt, 2], [L.khekeo, 3]] });
+t('c1-d3-5', { sai: [[L.dk, 0], [L.dau, 1], [L.matcat, 2], [L.sot, 3]] });
+t('c1-d4-2', { b: 2, hoi: 'Đoạn dán *l* ngắn nhất tính ra bằng bao nhiêu?', sai: [[L.fs, 0], [L.dan, 1], [L.vuong, 2]] });
+t('c1-d4-3', { bot: [4], sai: [[L.bk, 0], [L.fs, 1], [L.luc, 2], [L.sot, 3]] });
+t('c1-d4-4', { bot: [1, 2], sai: [[L.cat, 0], [L.bk, 1], [L.fs, 2], [L.tay, 3]] });
+t('c1-d5-2', { sai: [[L.nho, 0], [L.cat, 1], [L.giua, 2, 'Đây là lực *N* lớn nhất trong thanh *BC*. Đề hỏi tải *P*.'], [L.xien, 3], [L.fs, 4]] });
+t('c1-d5-3', { sai: [[L.nho, 0], [L.cong, 1], [L.giua, 2], [L.sin, 3]] });
+t('c1-d5-4', { sai: [[L.nho, 0], [L.cong, 1], [L.chia, 2]] });
+t('c1-d6-2', { bot: [0, 1], sai: [[L.doan, 0], [L.doan, 1], [L.dau, (b, s) => -s[3].dap(b), 'Độ lớn đúng. Khối cao su ngắn lại nên biến dạng dài mang dấu âm.'], [L.tay, [2, 1]]] });
+t('c1-d6-3', { sai: [[L.dai, 0], [L.lech, 1], [L.sau, 2], [L.canh, 3]] });
+t('c1-d6-4', { sai: [[L.lech, 0], [L.daigoc, 1], [L.canh, 2]] });
+t('c1-d7-2', { sai: [[L.dau, 0], [L.sot, 1], [L.sot, 2], [L.dai, 3]] });
+t('c1-d7-3', { sai: [[L.doan, 0], [L.dai, 1], [L.do, 2], [L.tay, [0, 2]], [L.nguoc, [0, 0]]] });
+/* câu hiểu: ten là tên lỗi của từng phương án theo thứ tự, phương án đúng để trống */
+t('c1-chbd', { ten: [L.dau, '', L.sot, 'Vẽ lực dọc thay đổi ở đoạn không có tải'] });
+t('c1-ch1', { ten: ['Đưa độ cứng vào công thức ứng suất', L.muc, ''], them: ['Thanh nhôm, vì nhôm giãn nhiều hơn', 'Nhôm giãn nhiều hơn vì mềm hơn. Ứng suất chỉ do lực dọc và diện tích quyết định.', L.cung1] });
+t('c1-ch2', { ten: [L.binh, '', 'Quên diện tích thay đổi theo'], them: ['Tăng gấp 4', 'Ứng suất bằng lực chia cho diện tích. Diện tích nằm ở mẫu số, nên diện tích tăng thì ứng suất giảm.', L.nguoc] });
+t('c1-ch3', { ten: [L.cho, '', L.matcat], them: ['Ứng suất pháp, lấy lực chia diện tích mặt dán keo', 'Diện tích đúng, nhưng lực nằm dọc theo mặt dán nên làm hai tấm trượt lên nhau. Đó là ứng suất cắt.', L.phapcat] });
+t('c1-ch4', { ten: [L.gian, '', 'Quên chia cho chiều dài ban đầu'], them: ['Chưa so được, vì chưa biết lực kéo', 'Biến dạng dài chỉ cần độ giãn và chiều dài ban đầu, không cần biết lực.', 'Tưởng cần thêm số liệu'] });
+t('c1-ch5', { ten: ['Dùng công thức khi chưa đủ số liệu', '', L.cat], them: ['Tìm lực cắt ở mỗi chỗ: *V* = *F*/3', 'Có ba tấm thép nhưng chỉ có hai mặt tiếp xúc, nên bu lông bị cắt ở hai chỗ: *V* = *F*/2.', L.tam] });
+t('c1-ch6', { ten: ['', L.daigoc, L.daigoc], them: ['Không có biến dạng nào, vì bốn góc vẫn vuông', 'Bốn góc vuông chỉ cho biết *γ* = 0. Cạnh ngang đã dài ra nên vẫn có *ε*.', L.daigoc] });
+})();
