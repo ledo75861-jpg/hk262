@@ -33,7 +33,7 @@ HK.bai['mt1009-c2-b1'] = { mon: 'mt1009', ten: 'Tìm nghiệm bằng phương ph
   { ct: '*f*(*a*) · *f*(*b*) < 0', khi: ['*a*, *b*: hai đầu của đoạn [*a*, *b*]. Tích âm nghĩa là *f*(*a*) và *f*(*b*) trái dấu.', 'Dùng khi *f* **liên tục** trên đoạn [*a*, *b*], tức là đồ thị không bị đứt.'] },
   { h: 'Chia đôi đoạn chứa nghiệm' },
   'Ta lấy điểm giữa của đoạn rồi tính giá trị của *f* tại đó. Dấu của giá trị này cho biết nghiệm nằm ở nửa nào, nên ta bỏ được nửa còn lại.', { hinh: chia }, { moc: 1 },
-  'Cách làm này gọi là **phương pháp chia đôi**. Chỉ số dưới *n* cho biết đoạn đã được chia đôi bao nhiêu lần.',
+  'Cách làm này gọi là **phương pháp chia đôi**. Các điểm giữa được viết chung là {m:*x*_{n}}. Chỉ số dưới *n* cho biết đoạn đã được chia đôi bao nhiêu lần.',
   { ct: '{m:*x*_{n}} = [[*a*_{n} + *b*_{n}|2]]', khi: ['*a*_{n}, *b*_{n}: hai đầu của đoạn được giữ lại sau *n* lần chia. Đoạn ban đầu là [*a*_{0}, *b*_{0}].', '{m:*x*_{n}}: điểm giữa của đoạn đó, cũng là nghiệm gần đúng.', 'Sau khi tính *f*(*x*_{n}), ta giữ nửa đoạn có *f* trái dấu ở hai đầu. Nếu *f*(*x*_{n}) = 0 thì *x*_{n} chính là nghiệm.'] },
   { h: 'Bài mẫu' }, 'Dùng phương pháp chia đôi trên đoạn [1, 2], tính nghiệm gần đúng *x*_{3} của phương trình *x*³ + *x*² − 4 = 0.',
   'Ta ghi bài làm thành bảng. Mỗi dòng bắt đầu bằng đoạn vừa được giữ lại ở dòng trên. Cột cuối chỉ cần ghi dấu, vì dấu của *f*(*x*_{n}) đã đủ để chọn nửa đoạn.',
