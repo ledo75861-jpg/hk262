@@ -272,7 +272,7 @@ Cách làm một câu:
 
 Một lượt:
 
-- Lấy theo thứ tự: câu tới ngày ôn, dạng chưa gặp, câu phụ chưa làm, dạng lâu chưa gặp nhất, câu đã làm lâu nhất. Chỉ lấy câu của bài giảng đã học xong. Mỗi dạng một câu, nhiều nhất 3 câu tính và 2 câu hiểu khi còn đủ câu. Chưa đủ 5 câu thì lượt ngắn hơn.
+- Lấy theo thứ tự: câu tới ngày ôn, dạng chưa gặp, câu phụ chưa làm, dạng lâu chưa gặp nhất, câu đã làm lâu nhất. Lượt thường chỉ lấy câu của bài giảng đã học xong, lượt cả chương lấy cả câu của bài chưa học. Mỗi dạng một câu, nhiều nhất 3 câu tính và 2 câu hiểu khi còn đủ câu. Chưa đủ 5 câu thì lượt ngắn hơn.
 - Bỏ dở thì mở lại vẫn đúng câu và đúng đáp án đã chọn.
 - Cuối lượt có số câu đúng ngay, các lỗi đã gặp kèm số lần, và bài giảng nên đọc lại.
 - Làm xong một lượt của chương thì việc luyện tập hôm nay ở trang chủ tính là xong.
@@ -336,7 +336,7 @@ Câu từ ngân hàng và câu có sẵn trên web nằm chung một kho. Phần
 - Mức 3: cỡ đề thi, tự tìm lực trước hoặc xét nhiều điều kiện cùng lúc. Môn lý thuyết: áp vào tình huống, hoặc câu cỡ đề thi.
 - Dạng không có mức 3 thì mức 2 là cao nhất. Dạng nào cũng cần ít nhất một câu mức 1, thiếu thì báo người dùng, không lấy câu khó thay vào. Mức của 229 câu TR2005 lấy theo bảng người dùng đã giao, câu chưa có mức thì xếp theo mục này.
 
-**Lần đầu gặp một dạng:** câu mức 1 đầu tiên. Câu cuối bài giảng có `chung` thì tính như câu gốc. Câu cần bài giảng chưa đánh dấu học xong (`ve-bai.js`) thì web không tự đưa ra, lấy câu kế tiếp. Làm xong câu luyện ở cuối bài giảng cũng tính là đã học xong bài đó. Người học vẫn mở được mọi câu từ danh sách.
+**Lần đầu gặp một dạng:** câu mức 1 đầu tiên. Câu cuối bài giảng có `chung` thì tính như câu gốc. Câu cần bài giảng chưa đánh dấu học xong (`ve-bai.js`) thì web không tự đưa ra, lấy câu kế tiếp, trừ lượt cả chương do người học tự bấm. Làm xong câu luyện ở cuối bài giảng cũng tính là đã học xong bài đó. Người học vẫn mở được mọi câu từ danh sách.
 
 **Kết quả quyết định mức và ngày của lần sau:**
 
@@ -363,7 +363,7 @@ Mẫu để đối chiếu: c1-d2 lần nào cũng đúng thì gặp c1-d2-3, c1
 - Vững dạng: qua mốc 25 ngày, đã đúng ngay ít nhất một câu ở mức cao nhất, và dạng có `kieu` thì kiểu nào cũng đúng ngay một câu. Chưa đủ thì cứ 25 ngày lại gặp một câu. Vững rồi thì không hẹn nữa.
 - Câu luyện một bước (như c1-b1, c2-b1, c4-b1, c5-b1), câu có `onO`, câu tìm dòng sai và câu hiểu không thuộc dạng nào, không tính là một lần gặp dạng.
 - Lúc đang làm không hiện tên dạng, không ghi câu lấy từ nguồn nào. Làm xong thì hiện dòng "Nhận ra khi" (`nhan`). Dạng có câu hỏi ngược thì dòng này nói cả câu hỏi ngược, bắt đầu bằng "Hoặc hỏi ngược:".
-- Trang luyện tập có nút "Bắt đầu lượt 5 câu", đang dở thì là "Làm tiếp, câu 3/5". Bên dưới là danh sách dạng (`ten`). Mỗi dạng có một hàng vạch, mỗi vạch một mức, vạch đậm là mức đã qua, kèm dòng "Mở sau bài 2", "Chưa làm", "Câu tới: vừa" hoặc "Đã vững". Ba mức gọi tên trên web là dễ, vừa, cỡ đề thi, không ghi số mức.
+- Trang luyện tập lúc nào cũng có nút để làm ngay, như web ôn thi XSTK: "Bắt đầu lượt 5 câu", đang dở thì là "Làm tiếp, câu 3/5". Chưa học bài nào có câu luyện tập thì nút này mở lượt cả chương, bên cạnh có nút "Học bài 1". Mới học một phần chương thì có thêm nút phụ "Lượt 5 câu cả chương". Trang môn có nút "Luyện tập chương N" ở đầu trang: chương có lượt đang dở, rồi chương học gần nhất, rồi chương đầu. Bên dưới là danh sách dạng (`ten`). Mỗi dạng có một hàng vạch, mỗi vạch một mức, vạch đậm là mức đã qua, kèm dòng "Học ở bài 2", "Chưa làm", "Câu tới: vừa" hoặc "Đã vững". Ba mức gọi tên trên web là dễ, vừa, cỡ đề thi, không ghi số mức.
 - Trang chủ nhắc luyện tập ngay khi có dạng chưa gặp mà đã học đủ bài giảng, lời nhắc ghi số dạng vừa mở. Câu phụ chưa làm thì đợi học xong cả chương mới nhắc.
 - Tiến độ lưu ở mục `dg`. Tiến độ cũ chưa có mức thì suy ra từ các câu đã làm: đã làm đúng câu mức nào thì lấy mức kế tiếp, mới giải từng bước thì lấy mức 2. Lịch ôn từng câu đã lưu từ trước được đổi sang lịch của dạng khi mở web. Bật dạng cho chương sau thì việc đổi này tự chạy.
 
