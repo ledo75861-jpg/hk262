@@ -32,7 +32,7 @@ const nham = sai => b => {
 HK.bai['sp1031-c1-b2'] = { mon: 'sp1031', ten: 'Thế giới quan', phut: 6, moi: ['thế giới quan', 'niềm tin', 'lý tưởng'], khoi: [
   'Hạn kéo dài, cây xoài nhà nào cũng héo. Có người bày lễ cầu mưa, có người đào giếng lấy nước tưới.',
   'Hai người gặp cùng một chuyện mà làm khác nhau. Điều gì trong suy nghĩ của mỗi người dẫn tới hai cách làm đó?', { hinh: han },
-  'Đằng sau mỗi cách làm là cả một hệ thống tri thức, quan điểm, tình cảm, niềm tin, lý tưởng về thế giới và về vị trí của con người trong thế giới đó. Hệ thống này gọi là **thế giới quan**. Thế giới quan định hướng cho nhận thức và hành động của con người.',
+  'Đằng sau mỗi cách làm là cả một hệ thống tri thức, quan điểm, tình cảm, niềm tin, lý tưởng về thế giới và về vị trí của con người trong thế giới đó. Hệ thống này gọi là **thế giới quan**. Thế giới quan định hướng cho nhận thức và hành động của con người. Phần quan niệm về đời sống con người trong đó gọi là nhân sinh quan.',
   { h: 'Biết một điều thì đã có trong thế giới quan chưa?' }, { hinh: vao },
   'Ba thành phần chủ yếu của thế giới quan là tri thức, niềm tin và lý tưởng. Tri thức là điều con người đã biết, và là cơ sở trực tiếp để hình thành thế giới quan. Nhưng tri thức chỉ trở thành một phần của thế giới quan khi đã được kiểm nghiệm ít nhiều trong thực tiễn và trở thành **niềm tin**, tức là điều con người tin chắc và làm theo.',
   '**Lý tưởng** là mục đích mà một người tin là đúng và theo đuổi lâu dài, chẳng hạn chị Năm dành cả đời để phủ xanh vùng đất khô. Đó là trình độ phát triển cao nhất của thế giới quan.', { moc: 1 },

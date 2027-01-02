@@ -5,7 +5,7 @@ const ba = { so: '16.1', chuThich: 'Ba câu hỏi của thực tiễn và ba tá
   ve(b, p) { VIEC.forEach(([hoi, ds], i) => { const o = Math.max(0, Math.min(1, p.k - i)), x = X[i]; sp.hop(b, x, 62, 172, 104, 'vat2', 'ink', o); sp.dong(b, x, hoi.length > 2 ? 43 : 56, hoi, { o }); b.ten(x, 124, x, 124 + 46 * o, 'ink', 4, 16, o > .3 ? 1 : 0); sp.bia(b, x, 244, 148, 132, ds, o); }); },
   canh: [
     { ten: 'Trước cách mạng, năm 1917', chu: 'Giai cấp vô sản sắp giành chính quyền. Lênin viết rằng cần thay nhà nước tư sản bằng nhà nước của giai cấp vô sản.', buoc: [[1000, { k: 1 }]] },
-    { ten: 'Sau Cách mạng Tháng Mười', chu: 'Mác và Ăngghen đã viết nhiều về giai cấp. Muốn xây dựng xã hội mới thì cần phân biệt rõ từng giai cấp, nên Lênin lần đầu đưa ra một định nghĩa hoàn chỉnh.', buoc: [[1000, { k: 2 }]] },
+    { ten: 'Sau Cách mạng Tháng Mười', chu: 'Mác và Ăngghen đã viết nhiều về giai cấp. Muốn xây dựng xã hội mới thì cần phân biệt rõ từng giai cấp, nên trong Sáng kiến vĩ đại, Lênin lần đầu đưa ra một định nghĩa hoàn chỉnh về giai cấp.', buoc: [[1000, { k: 2 }]] },
     { ten: 'Khi xây dựng nền kinh tế', chu: 'Lênin chủ trương phát triển kinh tế nhiều thành phần, tức là bên cạnh nhà nước, nông dân và tư nhân cũng được sản xuất, buôn bán.', buoc: [[1000, { k: 3 }]] }] };
 const gach = (b, x, y, t, f, c, o = 1) => { sp.hop(b, x, y, 190, 50, f, c, o); b.chu(x, y + 7, t, { ...giua, c, o }); };
 const nham = sai => b => { sp.dat(b, 40, 300, 150); if (sai) { gach(b, 170, 124, 'Lênin', 'ct', 'c'); gach(b, 170, 46, 'Mác', 'none', 'mut'); b.duong('M84 66L256 26M84 26L256 66', { c: 'p', w: 2.5 }); } else { gach(b, 170, 124, 'Mác', 'vat2', 'ink'); gach(b, 170, 74, 'Lênin', 'ct', 'c'); } };

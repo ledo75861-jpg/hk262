@@ -147,7 +147,7 @@ HK.oCau = (id, o = {}) => {
        { k, j, m }           lấy thẳng con số của lỗi thứ j ở bước k, nhân với m
        (b, s) => số          tính riêng, trả về NaN ở bộ số mà lỗi này không dùng được. b là bộ số, s là các bước của câu. Kiểu này cần có lời giải thích, ba kiểu trên thì lấy sẵn lời của lỗi đó
    Câu hiểu:
-     ten: tên lỗi của từng phương án theo thứ tự trong pa, phương án đúng để trống. Thứ tự đổi theo bộ số thì ghi hàm (phương án) => tên lỗi. them: thêm một phương án sai, [chữ, lời giải thích, tên lỗi].
+     ten: tên lỗi của từng phương án theo thứ tự trong pa, phương án đúng để trống. Thứ tự đổi theo bộ số thì ghi hàm (phương án) => tên lỗi. them: thêm một phương án sai, [chữ, lời giải thích, tên lỗi]. Câu có bốn phương án sai thì mỗi lần mở web lấy ba.
    Mỗi câu có 5 đáp án, E luôn là “Các đáp án trên đều sai”. Câu tính có từ 4 đáp án nhiễu trở lên thì thỉnh thoảng E là đáp án đúng, khi đó người học nhập thêm đáp số. */
 const TN = HK.dsTN = {}; HK.tn = (id, o) => { TN[id] = o; };
 const KHONG = 'Các đáp án trên đều sai', TI_LE_E = .28, buocHoi = q => TN[q.id].b ?? (q.cuoi ? q.cuoi.at(-1)[0] : q.buoc.length - 1), hienSo = (q, v) => HK.soCau(q, q.buoc[buocHoi(q)], v) + ((TN[q.id].dv ?? q.buoc[buocHoi(q)].dv) ? '\u00a0' + md(TN[q.id].dv ?? q.buoc[buocHoi(q)].dv) : '');
@@ -215,8 +215,10 @@ function tinhTN(q, el, o) {
 function hieuTN(c, el, o) {
   const bo = c.bo ? HK.boKe(c.id) % c.bo.length : 0, b = c.bo?.[bo], q = b ? { ...c, hoi: c.hoi(b), hinh: () => c.hinh(b), pa: c.pa(b) } : c;
   const d = TN[q.id], hinhPa = !!q.pa[0].ve, goc = q.pa.map((a, j) => ({ ...a, t: md(a.t), ten: typeof d.ten === 'function' ? d.ten(a) : d.ten[j], dung: a.dung ? 1 : 0 })); if (d.them) goc.push({ t: md(d.them[0]), vi: d.them[1], ten: d.them[2], dung: 0 });
-  const pa = [...xao(goc.length).map(i => goc[i]), { t: KHONG, tatCa: 1, dung: 0 }], dung = goc.find(x => x.dung);
-  chonMot(el, q, pa, { ...o, bo, hinhPa, hinh: q.hinh && q.hinh(), tren: `<p>${md(q.hoi)}</p>${duoiDe(q)}`, giai: '', loiDung: `<strong>${hinhPa ? 'hình ' + 'ABCDE'[pa.indexOf(dung)] : dung.t}</strong>. ${md(dung.vi)}` });
+  /* nhiều hơn ba phương án sai thì mỗi lần mở lấy ba, để câu nào cũng có năm đáp án. Mở lại câu đang dở thì giữ nguyên các đáp án và đáp án đã chọn */
+  const cu = HK.S().dang[q.id], con = cu?.tn && cu.bo === bo && cu.pa.every(i => goc[i]) && cu.pa.some(i => goc[i].dung), sai = xao(goc.length).filter(i => !goc[i].dung).slice(0, 3), lay = [goc.findIndex(x => x.dung), ...sai], xep = con ? cu.pa : xao(lay.length).map(i => lay[i]);
+  const pa = [...xep.map(i => goc[i]), { t: KHONG, tatCa: 1, dung: 0 }], dung = goc.find(x => x.dung);
+  chonMot(el, q, pa, { ...o, bo, hinhPa, daChon: con ? cu.chon : undefined, luu: i => HK.luuDang(q.id, { tn: 1, bo, pa: xep, chon: i }), hinh: q.hinh && q.hinh(), tren: `<p>${md(q.hoi)}</p>${duoiDe(q)}`, giai: '', loiDung: `<strong>${hinhPa ? 'hình ' + 'ABCDE'[pa.indexOf(dung)] : dung.t}</strong>${/[.?!]”?$/.test(dung.t) ? '' : '.'} ${md(dung.vi)}` });
 }
 /* o.xong({ lan, loi }): gọi khi làm xong. lan: số lần chọn sai, loi: tên các lỗi đã gặp */
 HK.oTN = (id, o = {}) => {
